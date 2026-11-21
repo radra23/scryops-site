@@ -48,7 +48,11 @@ with tracer.start_as_current_span("process-payment") as span:
         return fallback_response()
 ```
 
-That span ends `UNSET`, with no events. The payment failed, the user saw a fallback, and your trace says everything went fine. If the failure matters, say so:
+That span ends `UNSET`, with no events. The payment failed, the user saw a fallback, and your trace says everything went fine.
+
+{{< obs-span-exception-outcomes >}}
+
+If the failure matters, say so:
 
 ```python
 with tracer.start_as_current_span("process-payment") as span:

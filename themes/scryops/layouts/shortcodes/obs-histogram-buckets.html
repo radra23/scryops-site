@@ -1,0 +1,70 @@
+{{- /* layouts/shortcodes/obs-histogram-buckets.html
+     guides/otel-metrics-instrumentation.md, "Set the buckets": the same 20
+     request durations (12 ms to 0.8 s, recorded in seconds) counted against
+     the SDK's default boundaries and against boundaries sized for the
+     service. The left panel is what opentelemetry-sdk 1.45.2 does with a
+     value like 0.03: it lands in the (0, 5] bucket. The right-hand counts
+     are an illustrative distribution, not a measurement; keep both panels
+     summing to $total.
+
+     Two-SVG pattern from obs-llm-truncated-call (wrapping flex row, panels
+     stack on a phone). 330-unit panels with min-width 294px keep 13.5-unit
+     labels >= 12px and 11.5-unit pixel eyebrows >= 10px.
+     Bar length is the count and the count is printed beside it; an empty
+     bucket is a thin tick. No hue. */ -}}
+{{- $total := 20 -}}
+{{- $default := slice
+      (dict "b" "up to 0"   "n" 0)
+      (dict "b" "0 to 5"    "n" 20)
+      (dict "b" "5 to 10"   "n" 0)
+      (dict "b" "10 to 25"  "n" 0)
+      (dict "b" "25 to 50"  "n" 0)
+      (dict "b" "over 50"   "n" 0) -}}
+{{- $fitted := slice
+      (dict "b" "to 0.025"     "n" 3)
+      (dict "b" "0.025 to 0.05" "n" 6)
+      (dict "b" "0.05 to 0.1"  "n" 5)
+      (dict "b" "0.1 to 0.25"  "n" 3)
+      (dict "b" "0.25 to 0.5"  "n" 2)
+      (dict "b" "0.5 to 1"     "n" 1) -}}
+{{- $barX := 142 -}}{{- $barMax := 126.0 -}}
+<figure class="diagram">
+  <div class="diag-card" tabindex="0" style="padding:0.9rem 0.9rem 0.6rem;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;">
+    {{- range $p, $panel := slice
+          (dict "id" "ohb"  "rows" $default "eyebrow" "DEFAULT BOUNDARIES" "sub" "// 0, 5, 10, 25, 50 ..."
+                "foot" "→ every percentile: under 5 s"
+                "title" "Default boundaries: every request in one bucket"
+                "desc" "Twenty request durations between 12 milliseconds and 0.8 seconds, recorded in seconds against the default boundaries 0, 5, 10, 25, 50 and up. All twenty land in the 0 to 5 bucket and every other bucket is empty, so every percentile reads as somewhere under 5 seconds.")
+          (dict "id" "ohb2" "rows" $fitted  "eyebrow" "BOUNDARIES THAT FIT" "sub" "// 0.025, 0.05, 0.1 ... 1"
+                "foot" "→ p50 near 60 ms, p99 under 1 s"
+                "title" "Boundaries that fit: the same requests, spread out"
+                "desc" "The same twenty requests against boundaries of 0.025, 0.05, 0.1, 0.25, 0.5 and 1 second. They spread across six buckets with counts 3, 6, 5, 3, 2 and 1, which puts the median near 60 milliseconds and the 99th percentile under one second.") }}
+    <svg viewBox="0 0 330 290" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="{{ $panel.id }}-title {{ $panel.id }}-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="{{ $panel.id }}-title">{{ $panel.title }}</title>
+      <desc id="{{ $panel.id }}-desc">{{ $panel.desc }}</desc>
+      <rect x="0" y="0" width="330" height="290" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">{{ $panel.eyebrow }}</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">{{ $panel.sub }}</text>
+      <text x="24" y="76" fill="var(--mc-ink-secondary)" font-size="13.5">bucket (s)</text>
+      <text x="306" y="76" fill="var(--mc-ink-secondary)" font-size="13.5" text-anchor="end">requests</text>
+      <line x1="24" y1="84" x2="306" y2="84" stroke="var(--fig-bd)" stroke-width="1"/>
+      {{- range $i, $r := $panel.rows }}
+      {{- $y := add 106 (mul $i 26) }}
+      <text x="24" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $r.b }}</text>
+      {{- if gt $r.n 0 }}
+      <rect x="{{ $barX }}" y="{{ sub $y 11 }}" width="{{ div (mul $barMax $r.n) $total }}" height="13" fill="var(--mc-ramp-1)"/>
+      {{- else }}
+      <line x1="{{ $barX }}" y1="{{ sub $y 11 }}" x2="{{ $barX }}" y2="{{ add $y 2 }}" stroke="var(--mc-ramp-3)" stroke-width="1.5"/>
+      {{- end }}
+      <text x="306" y="{{ $y }}" fill="var(--heading)" font-size="13.5" text-anchor="end">{{ $r.n }}</text>
+      {{- end }}
+      <text x="24" y="270" fill="var(--heading)" font-size="13.5">{{ $panel.foot }}</text>
+    </svg>
+    {{- end }}
+    </div>
+  </div>
+  <figcaption>Fig. — The same 20 requests, counted twice. With the default boundaries a duration in seconds never leaves the first real bucket, so the histogram can't tell 12 ms from 4 s. The right-hand counts are illustrative.</figcaption>
+</figure>

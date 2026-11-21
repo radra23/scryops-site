@@ -73,6 +73,8 @@ request_duration.record(0.142, {"http.request.method": "GET", "http.route": "/or
 
 **Set the buckets. The defaults will bite you.** The SDK's default boundaries are `[0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000]`. Those numbers have no unit. They were chosen with milliseconds in mind, but the conventions now record durations in seconds. Record a 30ms request as `0.03` against the defaults and it lands in the 0-to-5 bucket, along with every other request you'll ever serve. Your p99 becomes a guess.
 
+{{< obs-histogram-buckets >}}
+
 The `explicit_bucket_boundaries_advisory` argument above is the fix at the source. Those are the boundaries the HTTP conventions recommend. If you don't own the instrument, because a library created it, override the buckets with a View when you build the provider:
 
 ```python
