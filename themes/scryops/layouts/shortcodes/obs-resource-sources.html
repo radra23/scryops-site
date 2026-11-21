@@ -1,0 +1,67 @@
+{{- /* layouts/shortcodes/obs-resource-sources.html
+     guides/otel-resource-attributes-and-service-naming.md: which resource
+     attributes your service sets for itself, and which the Collector adds on
+     the way through. Names follow semantic conventions v1.45.0; processor
+     names follow otelcol-contrib v0.165.1. Change the lists together with
+     the guide's code blocks.
+
+     Two-SVG pattern from obs-llm-truncated-call (wrapping flex row, panels
+     stack on a phone). 330-unit panels with min-width 294px keep 13.5-unit
+     labels >= 12px and 11.5-unit pixel eyebrows >= 10px.
+     Groups are told apart by their heading and rule; the one conditional
+     attribute carries a dashed marker and the word "opt-in". No hue. */ -}}
+{{- $svc := slice "service.name" "service.namespace" "service.version" "service.instance.id" "deployment.environment.name" -}}
+{{- $k8s := slice "k8s.namespace.name" "k8s.pod.name" "k8s.node.name" "k8s.deployment.name" -}}
+{{- $cloud := slice "cloud.provider" "cloud.region" "cloud.account.id" -}}
+<figure class="diagram">
+  <div class="diag-card" tabindex="0" style="padding:0.9rem 0.9rem 0.6rem;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;">
+    <svg viewBox="0 0 330 318" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="ors-title ors-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="ors-title">Set by your service</title>
+      <desc id="ors-desc">Your service sets its own identity when the SDK starts: service.name, service.namespace, service.version, service.instance.id and deployment.environment.name. They are set in code or with two environment variables, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES.</desc>
+      <rect x="0" y="0" width="330" height="318" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">SET BY YOUR SERVICE</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// once, when the SDK starts</text>
+      <line x1="24" y1="62" x2="306" y2="62" stroke="var(--mc-ramp-1)" stroke-width="2"/>
+      {{- range $i, $a := $svc }}
+      {{- $y := add 86 (mul $i 22) }}
+      <rect x="24" y="{{ sub $y 9 }}" width="8" height="8" fill="var(--mc-ramp-1)"/>
+      <text x="42" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $a }}</text>
+      {{- end }}
+      <text x="24" y="214" fill="var(--mc-ink-secondary)" font-size="13.5">set in code, or with:</text>
+      <text x="24" y="236" fill="var(--heading)" font-size="13.5">OTEL_SERVICE_NAME</text>
+      <text x="24" y="256" fill="var(--heading)" font-size="13.5">OTEL_RESOURCE_ATTRIBUTES</text>
+      <text x="24" y="298" fill="var(--mc-ink-secondary)" font-size="13.5">→ who am I?</text>
+    </svg>
+    <svg viewBox="0 0 330 318" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="ors2-title ors2-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="ors2-title">Added by the Collector</title>
+      <desc id="ors2-desc">The Collector adds where the service runs. The k8s_attributes processor adds k8s.namespace.name, k8s.pod.name, k8s.node.name and k8s.deployment.name. The resource_detection processor adds cloud.provider, cloud.region and cloud.account.id, and k8s.cluster.name where the detector supports it, which is opt-in on EKS.</desc>
+      <rect x="0" y="0" width="330" height="318" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">ADDED BY THE COLLECTOR</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// on the way through</text>
+      <line x1="24" y1="62" x2="306" y2="62" stroke="var(--mc-ramp-1)" stroke-width="2"/>
+      <text x="24" y="82" fill="var(--mc-ink-secondary)" font-size="13.5">k8s_attributes</text>
+      {{- range $i, $a := $k8s }}
+      {{- $y := add 104 (mul $i 22) }}
+      <rect x="24" y="{{ sub $y 9 }}" width="8" height="8" fill="var(--mc-ramp-1)"/>
+      <text x="42" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $a }}</text>
+      {{- end }}
+      <line x1="24" y1="184" x2="306" y2="184" stroke="var(--fig-bd)" stroke-width="1"/>
+      <text x="24" y="204" fill="var(--mc-ink-secondary)" font-size="13.5">resource_detection</text>
+      {{- range $i, $a := $cloud }}
+      {{- $y := add 226 (mul $i 22) }}
+      <rect x="24" y="{{ sub $y 9 }}" width="8" height="8" fill="var(--mc-ramp-1)"/>
+      <text x="42" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $a }}</text>
+      {{- end }}
+      <rect x="24.5" y="283.5" width="7" height="7" fill="none" stroke="var(--mc-ramp-1)" stroke-width="1" stroke-dasharray="2 1.5"/>
+      <text x="42" y="292" fill="var(--heading)" font-size="13.5">k8s.cluster.name</text>
+      <text x="306" y="292" fill="var(--mc-ink-secondary)" font-size="13.5" text-anchor="end">opt-in on EKS</text>
+    </svg>
+    </div>
+  </div>
+  <figcaption>Fig. — Your service knows who it is. The Collector knows where it runs. Neither should guess the other's half.</figcaption>
+</figure>

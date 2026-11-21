@@ -49,6 +49,10 @@ export OTEL_RESOURCE_ATTRIBUTES="service.namespace=commerce,service.version=1.4.
 
 There's no `OTEL_SERVICE_VERSION` variable. The version goes in `OTEL_RESOURCE_ATTRIBUTES` as `service.version`, or in the resource you build in code. Either way, a resource is fixed when the SDK starts. You set these once, not per span.
 
+Your service only supplies half the picture. The other half, where it's running, comes from the Collector, and the next sections cover it.
+
+{{< obs-resource-sources >}}
+
 ## Deployment context
 
 After identity comes location. Where is this running?

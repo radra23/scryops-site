@@ -1,0 +1,58 @@
+{{- /* layouts/shortcodes/obs-semconv-one-name.html
+     Opening of guides/otel-semantic-conventions.md: four services record the
+     same fact (an HTTP 500) under four spellings, against the same four
+     services using the one stable convention name.
+
+     Two-SVG pattern from obs-llm-truncated-call: a wrapping flex row, so the
+     panels stack on a phone instead of panning. Each SVG is 330 units wide
+     with min-width 294px, so 13.5-unit labels render >= 12px and 11.5-unit
+     pixel eyebrows >= 10px at every width.
+     The difference is told by the names themselves and by the tile edge
+     (dashed = ad hoc, solid heavy = convention), never by hue. */ -}}
+{{- $adhoc := slice
+      (dict "svc" "checkout" "name" "http.status")
+      (dict "svc" "orders"   "name" "status_code")
+      (dict "svc" "search"   "name" "response.status_code")
+      (dict "svc" "billing"  "name" "(log text, no field)") -}}
+{{- $conv := "http.response.status_code" -}}
+<figure class="diagram">
+  <div class="diag-card" tabindex="0" style="padding:0.9rem 0.9rem 0.6rem;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;">
+    <svg viewBox="0 0 330 326" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="son-title son-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="son-title">Without a convention: four services, four names</title>
+      <desc id="son-desc">Four services each record the same HTTP 500 under a different name: checkout uses http.status, orders uses status_code, search uses response.status_code, and billing only writes it into log text with no field. One query cannot match all four.</desc>
+      <rect x="0" y="0" width="330" height="326" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">WITHOUT A CONVENTION</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// four services, one fact</text>
+      {{- range $i, $r := $adhoc }}
+      {{- $y := add 64 (mul $i 56) }}
+      <rect x="24" y="{{ $y }}" width="282" height="48" fill="none" stroke="var(--mc-ramp-3)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="36" y="{{ add $y 19 }}" fill="var(--mc-ink-secondary)" font-size="13.5">{{ $r.svc }}</text>
+      <text x="36" y="{{ add $y 39 }}" fill="var(--heading)" font-size="13.5">{{ $r.name }}</text>
+      <text x="294" y="{{ add $y 39 }}" fill="var(--heading)" font-size="13.5" text-anchor="end">500</text>
+      {{- end }}
+      <text x="24" y="306" fill="var(--mc-ink-secondary)" font-size="13.5">→ one question, four queries</text>
+    </svg>
+    <svg viewBox="0 0 330 326" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="son2-title son2-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="son2-title">With the convention: four services, one name</title>
+      <desc id="son2-desc">The same four services, checkout, orders, search and billing, all record the HTTP 500 as {{ $conv }}. One query covers every service.</desc>
+      <rect x="0" y="0" width="330" height="326" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">WITH THE CONVENTION</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// the same four services</text>
+      {{- range $i, $r := $adhoc }}
+      {{- $y := add 64 (mul $i 56) }}
+      <rect x="24" y="{{ $y }}" width="282" height="48" fill="none" stroke="var(--mc-ramp-1)" stroke-width="2"/>
+      <text x="36" y="{{ add $y 19 }}" fill="var(--mc-ink-secondary)" font-size="13.5">{{ $r.svc }}</text>
+      <text x="36" y="{{ add $y 39 }}" fill="var(--heading)" font-size="13.5">{{ $conv }}</text>
+      <text x="294" y="{{ add $y 39 }}" fill="var(--heading)" font-size="13.5" text-anchor="end">500</text>
+      {{- end }}
+      <text x="24" y="306" fill="var(--heading)" font-size="13.5">→ one question, one query</text>
+    </svg>
+    </div>
+  </div>
+  <figcaption>Fig. — The data is the same in both panels. Only the names changed, and the names decide whether one query can cover every service.</figcaption>
+</figure>

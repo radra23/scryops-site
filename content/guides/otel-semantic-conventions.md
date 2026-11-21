@@ -11,6 +11,8 @@ card:
 
 Try correlating HTTP errors across fifty services when one team writes `http.status`, another writes `status_code`, a third writes `response.status_code`, and a fourth buries the status in a log message with no structured field at all. That isn't a thought experiment. It's what you get by default when nobody agrees on names.
 
+{{< obs-semconv-one-name >}}
+
 OpenTelemetry semantic conventions are the agreement. They're a published dictionary of attribute names, their types, and their allowed values. When every service uses the same name for the same thing, one query covers the whole organisation.
 
 Everything below is checked against semantic conventions **v1.45.0**, released on 2 November 2026. The conventions move, so the first thing to learn is how to tell which parts hold still.
