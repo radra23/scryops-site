@@ -1,6 +1,6 @@
 ---
 title: "OTel Semantic Conventions: The Standard Dictionary for Telemetry Attributes"
-date: 2026-11-16
+date: 2026-12-02
 draft: false
 excerpt: "When every team invents its own attribute names, nobody can query across services. OpenTelemetry semantic conventions are the shared vocabulary that fixes it. Here's what they cover as of v1.45.0, which names changed, and how to name your own attributes."
 readtime: 8
@@ -71,7 +71,7 @@ http.response.status_code  200
 
 Notice the split. A server span records the URL in parts (`url.path`, `url.query`, `url.scheme`). A client span records `url.full`.
 
-**Span status depends on which side you're on.** For 5xx responses, set the span status to `Error` on both sides. For 4xx responses, a server span leaves the status unset, because the server did its job and the caller sent a bad request. A client span sets `Error`, because from the caller's side the request failed. This is the rule most hand-written instrumentation gets wrong.
+**Span status depends on which side you're on.** For 5xx responses, set the span status to `Error` on both sides. For 4xx responses, a server span leaves the status unset, because the server did its job and the caller sent a bad request. A client span sets `Error`, because from the caller's side the request failed. This rule is easy to miss when you write instrumentation by hand.
 
 ## Database spans
 

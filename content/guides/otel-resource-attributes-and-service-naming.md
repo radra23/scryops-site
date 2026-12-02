@@ -1,6 +1,6 @@
 ---
 title: "OTel Resource Attributes: The Identity Layer of Your Telemetry"
-date: 2026-11-16
+date: 2026-12-02
 draft: false
 excerpt: "Every span, metric, and log needs to say what produced it. Resource attributes carry that identity: service name, version, environment, cluster. Here's the baseline to set, what the Collector can fill in for you, and how to enforce it."
 readtime: 8
@@ -11,7 +11,7 @@ card:
 
 Resource attributes are the metadata attached to every piece of telemetry your service produces. They answer one question: *who sent this?* Not which request, and not which user. Which service instance, running which version, in which environment, on which infrastructure.
 
-Most teams underinvest here. They set `service.name` and call it done. Then at 3am they're staring at a span with no environment, no version, and no cluster name, and no way to tell whether it came from production or staging.
+It's easy to set `service.name` and stop there. Then at 3am you're staring at a span with no environment, no version, and no cluster name, and no way to tell whether it came from production or staging.
 
 Attribute names and stability below are checked against semantic conventions **v1.45.0** (2 November 2026). The Collector configs follow the processor documentation for **otelcol-contrib v0.165.1**.
 
@@ -65,7 +65,7 @@ The name changed. `deployment.environment` is deprecated, and the stable attribu
 
 You'll filter on this attribute more than any other. Every dashboard, alert, and SLO query starts with it. If the values drift (`prod`, `production`, and `PROD` all in the same backend), your queries miss data and nothing tells you.
 
-So keep a closed list. Three values is plenty: `production`, `staging`, `development`. If you can't trust every team to stick to it, enforce it in the Collector. The config is further down.
+So keep a short, closed list. Three values cover most teams: `production`, `staging`, `development`. If you can't trust every team to stick to it, enforce it in the Collector. The config is further down.
 
 ## Kubernetes attributes
 
@@ -143,7 +143,7 @@ Consistent names beat descriptive names. These are our conventions, not the spec
 
 **Service names:** `{domain}-{function}` or `{team}-{function}`. Good: `commerce-checkout`, `auth-token`, `data-pipeline-ingest`. Avoid: `CheckoutService`, `checkout_api_v2`, `new-checkout`.
 
-**Environments:** a closed list, enforced. Three values at most.
+**Environments:** a short, closed list, enforced.
 
 **Versions:** the version you'd put on a release, never `latest`. Keep the git SHA out of `service.version` and record it separately as `vcs.ref.head.revision`. That attribute replaced `vcs.repository.ref.revision` and is at release-candidate stability.
 
@@ -187,7 +187,7 @@ Before you ship a service, check:
 - [ ] `service.name` is set, stable across releases, and unique within its namespace
 - [ ] `service.version` is the build version (not `latest`, not `unknown`)
 - [ ] `service.namespace` groups this service with its neighbours
-- [ ] `deployment.environment.name` is exactly `production`, `staging`, or `development`
+- [ ] `deployment.environment.name` is one of your agreed values, such as `production`, `staging`, or `development`
 - [ ] Kubernetes attributes come from the Collector (`k8s_attributes`), and `k8s.cluster.name` has a source
 - [ ] Cloud attributes come from the Collector (`resource_detection`) running on the same node
 - [ ] Resource attributes are set once at SDK start, not per span

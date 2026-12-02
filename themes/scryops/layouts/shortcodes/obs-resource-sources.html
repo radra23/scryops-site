@@ -16,12 +16,12 @@
 <figure class="diagram">
   <div class="diag-card" tabindex="0" style="padding:0.9rem 0.9rem 0.6rem;">
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;">
-    <svg viewBox="0 0 330 318" xmlns="http://www.w3.org/2000/svg" role="img"
+    <svg viewBox="0 0 330 340" xmlns="http://www.w3.org/2000/svg" role="img"
          aria-labelledby="ors-title ors-desc"
          style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
       <title id="ors-title">Set by your service</title>
       <desc id="ors-desc">Your service sets its own identity when the SDK starts: service.name, service.namespace, service.version, service.instance.id and deployment.environment.name. They are set in code or with two environment variables, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES.</desc>
-      <rect x="0" y="0" width="330" height="318" fill="var(--fig-bg)"/>
+      <rect x="0" y="0" width="330" height="340" fill="var(--fig-bg)"/>
       <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">SET BY YOUR SERVICE</text>
       <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// once, when the SDK starts</text>
       <line x1="24" y1="62" x2="306" y2="62" stroke="var(--mc-ramp-1)" stroke-width="2"/>
@@ -33,14 +33,14 @@
       <text x="24" y="214" fill="var(--mc-ink-secondary)" font-size="13.5">set in code, or with:</text>
       <text x="24" y="236" fill="var(--heading)" font-size="13.5">OTEL_SERVICE_NAME</text>
       <text x="24" y="256" fill="var(--heading)" font-size="13.5">OTEL_RESOURCE_ATTRIBUTES</text>
-      <text x="24" y="298" fill="var(--mc-ink-secondary)" font-size="13.5">→ who am I?</text>
+      <text x="24" y="320" fill="var(--mc-ink-secondary)" font-size="13.5">→ who am I?</text>
     </svg>
-    <svg viewBox="0 0 330 318" xmlns="http://www.w3.org/2000/svg" role="img"
+    <svg viewBox="0 0 330 340" xmlns="http://www.w3.org/2000/svg" role="img"
          aria-labelledby="ors2-title ors2-desc"
          style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
       <title id="ors2-title">Added by the Collector</title>
       <desc id="ors2-desc">The Collector adds where the service runs. The k8s_attributes processor adds k8s.namespace.name, k8s.pod.name, k8s.node.name and k8s.deployment.name. The resource_detection processor adds cloud.provider, cloud.region and cloud.account.id, and k8s.cluster.name where the detector supports it, which is opt-in on EKS.</desc>
-      <rect x="0" y="0" width="330" height="318" fill="var(--fig-bg)"/>
+      <rect x="0" y="0" width="330" height="340" fill="var(--fig-bg)"/>
       <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">ADDED BY THE COLLECTOR</text>
       <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">// on the way through</text>
       <line x1="24" y1="62" x2="306" y2="62" stroke="var(--mc-ramp-1)" stroke-width="2"/>
@@ -60,6 +60,7 @@
       <rect x="24.5" y="283.5" width="7" height="7" fill="none" stroke="var(--mc-ramp-1)" stroke-width="1" stroke-dasharray="2 1.5"/>
       <text x="42" y="292" fill="var(--heading)" font-size="13.5">k8s.cluster.name</text>
       <text x="306" y="292" fill="var(--mc-ink-secondary)" font-size="13.5" text-anchor="end">opt-in on EKS</text>
+      <text x="24" y="320" fill="var(--mc-ink-secondary)" font-size="13.5">→ where am I running?</text>
     </svg>
     </div>
   </div>
