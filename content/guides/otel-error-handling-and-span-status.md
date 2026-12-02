@@ -1,15 +1,15 @@
 ---
 title: "OTel Error Handling: What to Record, What to Set, and Why It Matters for Alerting"
-date: 2026-11-16
+date: 2026-12-02
 draft: false
-excerpt: "A thrown exception isn't always a failed span, and a caught one almost never is. Span status, exception recording, and error.type are separate decisions. Get them wrong and your error rate alerts are lying to you."
+excerpt: "A thrown exception isn't always a failed span, and a caught one almost never is. Span status, exception recording, and error.type are separate decisions. Get them wrong and your error rate can quietly miss real failures."
 readtime: 8
 tags: ["OpenTelemetry", "Tracing", "Observability", "Best Practices", "Alerting"]
 card:
   title: "Span Status and Errors: What OTel Records for You"
 ---
 
-Most teams instrument errors last. Traces work, spans show up in the UI, and everyone assumes errors will look after themselves. Some do. The ones you catch and handle don't, and those are usually the ones your users feel.
+Errors are usually the last thing to get instrumented. Traces work, spans show up in the UI, and it's natural to assume errors will look after themselves. Some do. The ones you catch and handle don't, and those are usually the ones your users feel.
 
 There are three decisions: what the span's status is, whether the exception gets recorded, and what counts as an error for your SLO. Your SDK makes some of them for you. You need to know which.
 
@@ -27,7 +27,7 @@ Leave successful spans at `UNSET`. You don't need to set `OK` on the happy path,
 
 ## What the SDK does for you, and what it doesn't
 
-This is where most write-ups get it wrong, in both directions.
+This part is easy to get wrong in both directions.
 
 **An exception that escapes the span is handled for you in Python.** `start_as_current_span` records the exception and sets `ERROR` by default:
 

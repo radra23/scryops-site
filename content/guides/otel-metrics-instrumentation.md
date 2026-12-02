@@ -1,6 +1,6 @@
 ---
 title: "OTel Metrics Instrumentation: Choosing the Right Instrument for the Job"
-date: 2026-11-16
+date: 2026-12-02
 draft: false
 excerpt: "OpenTelemetry has seven metric instruments. Pick the wrong one and you get data that looks fine and answers the wrong question. Here's what Counter, Histogram, Gauge, UpDownCounter, and the observable variants each measure, and what they cost you in time series."
 readtime: 8
@@ -45,7 +45,7 @@ orders_placed = meter.create_counter(
 orders_placed.add(1, {"payment.method": "card"})
 ```
 
-**Anti-pattern:** a Counter for a value that can go down, like active connections or queue depth. That's an UpDownCounter.
+**Common mix-up:** a Counter for a value that can go down, like active connections or queue depth. That's an UpDownCounter.
 
 You don't need a counter for HTTP requests. The HTTP conventions define one histogram, `http.server.request.duration`, and its count *is* the request count.
 
@@ -111,9 +111,9 @@ replication_lag = meter.create_gauge(
 replication_lag.set(1.8, {"db.replica": "replica-2"})
 ```
 
-**Anti-pattern one:** a Gauge for something that only goes up. That's a Counter.
+**Common mix-up one:** a Gauge for something that only goes up. That's a Counter.
 
-**Anti-pattern two:** a Gauge for a ratio you could derive. Don't export a cache hit ratio. Export two counters, hits and misses, and divide in the query. You can re-aggregate counters across replicas and time windows. You can't average a ratio and get the right answer.
+**Common mix-up two:** a Gauge for a ratio you could derive. Don't export a cache hit ratio. Export two counters, hits and misses, and divide in the query. You can re-aggregate counters across replicas and time windows. You can't average a ratio and get the right answer.
 
 ### UpDownCounter
 
