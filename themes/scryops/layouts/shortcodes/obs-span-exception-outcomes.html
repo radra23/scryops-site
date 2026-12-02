@@ -1,0 +1,56 @@
+{{- /* layouts/shortcodes/obs-span-exception-outcomes.html
+     guides/otel-error-handling-and-span-status.md: what one span records when
+     an exception escapes the `with` block, against what it records when the
+     same exception is caught inside it. Every value is from a run against
+     opentelemetry-sdk 1.45.2 (Python, start_as_current_span defaults);
+     change them together with the guide's prose.
+
+     Two-SVG pattern from obs-llm-truncated-call (wrapping flex row, panels
+     stack on a phone). 330-unit panels with min-width 294px keep 13.5-unit
+     labels >= 12px and 11.5-unit pixel eyebrows >= 10px.
+     The outcome is told by the values themselves (ERROR against UNSET, 1
+     against none), by the tile edge (solid heavy = recorded, dashed =
+     nothing recorded, as in obs-semconv-one-name) and by the closing line;
+     no status hue. The third tile is the same question in both panels. */ -}}
+{{- $panels := slice
+      (dict "id" "seo" "eyebrow" "EXCEPTION ESCAPES" "sub" "// raised out of the with block"
+            "tiles" (slice (dict "l" "span status" "v" "ERROR" "e" "solid") (dict "l" "exception events" "v" "1" "e" "solid") (dict "l" "code you wrote" "v" "none"))
+            "foot" "→ counted. the SDK did it."
+            "title" "Exception escapes the span: recorded for you"
+            "desc" "When the exception is raised out of the with block, the Python SDK sets the span status to ERROR and records one exception event. You wrote no error-handling code, and the failure is counted.")
+      (dict "id" "seo2" "eyebrow" "EXCEPTION CAUGHT" "sub" "// handled inside the span"
+            "tiles" (slice (dict "l" "span status" "v" "UNSET" "e" "dashed") (dict "l" "exception events" "v" "none" "e" "dashed") (dict "l" "code you wrote" "v" "try / except"))
+            "foot" "→ the trace says it went fine"
+            "title" "Exception caught inside the span: nothing recorded"
+            "desc" "When the same exception is caught inside the span, the status stays UNSET and no exception event is recorded. You wrote a try / except that returned a fallback, and the trace shows a successful span.") -}}
+<figure class="diagram">
+  <div class="diag-card" tabindex="0" style="padding:0.9rem 0.9rem 0.6rem;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;">
+    {{- range $panels }}
+    <svg viewBox="0 0 330 290" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-labelledby="{{ .id }}-title {{ .id }}-desc"
+         style="flex:1 1 330px;width:100%;max-width:330px;min-width:294px;display:block;font-family:var(--font-code);">
+      <title id="{{ .id }}-title">{{ .title }}</title>
+      <desc id="{{ .id }}-desc">{{ .desc }}</desc>
+      <rect x="0" y="0" width="330" height="290" fill="var(--fig-bg)"/>
+      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">{{ .eyebrow }}</text>
+      <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">{{ .sub }}</text>
+      {{- range $i, $t := .tiles }}
+      {{- $y := add 64 (mul $i 62) }}
+      {{- if eq $t.e "solid" }}
+      <rect x="24" y="{{ $y }}" width="282" height="52" fill="none" stroke="var(--mc-ramp-1)" stroke-width="2"/>
+      {{- else if eq $t.e "dashed" }}
+      <rect x="24" y="{{ $y }}" width="282" height="52" fill="none" stroke="var(--mc-ramp-3)" stroke-width="1" stroke-dasharray="4 3"/>
+      {{- else }}
+      <rect x="24" y="{{ $y }}" width="282" height="52" fill="none" stroke="var(--fig-bd)" stroke-width="1"/>
+      {{- end }}
+      <text x="36" y="{{ add $y 20 }}" fill="var(--mc-ink-secondary)" font-size="13.5">{{ $t.l }}</text>
+      <text x="36" y="{{ add $y 43 }}" fill="var(--heading)" font-size="20">{{ $t.v }}</text>
+      {{- end }}
+      <text x="24" y="270" fill="var(--heading)" font-size="13.5">{{ .foot }}</text>
+    </svg>
+    {{- end }}
+    </div>
+  </div>
+  <figcaption>Fig. — The same failure, twice. Python's SDK records an exception that leaves the span. One you catch leaves no mark unless you set the status yourself.</figcaption>
+</figure>
