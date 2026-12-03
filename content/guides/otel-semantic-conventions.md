@@ -202,5 +202,7 @@ Your job starts with custom spans around your own business logic. Look up the cl
 
 Next, give all of that telemetry an identity: [OTel Resource Attributes](/guides/otel-resource-attributes-and-service-naming/) covers the attributes that say which service, version, and environment produced it.
 
+{{< obs-mascot class="wizard" quip="I know the true name of every attribute. Speak http.status_code in my tower and nothing answers. It was renamed. I did not attend the meeting. The registry did, and the registry remembers everything." caption="Cluckdalf has memorised the registry twice. It changed both times." >}}
+
 <!-- TODO: Add section on the GenAI semantic conventions (gen_ai.*), now in open-telemetry/semantic-conventions-genai; the LLM observability guide covers them -->
 <!-- TODO: Add section on the K8s resource semantic conventions (k8s.*) -->

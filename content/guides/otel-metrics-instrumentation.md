@@ -225,6 +225,8 @@ Instrument every function and you get a firehose, not observability. Put instrum
 
 Internal helpers and pure computation rarely need a metric. If your framework's instrumentation already emits `http.server.request.duration`, don't build your own copy next to it. Fewer, sharper metrics beat more of them.
 
+{{< obs-mascot class="queen" quip="I asked for the p99. You brought me a counter. It goes up. How lovely. Bring me a histogram, with its boundaries in seconds, or bring me nothing at all." caption="Queen Henrietta has never once been satisfied by an average." >}}
+
 <!-- TODO: Add section on Views for renaming and attribute filtering -->
 <!-- TODO: Add section on exemplars: linking metric anomalies back to specific traces -->
 <!-- TODO: Add worked examples for Go, Java, Node.js, .NET metric APIs -->
