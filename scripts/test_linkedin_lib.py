@@ -249,3 +249,23 @@ def test_post_refuses_expired_token(site, announce, monkeypatch):
     monkeypatch.setenv("LINKEDIN_TOKEN_EXPIRES_AT", "2020-01-01T00:00:00Z")
     with pytest.raises(SystemExit, match="expired"):
         run(announce, monkeypatch, ["post", "--state", "state.json", "--key", "articles/a"])
+
+
+def test_post_looks_up_author_when_variable_is_unset(site, announce, monkeypatch):
+    write_md("content/articles/a.md", page_fm())
+    announce.save_state("state.json", ll.new_state())
+    calls = []
+
+    def fake_req(self, method, url, body=None, headers=None, raw=None):
+        calls.append((method, url, body))
+        if url.endswith("/v2/userinfo"):
+            return 200, {}, {"sub": "abc123"}
+        return 201, {"x-restli-id": "urn:li:share:7"}, None
+
+    monkeypatch.setattr(announce.LinkedIn, "_req", fake_req)
+    monkeypatch.setenv("LINKEDIN_ACCESS_TOKEN", "t")
+    monkeypatch.delenv("LINKEDIN_AUTHOR_URN", raising=False)
+    monkeypatch.delenv("LINKEDIN_TOKEN_EXPIRES_AT", raising=False)
+    run(announce, monkeypatch, ["post", "--state", "state.json", "--key", "articles/a"])
+    assert calls[0][1].endswith("/v2/userinfo")
+    assert calls[-1][2]["author"] == "urn:li:person:abc123"

@@ -31,21 +31,27 @@ the usual flow of flipping a draft to `false`, and makes reruns safe.
 1. **LinkedIn app.** At <https://www.linkedin.com/developers/apps> create an app
    (it needs a Company Page to attach to; the ScryOps page is fine), then under
    **Products** add *Share on LinkedIn* and *Sign In with LinkedIn using OpenID
-   Connect*. Both are self-serve, no review. Under **Auth**, add
-   `http://localhost:8765/callback` as an authorized redirect URL.
-2. **Credentials.** Put the app's client ID and secret in `.env` (gitignored):
+   Connect*. Both are self-serve, no review.
+2. **Credentials (terminal route only).** Under **Auth**, add
+   `http://localhost:8765/callback` as an authorized redirect URL, and put the
+   app's client ID and secret in `.env` (gitignored):
    ```
    LINKEDIN_CLIENT_ID=...
    LINKEDIN_CLIENT_SECRET=...
    ```
-3. **Token.** With the GitHub CLI signed in as radra23:
-   ```sh
-   python3 scripts/linkedin-auth.py
-   ```
-   It opens LinkedIn, you approve, and it saves the secret
-   `LINKEDIN_ACCESS_TOKEN` (in the `linkedin` environment) plus the variables
-   `LINKEDIN_AUTHOR_URN` and `LINKEDIN_TOKEN_EXPIRES_AT`. It creates the
-   environment if it's missing.
+3. **Token.** Either way takes two minutes:
+   - **In the browser:** open LinkedIn's
+     [token generator](https://www.linkedin.com/developers/tools/oauth/token-generator),
+     pick the app, tick `openid`, `profile` and `w_member_social`, request the
+     token and approve. Paste it as the secret `LINKEDIN_ACCESS_TOKEN` in the
+     `linkedin` environment, and set the repo variable
+     `LINKEDIN_TOKEN_EXPIRES_AT` to the expiry date (ISO, 60 days out).
+   - **From a terminal** (GitHub CLI signed in as radra23, app credentials in
+     `.env`, redirect `http://localhost:8765/callback` authorized on the app):
+     `python3 scripts/linkedin-auth.py` does all of the above.
+
+   `LINKEDIN_AUTHOR_URN` is optional: when unset, the workflow asks LinkedIn
+   who the token belongs to.
 4. **Approval gate.** Settings → Environments → `linkedin` → *Required
    reviewers* → add yourself. Optionally restrict deployment branches to
    `main`. Without a reviewer, posts go out unattended.
@@ -83,7 +89,7 @@ workflow manually with `page` set to `content/articles/foo.md` or
 
 Self-serve LinkedIn tokens last 60 days and come with no refresh token, so a
 human signs in again. Two weeks before expiry, *LinkedIn token expiry* opens an
-issue. Run `python3 scripts/linkedin-auth.py`; the next weekly check closes the
+issue. Issue a new token as in setup step 3; the next weekly check closes the
 issue. If the token does lapse, the post job fails with a re-auth message and
 the page stays queued, so nothing is lost.
 

@@ -14,7 +14,8 @@ plan  picks the next page to announce (oldest first, one per run, only once
       announces nothing, so turning this on never floods the feed.
 post  uploads the page's share card, creates the post, and records it.
 
-Environment for post: LINKEDIN_ACCESS_TOKEN, LINKEDIN_AUTHOR_URN, and
+Environment for post: LINKEDIN_ACCESS_TOKEN, optionally LINKEDIN_AUTHOR_URN
+(looked up from the token when unset), and
 optionally LINKEDIN_API_VERSION (YYYYMM) and LINKEDIN_TOKEN_EXPIRES_AT (ISO).
 Standard library only.
 """
@@ -175,6 +176,14 @@ class LinkedIn:
                 hint += " The LinkedIn-Version may be retired: set the LINKEDIN_API_VERSION repo variable to a newer YYYYMM."
             raise SystemExit(f"LinkedIn {method} {url.split('?')[0]} failed: HTTP {e.code}: {detail}{hint}")
 
+    def whoami(self):
+        """The token owner's person URN (needs the openid and profile scopes)."""
+        _, _, me = self._req("GET", f"{API}/v2/userinfo")
+        if not me or not me.get("sub"):
+            raise SystemExit("LinkedIn /v2/userinfo returned no member id. Set the LINKEDIN_AUTHOR_URN "
+                             "variable, or issue the token with the openid and profile scopes.")
+        return f"urn:li:person:{me['sub']}"
+
     def upload_image(self, owner, path):
         _, _, init = self._req("POST", f"{API}/rest/images?action=initializeUpload",
                                body={"initializeUploadRequest": {"owner": owner}})
@@ -225,14 +234,17 @@ def cmd_post(args):
         return
 
     token = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
-    if not token or not author.startswith("urn:li:person:"):
-        sys.exit("Missing LINKEDIN_ACCESS_TOKEN secret or LINKEDIN_AUTHOR_URN variable. "
-                 "Run scripts/linkedin-auth.py locally to set both.")
+    if not token:
+        sys.exit("Missing LINKEDIN_ACCESS_TOKEN secret in the `linkedin` environment. "
+                 "See docs/linkedin-announce.md, step 3.")
+    if author and not author.startswith("urn:li:person:"):
+        sys.exit(f"LINKEDIN_AUTHOR_URN must look like urn:li:person:..., got {author!r}.")
     check_expiry()
     if not args.no_live_check and not is_live(page.url):
         sys.exit(f"{page.url} is not live. Refusing to announce a 404.")
 
     li = LinkedIn(token, os.environ.get("LINKEDIN_API_VERSION", "").strip() or DEFAULT_API_VERSION)
+    author = author or li.whoami()
     image = None
     if page.card:
         try:
