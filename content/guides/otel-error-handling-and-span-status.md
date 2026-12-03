@@ -55,12 +55,14 @@ That span ends `UNSET`, with no events. The payment failed, the user saw a fallb
 If the failure matters, say so:
 
 ```python
+from opentelemetry.trace import StatusCode
+
 with tracer.start_as_current_span("process-payment") as span:
     try:
         payment_service.charge(amount)
     except PaymentDeclined as e:
         span.set_status(StatusCode.ERROR, "card declined")
-        span.set_attribute("error.type", type(e).__qualname__)
+        span.set_attribute("error.type", f"{type(e).__module__}.{type(e).__qualname__}")
         return fallback_response()
 ```
 
@@ -74,9 +76,9 @@ Three calls, three different jobs:
 
 **`span.set_status(StatusCode.ERROR)`** marks the span as failed. Error-rate metrics derived from spans count this. It adds no detail about what went wrong.
 
-**`span.record_exception(e)`** attaches the exception's type, message, and stack trace. It doesn't change the status. A span with a recorded exception and no `ERROR` status still counts as a success.
+**`span.record_exception(e)`** attaches the exception's type, message, and stack trace. It doesn't change the status. A span with a recorded exception and no `ERROR` status still counts as a success. You rarely need to call it yourself. The SDK records an exception that escapes, and the conventions no longer recommend recording one you caught and handled. For those, the status and `error.type` carry the signal.
 
-**`error.type`** is a span attribute, and it's the one people forget. It's a short, low-cardinality label for the class of failure: an exception type, or a status code as a string. It's a stable convention, and it's what lets you break an error rate down by cause without parsing stack traces.
+**`error.type`** is a span attribute, and it's the one people forget. It's a short, low-cardinality label for the class of failure: an exception type, or a status code as a string. For an exception, use the full class name with its module, `payments.PaymentDeclined`, which is the same value the SDK writes to `exception.type`. Pick one spelling per failure and keep it. Two labels for one cause split your breakdown in half. It's a stable convention, and it's what lets you break an error rate down by cause without parsing stack traces.
 
 The status description is free text for a human. Keep sensitive data out of it. Exception messages have a habit of quoting the input that upset them.
 
@@ -104,7 +106,7 @@ For your own business logic there's no table, so use one test: **did the operati
 - A validation error you returned cleanly: not an error. You did your job.
 - A retry that eventually succeeded: the attempts failed, the operation didn't.
 
-This matters for your error budget. Mark every 404 as an error and your budget burns on typos and expired links. Mark nothing you catch and it never burns at all.
+This matters for your error budget. Mark every 404 as an error and your budget burns on typos and expired links. Mark nothing you catch and it never burns at all. Either way the alert built on that budget is wrong: one pages you for typos, the other sleeps through a real outage. [How to Set Up Your First SLO and Burn Rate Alerts](/howtos/set-up-slo-burn-rate-alerts/) picks up from here, once the error rate underneath is one you trust.
 
 ## Auto-instrumentation
 
@@ -119,7 +121,7 @@ A stack trace tells you where. It doesn't tell you which decline code or which t
 
 ```python
 span.set_attributes({
-    "error.type": "payment_declined",
+    "error.type": "payments.PaymentDeclined",
     "payment.decline_code": "insufficient_funds",
     "payment.currency": "USD",
 })
@@ -138,6 +140,8 @@ Before you ship instrumented code:
 - [ ] Expected responses (404, 401, 422) aren't `ERROR` on server spans
 - [ ] Status descriptions carry no sensitive data
 - [ ] The error rate in your backend matches what you expect for the service
+
+{{< obs-mascot class="monk" quip="I caught the exception. I let it go. I returned the fallback and felt nothing. The span is UNSET. The dashboard is at peace. ...the customer is not at peace. Inner calm is not a status code. Set ERROR." caption="Master Pho reached perfect stillness by catching every exception and telling no one." >}}
 
 <!-- TODO: Add section on error propagation: when a child span errors, should the parent span also be set to ERROR? -->
 <!-- TODO: Add Go, Java, Node.js examples -->
