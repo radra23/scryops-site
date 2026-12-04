@@ -113,8 +113,9 @@ def test_commentary_has_lead_excerpt_link_and_tags(site):
     write_md("content/howtos/h.md", page_fm(title="Do the thing"))
     p = ll.load_pages()[0]
     text = ll.plain_text(p)
-    assert text.startswith("New how-to on scryops: Do the thing\n\n")
-    assert "Read it here: https://scryops.dev/howtos/h/" in text
+    assert text.startswith("An excerpt (with parens) and a #hash.\n\n")
+    assert "Do the thing" not in text            # the title is left to the link preview
+    assert "New how-to on scryops: https://scryops.dev/howtos/h/" in text
     assert text.endswith("#OpenTelemetry #BestPractices #CICD")
     assert "—" not in text
 
@@ -269,3 +270,49 @@ def test_post_looks_up_author_when_variable_is_unset(site, announce, monkeypatch
     run(announce, monkeypatch, ["post", "--state", "state.json", "--key", "articles/a"])
     assert calls[0][1].endswith("/v2/userinfo")
     assert calls[-1][2]["author"] == "urn:li:person:abc123"
+
+
+# ---------- hook-first text, single title, pacing ----------
+
+def test_text_opens_on_the_first_sentence_of_the_excerpt():
+    p = ll.Page("guides/x", "guides", "x", "x", "Title", "A hook, with error.type and v1.45.0 inside. Then the rest. And more.",
+                TODAY, ["SLOs"], "https://scryops.dev/guides/x/")
+    assert ll.plain_text(p).split("\n\n") == [
+        "A hook, with error.type and v1.45.0 inside.", "Then the rest. And more.",
+        "New guide on scryops: https://scryops.dev/guides/x/", "#SLOs"]
+
+
+def test_text_without_excerpt_falls_back_to_the_title():
+    p = ll.Page("qa/x", "qa", "x", "x", "A question?", "", TODAY, [], "https://scryops.dev/qa/x/")
+    assert ll.plain_text(p) == "New Q&A on scryops: A question?\n\nhttps://scryops.dev/qa/x/"
+
+
+def test_preview_uses_the_card_title_when_there_is_one(site):
+    write_md("content/guides/a.md", page_fm(title="The Long Page Title", extra='card:\n  mascot: owl\n  title: "Short Card Title"'))
+    write_md("content/guides/b.md", page_fm(title="Plain", extra="card:\n  mascot: owl"))
+    a, b = ll.load_pages()
+    assert ll.post_payload(a, "urn:li:person:x")["content"]["article"]["title"] == "Short Card Title"
+    assert ll.post_payload(b, "urn:li:person:x")["content"]["article"]["title"] == "Plain"
+
+
+def test_next_slot_respects_weekdays_and_gap():
+    tue_wed_thu = ll.post_days("tue,wed,thu")
+    state = ll.new_state()
+    fri = dt.date(2026, 12, 4)
+    assert ll.next_slot(state, fri, tue_wed_thu, 2) == dt.date(2026, 12, 8)          # no post yet: next Tuesday
+    state["posts"]["guides/a"] = {"status": "announced", "at": "2026-12-08T09:00:00+00:00"}
+    assert ll.next_slot(state, dt.date(2026, 12, 9), tue_wed_thu, 2) == dt.date(2026, 12, 10)   # Tue -> Thu
+    assert ll.next_slot(state, dt.date(2026, 12, 9), tue_wed_thu, 3) == dt.date(2026, 12, 15)   # Fri is out
+    assert ll.post_days("") == set(range(7)) and ll.post_days("Monday, fri") == {0, 4}
+
+
+def test_paced_plan_holds_on_a_friday_but_manual_run_does_not(site, announce, monkeypatch, capsys):
+    pages = pages_fixture(site)
+    announce.save_state("state.json", ll.baseline(ll.new_state(), pages, dt.date(2026, 10, 1), "t"))
+    base = ["plan", "--state", "state.json", "--today", "2026-12-04", "--rounds", "1"]
+    run(announce, monkeypatch, base + ["--pace"])
+    assert outputs(capsys)["key"] == ""
+    run(announce, monkeypatch, base)
+    assert outputs(capsys)["key"] == "guides/today"
+    run(announce, monkeypatch, ["plan", "--state", "state.json", "--today", "2026-12-08", "--rounds", "1", "--pace"])
+    assert outputs(capsys)["key"] == "guides/today"
