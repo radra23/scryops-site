@@ -122,7 +122,8 @@ def cmd_image(args):
             note = f"`linkedin_image: {page.image}` is not a PNG or JPEG under `static/`. {fallback}"
     else:
         target = stem + ".png"
-        cmd = ["node", args.renderer, page.url, target, "--nth", str(page.figure_nth)]
+        cmd = ["node", args.renderer, page.url, target, "--nth", str(page.figure_nth),
+               "--title", page.card_title or page.title]
         try:
             run = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
             code, detail = run.returncode, (run.stderr or run.stdout).strip()[-400:]

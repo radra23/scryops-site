@@ -86,10 +86,22 @@ linkedin_text: |           # your own post text instead of the generated one
 
 A LinkedIn post carries either a link preview or a large image, not both. Posts
 go out as **image posts**: the page's first figure, screenshotted from the live
-site in the dark theme, with the link in the text. The figure's caption is left
-out and a small `scryops.dev/...` source line is added. The run summary shows
-the exact image before you approve, with its alt text (taken from the figure's
-own description).
+site in the dark theme, with the link in the text.
+
+A feed shows an image about 390px wide on a phone and crops anything taller than
+4:5, so the image is built to fill that frame:
+
+- It is cropped to the figure's panels, without the card around them or the caption.
+- Two-panel figures are stacked, with the scryops wordmark, the card's title and
+  the page address in a column beside them. Wide figures (diagrams, charts) get
+  those above and below. The renderer keeps whichever layout leaves the text larger.
+- The title is the one line that is readable in the feed without tapping (about
+  14px on a phone). Figure labels come out near 9px on a phone and 13px on desktop.
+- A caveat in the caption survives as a note: a caption that says "illustrative"
+  adds "Illustrative numbers, not a measurement."
+
+The run summary shows the exact image before you approve, with its alt text
+(taken from the figure's own description).
 
 Per page, in frontmatter:
 
