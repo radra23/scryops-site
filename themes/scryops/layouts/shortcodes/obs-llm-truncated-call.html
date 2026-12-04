@@ -69,7 +69,12 @@
       <text x="328" y="198" fill="var(--heading)" font-size="13.5" text-anchor="end">{{ $respModel }}</text>
 
       <text x="16" y="230" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">TRUNCATED</text>
-      <text x="16" y="250" fill="var(--heading)" font-size="13.5">"{{ $answer }}</text>
+      {{- /* Curly opening quote, not a straight ": a lone straight quote in SVG
+           text leaves Hugo's minifier (--minify) in XML mode for the rest of the
+           page, which strips the space after inline tags and emits empty
+           elements as <i/>. The quote is deliberately never closed: the answer
+           was cut off. */}}
+      <text x="16" y="250" fill="var(--heading)" font-size="13.5">“{{ $answer }}</text>
       <rect x="{{ add 16 (mul 8.1 (add (len $answer) 1)) }}" y="239" width="7" height="14" fill="var(--mc-ramp-1)"/>
       <text x="16" y="282" fill="var(--heading)" font-size="13.5">→ half an answer, as a success</text>
     </svg>
