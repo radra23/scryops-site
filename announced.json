@@ -135,6 +135,12 @@
       "status": "baseline",
       "url": "https://scryops.dev/guides/otel-context-propagation/"
     },
+    "guides/otel-error-handling-and-span-status": {
+      "at": "2026-12-04T09:06:38+00:00",
+      "status": "announced",
+      "url": "https://scryops.dev/guides/otel-error-handling-and-span-status/",
+      "urn": "urn:li:share:7534543677314994177"
+    },
     "guides/pii-in-telemetry": {
       "at": "2026-10-13T17:17:10+00:00",
       "status": "baseline",
