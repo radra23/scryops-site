@@ -1,6 +1,8 @@
 {
   "alt": "Twenty request durations between 12 milliseconds and 0.8 seconds, recorded in seconds against the default boundaries 0, 5, 10, 25, 50 and up. All twenty land in the 0 to 5 bucket and every other bucket is empty, so every percentile reads as somewhere under 5 seconds. The same twenty requests against boundaries of 0.025, 0.05, 0.1, 0.25, 0.5 and 1 second. They spread across six buckets with counts 3, 6, 5, 3, 2 and 1, which puts the median near 60 milliseconds and the 99th percentile under one second.",
-  "width": 1264,
-  "height": 1420,
-  "layout": "stacked"
+  "width": 1686,
+  "height": 1902,
+  "layout": "stacked",
+  "note": "Illustrative numbers, not a measurement.",
+  "fill": 0.59
 }
