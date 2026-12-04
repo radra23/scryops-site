@@ -15,6 +15,9 @@ capitalizeListTitles = false
   # loads from Substack until the reader clicks. The subscribe block links to
   # "<newsletter_url>/subscribe"; leave empty to hide the block and footer link.
   newsletter_url = "https://scryops.substack.com"
+  # Google Search Console ownership token (HTML tag method). Emitted on the
+  # homepage only; leave empty to drop the tag. Don't remove it once verified.
+  google_site_verification = "ndYrnb8ZurHrDuedXfqyIVcKGfW4XQMT-mpLhXwF-vI"
 
 [params.analytics]
   # Umami tracker is self-hosted (themes/scryops/assets/js/vendor/umami.js);
