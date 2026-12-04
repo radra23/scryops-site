@@ -10,7 +10,7 @@
        duration  bar length             the measurement
        depth     left indent per level  parent/child structure
        self/wait solid vs hatched       WHERE the time actually went
-       critical  3.5px outline          emphasis (never a tint)
+       critical  offset outline ring    emphasis (never a tint)
        kind      fill ramp + border weight + dash   auto / manual / error
 
      Set "self" on any span with children: the remainder renders hatched as
@@ -21,8 +21,10 @@
      there, not where the time went — so it rides its own channels: fill
      ramp (auto ramp-3 -> manual ramp-2 -> error ramp-1), border weight
      (1 -> 2 -> 1.5px), and border style (solid -> solid -> dashed, plus a
-     ✕ appended to the name). critical still only ever adds weight (3.5px),
-     never a fill change, on top of whatever kind already set.
+     ✕ appended to the name). critical never touches the bar itself: it is an
+     offset ring (4 units out, 1.5px, no fill) around the whole span. The
+     border and an error span's fill are both full ink, so the old 3.5px
+     stroke merged into the bar; a gap of ground is what makes it read.
 
        {{< obs-waterfall title="POST /checkout" total="240" critical="3"
              units="milliseconds · solid = self time, hatched = waiting on children"
@@ -68,7 +70,7 @@
 {{- end -}}
 {{- $aria := printf "Span waterfall%s, total %v%s. %s.%s Bars are separated by position and length; solid marks self time and hatching marks waiting. Span kind (auto-instrumented, manual, or failed) is carried by border weight and dash style, and a ✕ on failed spans — never colour alone."
      (cond (.Get "title") (printf " of %s" (lower (.Get "title"))) "") $hi $unit (delimit $sd ". ")
-     (cond (ge $crit 0) (printf " %s carries a heavy outline as the span owning the latency." (index (index $spans $crit) "name")) "") -}}
+     (cond (ge $crit 0) (printf " %s is ringed with an offset outline as the span owning the latency." (index (index $spans $crit) "name")) "") -}}
 
 <figure class="diagram">
   {{- /* 0.9rem padding, not the card default 20px: the SVG holds min-width:680px
@@ -109,8 +111,8 @@
       {{- $depth := index $s "depth" | default 0 | int -}}
       {{- $nmX := add 4 (mul $depth 13) -}}
       {{- /* kind: fill ramp + border weight + dash, orthogonal to self/wait
-           and to critical — critical only ever adds weight, never a fill
-           change, on top of whatever kind already set. */ -}}
+           and to critical — critical is a separate ring drawn around the
+           span, so the bar keeps whatever kind already set. */ -}}
       {{- $kind := index $s "kind" | default "auto" -}}
       {{- $fill := "var(--mc-ramp-3)" -}}
       {{- $baseW := 1.0 -}}
@@ -119,7 +121,7 @@
       {{- if eq $kind "manual" }}{{ $fill = "var(--mc-ramp-2)" }}{{ $baseW = 2.0 }}
       {{- else if eq $kind "error" }}{{ $fill = "var(--mc-ramp-1)" }}{{ $baseW = 1.5 }}{{ $dash = "3 2" }}{{ $nmSuffix = " ✕" }}
       {{- end -}}
-      {{- $selfSW := cond $on 3.5 $baseW }}
+      {{- $valDX := cond $on 12 8 }}
       <text x="{{ $nmX }}" y="{{ add $y (sub $bar 4) }}"
             class="obs-wf__nm{{ if $on }} on{{ end }}">{{ index $s "name" }}{{ $nmSuffix }}</text>
       {{- if gt $wTot (add $wSelf 0.5) }}
@@ -127,8 +129,12 @@
             fill="url(#{{ $hatchID }})" stroke="var(--mc-ink)" stroke-width="1"/>
       {{- end }}
       <rect x="{{ $x0 }}" y="{{ $y }}" width="{{ $wSelf }}" height="{{ $bar }}"
-            fill="{{ $fill }}" stroke="var(--mc-ink)" stroke-width="{{ $selfSW }}" stroke-dasharray="{{ $dash }}"/>
-      <text x="{{ add (add $x0 $wTot) 8 }}" y="{{ add $y (sub $bar 4) }}"
+            fill="{{ $fill }}" stroke="var(--mc-ink)" stroke-width="{{ $baseW }}" stroke-dasharray="{{ $dash }}"/>
+      {{- if $on }}
+      <rect x="{{ sub $x0 4 }}" y="{{ sub $y 4 }}" width="{{ add $wTot 8 }}" height="{{ add $bar 8 }}"
+            fill="none" stroke="var(--mc-ink)" stroke-width="1.5"/>
+      {{- end }}
+      <text x="{{ add (add $x0 $wTot) $valDX }}" y="{{ add $y (sub $bar 4) }}"
             class="obs-wf__val{{ if $on }} on{{ end }}">{{ $d }}{{ $unit }}</text>
       {{- end }}
     </svg>
