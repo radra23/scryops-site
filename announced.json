@@ -100,6 +100,12 @@
       "status": "baseline",
       "url": "https://scryops.dev/guides/high-throughput-logging/"
     },
+    "guides/llm-observability": {
+      "at": "2026-12-04T09:41:07+00:00",
+      "status": "announced",
+      "url": "https://scryops.dev/guides/llm-observability/",
+      "urn": "urn:li:share:7534552355044904961"
+    },
     "guides/log-based-monitoring": {
       "at": "2026-10-13T17:17:10+00:00",
       "status": "baseline",
