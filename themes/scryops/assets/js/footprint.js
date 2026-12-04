@@ -91,6 +91,84 @@
     });
   }
 
+  // --- field vitals (RUM-lite) ---------------------------------------------
+  // LCP, CLS and INP from the same Performance API the badge reads, sent as ONE
+  // Umami custom event when the page is hidden (the only point all three are
+  // final). No library, no new endpoint: if Umami isn't loaded, this is a no-op.
+  // Umami can't do percentiles, so values go out pre-bucketed (see summarize).
+  var vitals = {};
+  function observe(type, cb, opts) {
+    var PO = window.PerformanceObserver;
+    if (!PO || !PO.supportedEntryTypes || PO.supportedEntryTypes.indexOf(type) < 0) return false;
+    try {
+      new PO(function (list) { list.getEntries().forEach(cb); })
+        .observe(Object.assign({ type: type, buffered: true }, opts || {}));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // LCP: the latest candidate wins.
+  observe('largest-contentful-paint', function (e) { vitals.lcp = e.startTime; });
+
+  // CLS: largest "session window" (shifts <1s apart, window ≤5s), per web.dev.
+  // A page that never shifts has CLS 0 (good), not "unmeasured": seed it once
+  // the observer is known to work, so stable pages don't land in 'n/a'.
+  var win = { value: 0, first: 0, last: 0 };
+  function onShift(e) {
+    if (e.hadRecentInput) return;
+    if (win.value && e.startTime - win.last < 1000 && e.startTime - win.first < 5000) {
+      win.value += e.value;
+    } else {
+      win = { value: e.value, first: e.startTime, last: e.startTime };
+    }
+    win.last = e.startTime;
+    vitals.cls = Math.max(vitals.cls || 0, win.value);
+  }
+  if (observe('layout-shift', onShift)) vitals.cls = vitals.cls || 0;
+
+  // INP (approx.): slowest interaction. True INP drops one outlier per 50
+  // interactions; reading sessions here rarely get near 50.
+  // `event` only reports interactions ≥40ms, so a fast click would look like
+  // "no interaction" ('n/a'). `first-input` is emitted for the first tap/click/
+  // key regardless of speed, so any interacting reader gets a real INP bucket.
+  function onInteraction(e) {
+    if (e.interactionId || e.entryType === 'first-input') {
+      vitals.inp = Math.max(vitals.inp || 0, e.duration);
+    }
+  }
+  observe('event', onInteraction, { durationThreshold: 40 });
+  observe('first-input', onInteraction);
+
+  // Labels, not raw values: Umami shows a property as a share of its values,
+  // so "good 84%" is directly readable; raw ms would be hundreds of rows.
+  // Thresholds are the Core Web Vitals cut-offs. 'n/a' (Safari has no LCP/INP;
+  // no interaction → no INP) keeps the denominator honest instead of silently
+  // describing only Chromium readers who clicked.
+  function summarize(v) {
+    function rate(x, good, poor) {
+      return x == null ? 'n/a' : x <= good ? 'good' : x <= poor ? 'ni' : 'poor';
+    }
+    if (v.lcp == null && v.cls == null && v.inp == null) return null;
+    return {
+      lcp: rate(v.lcp, 2500, 4000),
+      inp: rate(v.inp, 200, 500),
+      cls: rate(v.cls, 0.1, 0.25)
+    };
+  }
+
+  var sent = false;
+  function sendVitals() {
+    if (sent || !window.umami || typeof window.umami.track !== 'function') return;
+    var payload = summarize(vitals);
+    if (!payload) return;
+    sent = true;
+    try { window.umami.track('vitals', payload); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') sendVitals();
+  });
+  window.addEventListener('pagehide', sendVitals);
+
   // Run after load so late/async resources are included.
   if (document.readyState === 'complete') setTimeout(render, 0);
   else window.addEventListener('load', function () { setTimeout(render, 200); });
