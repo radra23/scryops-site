@@ -8,7 +8,8 @@
 Run by .github/workflows/linkedin.yml; the logic lives in linkedin_lib.py.
 
 plan  picks the next page to announce (oldest first, one per run, only once
-      its URL answers 200 on the live site) and writes `key=` and
+      its URL answers 200 on the live site; with --pace, only on the allowed
+      weekdays and a minimum number of days after the previous post) and writes `key=` and
       `state_changed=` to $GITHUB_OUTPUT plus a preview to the job summary.
       With no ledger yet it records every live page as a baseline and
       announces nothing, so turning this on never floods the feed.
@@ -124,6 +125,15 @@ def cmd_plan(args):
 
     queue = ll.pending(pages, state, today)
     later = ll.scheduled(pages, state, today)
+    if args.pace and queue:
+        slot = ll.next_slot(state, today, ll.post_days(args.days), args.min_gap)
+        if slot > today:
+            names = ", ".join(f"`{p.key}`" for p in queue)
+            summary(f"## LinkedIn: holding until {slot:%A %-d %B}\n\n{len(queue)} page(s) queued: {names}.\n\n"
+                    f"Automatic posts go out on {args.days} with at least {args.min_gap} day(s) between them. "
+                    "To post one now, run this workflow manually.\n")
+            gh_output(key="", state_changed=str(changed).lower())
+            return
     chosen = None
     for attempt in range(max(1, args.rounds)):
         for page in queue:
@@ -272,6 +282,10 @@ def main():
     p.add_argument("--rounds", type=int, default=int(os.environ.get("LIVE_CHECK_ROUNDS", "4")))
     p.add_argument("--wait", type=int, default=30, help="seconds between live-check rounds")
     p.add_argument("--no-live-check", action="store_true")
+    p.add_argument("--pace", action="store_true", help="apply the weekday and minimum-gap rules (automatic runs)")
+    p.add_argument("--days", default=os.environ.get("LINKEDIN_POST_DAYS", "").strip() or ll.DEFAULT_POST_DAYS)
+    p.add_argument("--min-gap", type=int,
+                   default=int(os.environ.get("LINKEDIN_MIN_GAP_DAYS", "").strip() or ll.DEFAULT_MIN_GAP_DAYS))
     p.set_defaults(func=cmd_plan)
 
     p = sub.add_parser("post")

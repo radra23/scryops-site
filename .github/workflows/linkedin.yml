@@ -57,7 +57,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Load ledger
         run: bash scripts/linkedin-state.sh fetch "$RUNNER_TEMP/announced.json"
@@ -69,8 +69,13 @@ jobs:
           AGAIN: ${{ inputs.again }}
           # Right after a deploy, give the Pages CDN a couple of minutes.
           ROUNDS: ${{ github.event_name == 'workflow_run' && '4' || '1' }}
+          # Automatic runs keep to the posting days and gap; manual runs don't.
+          PACE: ${{ github.event_name != 'workflow_dispatch' }}
+          LINKEDIN_POST_DAYS: ${{ vars.LINKEDIN_POST_DAYS }}
+          LINKEDIN_MIN_GAP_DAYS: ${{ vars.LINKEDIN_MIN_GAP_DAYS }}
         run: |
           args=(--state "$RUNNER_TEMP/announced.json" --rounds "$ROUNDS")
+          [ "$PACE" = "true" ] && args+=(--pace)
           [ -n "$PAGE" ] && args+=(--ref "$PAGE")
           [ "$AGAIN" = "true" ] && args+=(--again)
           python3 scripts/linkedin-announce.py plan "${args[@]}"
@@ -98,7 +103,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Load ledger
         run: bash scripts/linkedin-state.sh fetch "$RUNNER_TEMP/announced.json"

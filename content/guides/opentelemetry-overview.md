@@ -78,6 +78,7 @@ Resource attributes are defined by OTel [semantic conventions](/guides/otel-sema
 
 **By signal:**
 - [Structured Logging: Making Your Logs Machine-Readable](/guides/structured-logging-machine-readable/) — what schema-consistent logs unlock for automated analysis
+- [OTel Metrics Instrumentation](/guides/otel-metrics-instrumentation/) — the seven instrument types and when to use each
 
 **By concept:**
 - [Context Propagation](/guides/otel-context-propagation/) — how trace context crosses service boundaries
@@ -89,7 +90,6 @@ Resource attributes are defined by OTel [semantic conventions](/guides/otel-sema
 - [Instrument a Java Service](/howtos/instrument-java-service-opentelemetry/)
 
 <!-- Re-add each link here as its page is published (all still draft on 2026-10-03):
-- [OTel Metrics Instrumentation](/guides/otel-metrics-instrumentation/) — the six instrument types and when to use each
 - [Exporter Configuration](/guides/otel-exporter-configuration/) — wiring the SDK and Collector to your backend
 - [SDK Direct vs Collector](/qa/otel-collector-vs-sdk-direct/) — when to use each
 - [Instrument a Python Service](/howtos/instrument-python-service-opentelemetry/)

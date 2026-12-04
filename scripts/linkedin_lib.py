@@ -34,6 +34,14 @@ LEAD = {
     "qa": "New Q&A on scryops",
 }
 
+# Pacing for automatic runs: which weekdays a post may be offered on, and the
+# minimum number of calendar days between two posts. Manual runs ignore both.
+DEFAULT_POST_DAYS = "tue,wed,thu"
+DEFAULT_MIN_GAP_DAYS = 2
+WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'])")
+CARD_TITLE = re.compile(r"^card:[ \t]*\n(?:[ \t]+.*\n)*?[ \t]+title:[ \t]*(.+)$", re.M)
+
 # Characters LinkedIn's "little text" format reserves in post commentary.
 # Unescaped, they silently truncate the post or turn into mentions/templates.
 RESERVED = set("\\|{}@[]()<>#*_~")
@@ -101,6 +109,12 @@ class Page:
     card: str = ""
     enabled: bool = True
     custom_text: str = None
+    card_title: str = ""        # the shorter title drawn on the share card, when set
+
+
+def card_title(fm):
+    m = CARD_TITLE.search(fm + "\n")
+    return _unquote(m.group(1)) if m else ""
 
 
 def page_url(fm, section, stem, site=SITE):
@@ -134,6 +148,7 @@ def load_pages(site=SITE):
             card=card if os.path.exists(card) else "",
             enabled=(scalar(fm, "linkedin") or "").lower() != "false",
             custom_text=scalar(fm, "linkedin_text"),
+            card_title=card_title(fm),
         ))
     pages.sort(key=lambda p: (p.date, p.key))
     return pages
@@ -174,10 +189,14 @@ def plain_text(page):
             tags.append("#" + h)
         if len(tags) == MAX_HASHTAGS:
             break
-    parts = [f"{LEAD.get(page.section, 'New on scryops')}: {page.title}"]
+    # Open on the excerpt's first sentence (the hook). The title is left to the
+    # link preview right below the text, so the post doesn't say it twice.
+    lead = LEAD.get(page.section, "New on scryops")
     if page.excerpt:
-        parts.append(page.excerpt)
-    parts.append(f"Read it here: {page.url}")
+        parts = SENTENCE_END.split(page.excerpt.strip(), maxsplit=1)
+        parts.append(f"{lead}: {page.url}")
+    else:
+        parts = [f"{lead}: {page.title}", page.url]
     if tags:
         parts.append(" ".join(tags))
     return "\n\n".join(parts)
@@ -191,7 +210,9 @@ def commentary(page):
 
 
 def post_payload(page, author, image_urn=None):
-    article = {"source": page.url, "title": page.title}
+    # Prefer the card's title: it is the one drawn on the thumbnail, so the
+    # preview shows a single title instead of two different ones.
+    article = {"source": page.url, "title": page.card_title or page.title}
     if page.excerpt:
         article["description"] = page.excerpt
     if image_urn:
@@ -234,6 +255,26 @@ def pending(pages, state, today):
     """Pages to announce, oldest first: published, dated today or earlier, not opted out, not in the ledger."""
     return [p for p in pages
             if p.enabled and p.date <= today and p.key not in state["posts"]]
+
+
+def post_days(spec):
+    """'tue,wed,thu' -> {1, 2, 3}; an empty or unusable spec allows every day."""
+    days = {WEEKDAYS.index(d[:3]) for d in re.split(r"[,\s]+", (spec or "").lower()) if d[:3] in WEEKDAYS}
+    return days or set(range(7))
+
+
+def last_announced(state):
+    dates = [parse_date(v.get("at")) for v in state["posts"].values() if v.get("status") == "announced"]
+    return max((d for d in dates if d), default=None)
+
+
+def next_slot(state, today, days, min_gap):
+    """The first date, today or later, on an allowed weekday and min_gap days after the last post."""
+    last = last_announced(state)
+    day = max(today, last + dt.timedelta(days=min_gap)) if last else today
+    while day.weekday() not in days:
+        day += dt.timedelta(days=1)
+    return day
 
 
 def scheduled(pages, state, today):

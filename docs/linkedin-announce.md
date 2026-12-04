@@ -24,6 +24,10 @@ the usual flow of flipping a draft to `false`, and makes reruns safe.
   baseline and nothing is posted. Turning this on never floods your feed.
 - **One page per run**, oldest first. The daily run (07:41 UTC) drains any queue
   and catches pages that weren't live when their deploy finished.
+- **Paced.** Automatic runs only offer a post on Tuesday, Wednesday or Thursday,
+  and at least two days after the previous one, so a batch of merges becomes
+  about two posts a week. The run summary says which day it is holding for.
+  Manual runs ignore the pacing.
 - **Future-dated pages** wait: Hugo only builds them in a deploy after their date.
 
 ## One-time setup
@@ -78,8 +82,10 @@ linkedin_text: |           # your own post text instead of the generated one
 ```
 
 `#Words` become real LinkedIn hashtags; everything else is escaped for you.
-The generated text is the section lead and title, the excerpt, the link, and up
-to three hashtags from `tags`.
+The generated text opens on the excerpt's first sentence, then the rest of the
+excerpt, the link, and up to three hashtags from `tags`. The title is left to
+the link preview, which uses `card.title` when the page has one, so it matches
+the title drawn on the thumbnail.
 
 **Announce an older page** (for example one swallowed by the baseline): run the
 workflow manually with `page` set to `content/articles/foo.md` or
@@ -98,6 +104,8 @@ the page stays queued, so nothing is lost.
 | What | Where |
 |---|---|
 | API version (`YYYYMM`, default `202608`) | repo variable `LINKEDIN_API_VERSION`; bump it when LinkedIn retires a version |
+| Posting days (default `tue,wed,thu`) | repo variable `LINKEDIN_POST_DAYS` |
+| Days between posts (default `2`) | repo variable `LINKEDIN_MIN_GAP_DAYS` |
 | Post text template | `plain_text()` in `scripts/linkedin_lib.py` |
 | Ledger | `announced.json` on branch `linkedin-state` (edit by hand to skip or reset) |
 | Workflows | `.github/workflows/linkedin.yml`, `.github/workflows/linkedin-token-check.yml` |
