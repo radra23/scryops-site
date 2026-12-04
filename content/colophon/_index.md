@@ -13,7 +13,7 @@ arrives at its numbers. Awareness, not absolution.
   <div class="scry-colophon__cmd"><b>scry@ops</b>:~$ cat colophon.txt</div>
   <div class="scry-colophon__row"><span class="scry-colophon__k">generator</span><span class="scry-colophon__v">Hugo · static HTML, no server runtime</span></div>
   <div class="scry-colophon__row"><span class="scry-colophon__k">delivery</span><span class="scry-colophon__v">prebuilt files served as-is</span></div>
-  <div class="scry-colophon__row"><span class="scry-colophon__k">analytics</span><span class="scry-colophon__v"><a href="https://umami.is/">Umami</a> · cookieless, no personal data · script self-hosted; page-view events go to Umami Cloud</span></div>
+  <div class="scry-colophon__row"><span class="scry-colophon__k">analytics</span><span class="scry-colophon__v"><a href="https://umami.is/">Umami</a> · cookieless, no personal data · script self-hosted; page-view and page-speed events go to Umami Cloud</span></div>
   <div class="scry-colophon__row"><span class="scry-colophon__k">newsletter</span><span class="scry-colophon__v"><a href="https://scryops.substack.com">Substack</a> · a plain link, nothing loads from Substack until you click</span></div>
   <div class="scry-colophon__row"><span class="scry-colophon__k">feed</span><span class="scry-colophon__v"><a href="/index.xml">RSS</a> · every article, guide, how-to and Q&amp;A, with its excerpt</span></div>
   <div class="scry-colophon__row"><span class="scry-colophon__k">offline</span><span class="scry-colophon__v">service worker · reads from cache when the network drops</span></div>
@@ -42,11 +42,17 @@ year lands beside it so the trend is visible, not just asserted.
 Measured from the built site (`public/`), gzipped, by
 [`scripts/footprint-report.py`](https://github.com/radra23/scryops-site/blob/main/scripts/footprint-report.py)
 — inspectable and reproducible: run it after a build and you get these numbers.
-One third-party call: the Umami page-view event, a small POST to
-gateway.umami.is on every page. Pressing the newsletter's Subscribe button
-sends one more small event the same way, so we can see which pages lead to
-sign-ups. Everything else (HTML, CSS, JS, fonts, diagrams and the analytics
-script itself) comes from this site. Every page sits well within its per-template budget
+One third-party destination: Umami, at gateway.umami.is. Every page sends it
+two small POSTs: the page-view event on load, and a page-speed event when you
+leave or switch tabs. That second one carries three words and nothing else: how
+fast the main content appeared (LCP), how quickly the page answered your first
+click or key (INP), and whether the layout jumped (CLS), each graded `good`,
+`ni` (needs improvement), `poor`, or `n/a` when your browser doesn't measure it.
+No timings, no element names, no scroll or click positions: grades are enough
+to tell which pages read slowly, so that's all that leaves your browser.
+Pressing the newsletter's Subscribe button sends one more small event the same
+way, so we can see which pages lead to sign-ups. Everything else (HTML, CSS,
+JS, fonts, diagrams and the analytics script itself) comes from this site. Every page sits well within its per-template budget
 (article 100 KB, guide 200 KB, front page 120 KB), and the whole site is small
 enough to cache offline in full.
 
@@ -93,8 +99,9 @@ way you'd treat a sampled trace rather than a billing record.
   `Timing-Allow-Origin` header return `transferSize: 0`. Fonts are now all
   self-hosted and counted, diagrams are pre-rendered SVG with no library to
   load, and the Umami script is self-hosted too, so the meter sees it. What's
-  still hidden is the page-view event Umami posts to its own server, which
-  sends no such header. It's a small request, but the badge can't weigh it.
+  still hidden is what Umami posts to its own server (the page-view event, and
+  the page-speed event sent as you leave), which sends no such header. They're
+  small requests, but the badge can't weigh them.
 - **It's modelled averages, not your request.** The SWD model uses
   global-average energy intensities and grid carbon — not your actual device,
   network, or the grid where the page was served. It's a rigorous industry
