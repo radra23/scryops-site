@@ -6,6 +6,9 @@
        dash           solid -> 9 5 -> 1 6 (round cap) -> 4 3
        marker         filled disc -> filled square -> open ring -> diamond
      Series are labelled at their right-hand line END. No legend anywhere.
+     End labels hold at least 18 units apart: a label keeps its line's y unless
+     that would put it within 18 of the one above, and a moved label gets a
+     short leader back to its line end.
 
      THRESHOLD is a dashed rule labelled in place — never a tinted band above
      or below the line. That band is what every hand-built version reached for,
@@ -67,6 +70,27 @@
      (dict "w" "2.4" "dash" "1 6" "cap" "round" "mark" "ring"   "step" "var(--mc-ramp-1)")
      (dict "w" "1.8" "dash" "4 3" "cap" "butt"  "mark" "diamond" "step" "var(--mc-ramp-3)") -}}
 
+{{- /* ── end labels: spread so two series ending close together never
+     overprint. Sorted top-down by line-end y; each keeps its own y unless it
+     would sit within $labelGap of the one above. Keyed by series index. ── */ -}}
+{{- $labelGap := 18.0 -}}
+{{- $ends := slice -}}
+{{- range $si, $s := $series -}}
+  {{- $vals := index $s "values" | default slice -}}
+  {{- if and (index $s "label") (gt (len $vals) 0) -}}
+    {{- $last := index $vals (sub (len $vals) 1) | float -}}
+    {{- $ends = $ends | append (dict "si" $si "y" (add (sub $pb (mul (div $last $hi) $ih)) 4.0)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $endY := dict -}}
+{{- $prevY := -1000.0 -}}
+{{- range sort $ends "y" -}}
+  {{- $y := index . "y" -}}
+  {{- if lt $y (add $prevY $labelGap) }}{{ $y = add $prevY $labelGap }}{{ end -}}
+  {{- $endY = merge $endY (dict (string (index . "si")) $y) -}}
+  {{- $prevY = $y -}}
+{{- end -}}
+
 {{- /* ── aria: names the channels and the shapes, never the colours ── */ -}}
 {{- $sd := slice -}}
 {{- range $i, $s := $series -}}
@@ -119,21 +143,33 @@
         {{- $y := sub $pb (mul (div ($v | float) $hi) $ih) -}}
         {{- $pts = $pts | append (printf "%.2f,%.2f" $x $y) -}}
       {{- end }}
-      <polyline points="{{ delimit $pts " " }}" fill="none" stroke="{{ index $c "step" }}"
-        stroke-width="{{ index $c "w" }}"{{ with index $c "dash" }} stroke-dasharray="{{ . }}"{{ end }} stroke-linecap="{{ index $c "cap" }}"/>
+      {{- /* hoisted into variables: a quoted string literal inside a quoted XML
+           attribute fails the pre-commit well-formedness check (verify_visuals) */ -}}
+      {{- $ptsStr := delimit $pts " " -}}
+      {{- $stroke := index $c "step" -}}
+      {{- $sw := index $c "w" -}}
+      {{- $dash := index $c "dash" | default "none" -}}
+      {{- $cap := index $c "cap" }}
+      <polyline points="{{ $ptsStr }}" fill="none" stroke="{{ $stroke }}"
+        stroke-width="{{ $sw }}" stroke-dasharray="{{ $dash }}" stroke-linecap="{{ $cap }}"/>
       {{- range $i, $v := $vals }}
       {{- $x := cond (le $n 1) (div (add $pl $pr) 2) (add $pl (mul (div (float $i) (sub $n 1)) (sub $pr $pl))) -}}
       {{- $y := sub $pb (mul (div ($v | float) $hi) $ih) -}}
       {{- $m := index $c "mark" -}}
-      {{- if eq $m "square" }}<rect x="{{ sub $x 3.5 }}" y="{{ sub $y 3.5 }}" width="7" height="7" fill="{{ index $c "step" }}"/>
-      {{- else if eq $m "ring" }}<circle cx="{{ $x }}" cy="{{ $y }}" r="4" fill="var(--surface)" stroke="{{ index $c "step" }}" stroke-width="2"/>
-      {{- else if eq $m "diamond" }}<polygon points="{{ $x }},{{ sub $y 4.5 }} {{ add $x 4.5 }},{{ $y }} {{ $x }},{{ add $y 4.5 }} {{ sub $x 4.5 }},{{ $y }}" fill="var(--mc-ramp-3)" stroke="{{ index $c "step" }}" stroke-width="1.4"/>
-      {{- else }}<circle cx="{{ $x }}" cy="{{ $y }}" r="4" fill="{{ index $c "step" }}"/>
+      {{- if eq $m "square" }}<rect x="{{ sub $x 3.5 }}" y="{{ sub $y 3.5 }}" width="7" height="7" fill="{{ $stroke }}"/>
+      {{- else if eq $m "ring" }}<circle cx="{{ $x }}" cy="{{ $y }}" r="4" fill="var(--surface)" stroke="{{ $stroke }}" stroke-width="2"/>
+      {{- else if eq $m "diamond" }}<polygon points="{{ $x }},{{ sub $y 4.5 }} {{ add $x 4.5 }},{{ $y }} {{ $x }},{{ add $y 4.5 }} {{ sub $x 4.5 }},{{ $y }}" fill="var(--mc-ramp-3)" stroke="{{ $stroke }}" stroke-width="1.4"/>
+      {{- else }}<circle cx="{{ $x }}" cy="{{ $y }}" r="4" fill="{{ $stroke }}"/>
       {{- end }}
       {{- end }}
       {{- with index $s "label" }}
       {{- $last := index $vals (sub (len $vals) 1) -}}
-      <text x="{{ add $pr 12 }}" y="{{ add (sub $pb (mul (div ($last | float) $hi) $ih)) 4 }}" class="obs-ser__end">{{ . }}</text>
+      {{- $lineY := sub $pb (mul (div ($last | float) $hi) $ih) -}}
+      {{- $labY := index $endY (string $si) | default (add $lineY 4.0) -}}
+      {{- if gt (math.Abs (sub $labY (add $lineY 4.0))) 2.0 }}
+      <line x1="{{ add $pr 3 }}" y1="{{ $lineY }}" x2="{{ add $pr 9 }}" y2="{{ sub $labY 4 }}" stroke="var(--muted)" stroke-width="1"/>
+      {{- end }}
+      <text x="{{ add $pr 12 }}" y="{{ $labY }}" class="obs-ser__end">{{ . }}</text>
       {{- end }}
       {{- end }}
 

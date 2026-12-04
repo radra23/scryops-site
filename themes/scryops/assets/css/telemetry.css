@@ -685,16 +685,19 @@ tbody td{padding:10px 13px;color:var(--text);border-bottom:1px solid var(--tbord
 /* ============================================================
    buttons
    ============================================================ */
-.scry-btn{font-family:var(--font-code);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:9px 16px;min-height:40px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;transition:border-color .12s,background .12s,color .12s;white-space:nowrap}
+.scry-btn{font-family:var(--font-code);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius);padding:9px 16px;min-height:40px;cursor:pointer;border:1px solid var(--muted);background:transparent;color:var(--text);text-decoration:none;transition:border-color .12s,background .12s,color .12s;white-space:nowrap}
 .scry-btn:hover{border-color:var(--cyan);color:var(--heading)}
 .scry-btn:active{transform:translateY(1px)}
 .scry-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.scry-btn[disabled],.scry-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .scry-btn.sm{font-size:12px;padding:7px 12px;min-height:34px}
 .scry-btn.primary{background:var(--green);color:var(--on-accent);border-color:var(--green);font-weight:500}
 .scry-btn.primary:hover{background:var(--cyan);border-color:var(--cyan);color:var(--on-accent)}
 .scry-btn.ghost{border-color:transparent;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .scry-btn.ghost:hover{color:var(--cyan);background:transparent}
+/* disabled: no opacity on text (--muted stays AA); the state reads by shape, a
+   dashed outline, and the primary drops its green so a dead CTA spends none of
+   the green budget. After the variants so it wins at equal specificity. */
+.scry-btn[disabled],.scry-btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px dashed var(--muted);font-weight:400;text-decoration:none;cursor:not-allowed;pointer-events:none}
 
 /* ============================================================
    layout: guide template (toc rail + article)
@@ -938,10 +941,11 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 /* ── M3 section listing ──────────────────────────────────────────────── */
 
 /* content-type tags (palette constrained to tokens: identifiers=cyan,
-   how-to=green, Q&A=neutral) */
+   how-to=violet (mid ink), Q&A=neutral; all ink, never green:
+   green is the brand accent, not a content type) */
 .scry-tag{font-family:var(--font-code);font-size:.6875rem;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan);border:1px solid var(--cyan);padding:.08rem .4rem;background:color-mix(in srgb,var(--cyan) 8%,transparent);border-radius:3px;display:inline-block;line-height:1.5;white-space:nowrap}
 .scry-tag.guide,.scry-tag.trends,.scry-tag.article{color:var(--cyan);border-color:var(--cyan)}
-.scry-tag.howto{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.scry-tag.howto{color:var(--violet);border-color:var(--violet);background:color-mix(in srgb,var(--violet) 8%,transparent)}
 .scry-tag.qa{color:var(--muted);border-color:var(--border);background:var(--surface)}
 .read-time{font-family:var(--font-code);font-size:.75rem;color:var(--muted)}
 
@@ -994,10 +998,10 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 /* subscribe */
 /* Green budget (DS: ~3 marks per view): the home first screen already spends
    green on the wordmark, the headline word and "Start reading", so the
-   subscribe block uses the ink ramp: rule in --cyan, an outlined button.
+   subscribe block uses the ink ramp: a hairline frame and an outlined button.
    The button is a plain link to Substack (no form, no script), so it needs
    inline-flex for its padding and 44px touch height to apply. */
-.scry-sub{margin-bottom:4rem;border:1px solid var(--border);border-left:3px solid var(--cyan);padding:1.6rem 2rem;background:var(--surface);border-radius:var(--radius)}
+.scry-sub{margin-bottom:4rem;border:1px solid var(--border);padding:1.6rem 2rem;background:var(--surface);border-radius:var(--radius)}
 .scry-sub__label{font-family:var(--font-display);font-size:1.05rem;color:var(--heading);margin-bottom:.4rem;text-transform:lowercase}
 .scry-sub__desc{font-family:var(--font-read);font-size:.9rem;color:var(--muted);margin-bottom:1rem;line-height:1.6}
 .scry-sub__btn{display:inline-flex;align-items:center;font-family:var(--font-code);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text);background:transparent;border:1px solid var(--muted);padding:.55rem 1.2rem;cursor:pointer;white-space:nowrap;border-radius:var(--radius-sm)}
@@ -1192,16 +1196,23 @@ footer .scry-fp{max-width:440px;margin:0 auto;text-align:left}
 .scry-cucco{margin:2.5rem 0 2rem;font-family:var(--font-code)}
 .scry-cucco__wrap{display:flex;gap:16px;align-items:stretch;background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--ac);border-radius:var(--radius-retro);padding:16px;overflow:hidden}
 @media(max-width:560px){.scry-cucco__wrap{flex-direction:column;text-align:center}}
+/* Class accents are decorative fills (disc, top rule, XP). Text set in the
+   accent takes --ac-ink: the accent itself in dark and calm, mixed toward
+   --heading in light so it holds AA on cream. Declared on the elements that
+   carry the inline --ac (a var() on an ancestor would resolve before --ac
+   exists and come out empty). */
+.scry-cucco__wrap,.scry-cucco__badge,.scry-cucco__fg,.scry-cucco__solo,.party-card{--ac-ink:var(--ac)}
+html.light .scry-cucco__wrap,html.light .scry-cucco__badge,html.light .scry-cucco__fg,html.light .scry-cucco__solo,html.light .party-card{--ac-ink:color-mix(in oklab,var(--ac) 55%,var(--heading))}
 .scry-cucco__sprite{width:104px;flex-shrink:0;align-self:center}
 .scry-cucco__sprite img{width:100%;height:auto;display:block;image-rendering:pixelated}
 .scry-cucco__bubble{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.scry-cucco__name{font-family:var(--font-pixel);font-size:.68rem;line-height:1.5;color:var(--ac)}
+.scry-cucco__name{font-family:var(--font-pixel);font-size:.68rem;line-height:1.5;color:var(--ac-ink)}
 .scry-cucco__role{font-size:.75rem;color:var(--muted);margin-bottom:6px}
 .scry-cucco__quip{font-family:var(--font-read);font-size:.9rem;line-height:1.55;color:var(--heading);margin:0}
 .scry-cucco__quip::before{content:'\201C'}
 .scry-cucco__quip::after{content:'\201D'}
 .scry-cucco__stats{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.scry-cucco__lvl{font-family:var(--font-pixel);font-size:.625rem;border:1px solid var(--ac);color:var(--ac);padding:4px 6px;line-height:1}
+.scry-cucco__lvl{font-family:var(--font-pixel);font-size:.625rem;border:1px solid var(--ac-ink);color:var(--ac-ink);padding:4px 6px;line-height:1}
 .scry-cucco__hp{letter-spacing:1px;font-size:.8rem}
 .scry-cucco__hp .scry-cucco__heart--filled{color:var(--danger)}
 .scry-cucco__hp .scry-cucco__heart--empty{color:var(--muted)}
@@ -1212,7 +1223,7 @@ footer .scry-fp{max-width:440px;margin:0 auto;text-align:left}
 .scry-cucco__badge{display:inline-flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-retro);padding:14px 16px;text-align:center}
 .scry-cucco__medallion{width:88px;height:88px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:50%;overflow:hidden}
 .scry-cucco__medallion img{width:78%;height:auto;image-rendering:pixelated}
-.scry-cucco__plate{font-family:var(--font-pixel);font-size:.625rem;color:var(--ac)}
+.scry-cucco__plate{font-family:var(--font-pixel);font-size:.625rem;color:var(--ac-ink)}
 .scry-cucco__sub{font-size:.68rem;color:var(--muted)}
 .scry-cucco__solo{width:120px}
 .scry-cucco__solo img{width:100%;height:auto;image-rendering:pixelated}
@@ -1226,7 +1237,7 @@ footer .scry-fp{max-width:440px;margin:0 auto;text-align:left}
 .scry-cucco__fgrole{font-family:var(--font-code);font-size:.72rem;color:var(--muted);margin:6px 0 9px}
 .scry-cucco__fgquip{font-family:var(--font-read);font-size:.88rem;color:var(--text);line-height:1.55;margin:0 0 11px}
 .scry-cucco__fgstat{font-family:var(--font-code);font-size:.73rem;color:var(--muted);letter-spacing:.02em}
-.scry-cucco__fgstat b{font-weight:600;color:var(--ac)}
+.scry-cucco__fgstat b{font-weight:600;color:var(--ac-ink)}
 .scry-cucco__fgsep{opacity:.5;margin:0 7px}
 
 /* Print portraits (scry-cucco--print): the two-ink screenprint art. It is
@@ -1543,7 +1554,8 @@ html.calm {
 .obs-wf__sw.manual{background:var(--mc-ramp-2);border-width:2px}
 .obs-wf__sw.err{background:var(--mc-ramp-1);border-style:dashed}
 .obs-wf__sw.hatch{background:repeating-linear-gradient(45deg,var(--mc-ink) 0 3px,var(--surface) 3px 9px)}
-.obs-wf__sw.heavy{background:var(--mc-ramp-1);border-width:3px}
+/* matches the figure: an offset ring, not a thicker border (see obs-waterfall) */
+.obs-wf__sw.heavy{background:var(--mc-ramp-1);outline:1.5px solid var(--mc-ink);outline-offset:2px;margin:0 3px}
 
 /* ---- state machine (template 07): glyph rank + entry border + return lane ---- */
 .obs-sm{font-family:var(--font-code);container-type:inline-size}
@@ -1824,10 +1836,10 @@ figure.obs-fig figcaption{font-size:12px;color:var(--muted);font-style:italic;ma
 .party-art--print{background:radial-gradient(circle at 50% 47%,var(--cucco-disc,color-mix(in srgb,var(--ac) 42%,transparent)) 0 37%,transparent 37.5%),var(--mascot-paper);}
 .party-art--print img{image-rendering:auto;}
 .party-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;width:88%;height:88%;border:2px dashed var(--border);border-radius:3px;color:var(--mc-ink-secondary);}
-.party-ph-cls{font-family:'Press Start 2P',monospace;font-size:.7rem;color:var(--ac);opacity:.8;}
+.party-ph-cls{font-family:'Press Start 2P',monospace;font-size:.7rem;color:var(--ac-ink);opacity:.8;}
 .party-ph-sub{font-family:var(--font-code);font-size:.7rem;letter-spacing:.06em;}
 .party-meta{padding:.9rem 1rem 1.1rem;font-family:var(--font-code);}
-.party-name{display:block;font-family:'Press Start 2P',monospace;font-size:.66rem;line-height:1.5;margin-bottom:.35rem;}
+.party-name{display:block;color:var(--ac-ink);font-family:'Press Start 2P',monospace;font-size:.66rem;line-height:1.5;margin-bottom:.35rem;}
 .party-cls{display:block;font-size:.72rem;color:var(--mc-ink-secondary);margin-bottom:.55rem;}
 .party-quip{margin:0;font-size:.86rem;line-height:1.55;color:var(--text);}
 
