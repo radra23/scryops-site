@@ -15,6 +15,15 @@ cmd=${1:?usage: fetch|save <file> [message]}
 target=${2:?missing ledger path}
 remote="https://x-access-token:${GITHUB_TOKEN:?}@github.com/${GITHUB_REPOSITORY:?}.git"
 work="${RUNNER_TEMP:-/tmp}/linkedin-state-repo"
+# Post images rendered by the plan job travel with the ledger: `fetch` copies
+# the branch's previews/ next to the ledger file, `save` mirrors that folder
+# back (so a preview removed locally is removed from the branch too).
+previews="$(dirname "$target")/linkedin-previews"
+
+sha_out() {
+  [ -n "${GITHUB_OUTPUT:-}" ] && echo "state_sha=$(git -C "$work" rev-parse HEAD 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+  return 0
+}
 
 prepare() {
   rm -rf "$work"
@@ -32,8 +41,11 @@ prepare() {
 
 case "$cmd" in
   fetch)
+    rm -rf "$previews"
+    mkdir -p "$previews"
     if prepare && [ -f "$work/$FILE" ]; then
       cp "$work/$FILE" "$target"
+      [ -d "$work/previews" ] && cp -R "$work/previews/." "$previews/"
       echo "Ledger loaded from $BRANCH."
     else
       : > "$target"
@@ -45,14 +57,23 @@ case "$cmd" in
     for attempt in 1 2 3; do
       prepare || true
       cp "$target" "$work/$FILE"
-      git -C "$work" add "$FILE"
+      if [ -d "$previews" ]; then
+        rm -rf "$work/previews"
+        if [ -n "$(ls -A "$previews")" ]; then
+          mkdir -p "$work/previews"
+          cp -R "$previews/." "$work/previews/"
+        fi
+      fi
+      git -C "$work" add -A
       if git -C "$work" diff --cached --quiet; then
         echo "Ledger unchanged."
+        sha_out
         exit 0
       fi
       git -C "$work" commit -q -m "$message"
       if git -C "$work" push -q origin "HEAD:$BRANCH"; then
         echo "Ledger saved to $BRANCH."
+        sha_out
         exit 0
       fi
       echo "Push rejected (attempt $attempt), retrying." >&2

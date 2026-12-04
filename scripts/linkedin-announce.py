@@ -13,15 +13,19 @@ plan  picks the next page to announce (oldest first, one per run, only once
       `state_changed=` to $GITHUB_OUTPUT plus a preview to the job summary.
       With no ledger yet it records every live page as a baseline and
       announces nothing, so turning this on never floods the feed.
-post  uploads the page's share card, creates the post, and records it.
+image renders the picked page's key figure from the live site into the
+      previews folder (scripts/linkedin-figure.mjs), or copies the file named
+      by `linkedin_image`. No figure, or `linkedin_image: card`: no image.
+post  creates the post and records it: an image post when the page has an
+      image in the previews folder, otherwise a link preview with the share card.
 
 Environment for post: LINKEDIN_ACCESS_TOKEN, optionally LINKEDIN_AUTHOR_URN
 (looked up from the token when unset), and
 optionally LINKEDIN_API_VERSION (YYYYMM) and LINKEDIN_TOKEN_EXPIRES_AT (ISO).
 Standard library only.
 """
-import argparse, datetime as dt, json, os, sys, time
-import urllib.error, urllib.request
+import argparse, datetime as dt, json, os, shutil, subprocess, sys, time
+import urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import linkedin_lib as ll
@@ -84,9 +88,58 @@ def is_live(url, timeout=15):
 def preview(page, heading):
     text = ll.plain_text(page)
     quoted = "\n".join("> " + l if l else ">" for l in text.split("\n"))
-    card = f"`{page.card}`" if page.card else "_none, posting without a thumbnail_"
-    return (f"### {heading}\n\n**[{page.title}]({page.url})** (`{page.path}`)\n\n"
-            f"{quoted}\n\nPreview image: {card}\n")
+    return (f"### {heading}\n\n**[{page.title}]({page.url})** (`{page.path}`)\n\n{quoted}\n")
+
+
+# ---------- image ----------
+
+def cmd_image(args):
+    """Prepare the post image for one page in the previews folder; never fails the run."""
+    page = ll.find(ll.load_pages(), args.key)
+    if page is None:
+        sys.exit(f"No published page with key {args.key!r}.")
+    stem = os.path.join(args.dir, ll.preview_stem(page))
+    os.makedirs(os.path.dirname(stem), exist_ok=True)
+    for ext in ll.IMAGE_EXTS:                       # drop a stale preview from an earlier run
+        for old in (stem + ext, stem + ext + ".json"):
+            if os.path.exists(old):
+                os.remove(old)
+
+    fallback = "Posting as a link preview with the share card instead."
+    out, note = "", ""
+    if page.image.lower() == "card":
+        note = "`linkedin_image: card`: posting as a link preview with the share card."
+    elif page.image:
+        src = os.path.join("static", page.image.lstrip("/"))
+        ext = os.path.splitext(src)[1].lower()
+        if os.path.isfile(src) and ext in ll.IMAGE_EXTS:
+            out = stem + ext
+            shutil.copyfile(src, out)
+            with open(out + ".json", "w", encoding="utf-8") as f:
+                json.dump({"alt": page.title, "source": page.image}, f)
+            note = f"Post image: `{src}` (from `linkedin_image`)."
+        else:
+            note = f"`linkedin_image: {page.image}` is not a PNG or JPEG under `static/`. {fallback}"
+    else:
+        target = stem + ".png"
+        cmd = ["node", args.renderer, page.url, target, "--nth", str(page.figure_nth)]
+        try:
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            code, detail = run.returncode, (run.stderr or run.stdout).strip()[-400:]
+        except (OSError, subprocess.TimeoutExpired) as e:
+            code, detail = 1, str(e)
+        if code == 0 and os.path.exists(target):
+            out = target
+            alt = ll.find_preview(args.dir, page)[1]
+            note = f"Post image: figure {page.figure_nth} of the page.\n\nAlt text: {alt}"
+        elif code == 3:
+            note = f"This page has no figure {page.figure_nth}. {fallback}"
+        else:
+            print(f"::warning::Could not render the figure for {page.key}: {detail}")
+            note = f"The figure could not be rendered. {fallback}"
+
+    summary(f"#### Image\n\n{note}\n")
+    gh_output(image_rel=("previews/" + os.path.relpath(out, args.dir).replace(os.sep, "/")) if out else "")
 
 
 # ---------- plan ----------
@@ -203,6 +256,17 @@ class LinkedIn:
                       headers={"Content-Type": "application/octet-stream"})
         return value["image"]
 
+    def wait_for_image(self, urn, tries=10, pause=2):
+        """Best effort: give LinkedIn a moment to finish processing an uploaded image."""
+        for _ in range(tries):
+            try:
+                _, _, info = self._req("GET", f"{API}/rest/images/{urllib.parse.quote(urn, safe='')}")
+            except SystemExit:
+                return
+            if not info or info.get("status") in ("AVAILABLE", None):
+                return
+            time.sleep(pause)
+
     def create_post(self, payload):
         _, headers, _ = self._req("POST", f"{API}/rest/posts", body=payload)
         lower = {k.lower(): v for k, v in headers.items()}
@@ -236,9 +300,11 @@ def cmd_post(args):
         return
 
     author = os.environ.get("LINKEDIN_AUTHOR_URN", "").strip()
+    picture, alt = ll.find_preview(args.images, page)
     if args.dry_run:
         payload = ll.post_payload(page, author or "urn:li:person:DRY_RUN",
-                                  "urn:li:image:DRY_RUN" if page.card else None)
+                                  "urn:li:image:DRY_RUN" if (picture or page.card) else None,
+                                  as_image=bool(picture), alt=alt)
         print(json.dumps(payload, indent=2))
         summary(preview(page, "LinkedIn: dry run (nothing posted)"))
         return
@@ -255,13 +321,26 @@ def cmd_post(args):
 
     li = LinkedIn(token, os.environ.get("LINKEDIN_API_VERSION", "").strip() or DEFAULT_API_VERSION)
     author = author or li.whoami()
-    image = None
-    if page.card:
+    urn = ""
+    if picture:                                     # image post: large image, link in the text
         try:
-            image = li.upload_image(author, page.card)
+            image = li.upload_image(author, picture)
+            li.wait_for_image(image)
+            urn = li.create_post(ll.post_payload(page, author, image, as_image=True, alt=alt))
         except SystemExit as e:
-            print(f"::warning::Card upload failed, posting without a thumbnail: {e}")
-    urn = li.create_post(ll.post_payload(page, author, image))
+            print(f"::warning::Image post failed, falling back to a link preview: {e}")
+    if not urn:                                     # link post: preview card with the share card
+        image = None
+        if page.card:
+            try:
+                image = li.upload_image(author, page.card)
+            except SystemExit as e:
+                print(f"::warning::Card upload failed, posting without a thumbnail: {e}")
+        urn = li.create_post(ll.post_payload(page, author, image))
+    if picture:                                     # posted: the preview has done its job
+        for used in (picture, picture + ".json"):
+            if os.path.exists(used):
+                os.remove(used)
 
     ll.record(state, page, now_iso(), urn)
     save_state(args.state, state)
@@ -288,11 +367,18 @@ def main():
                    default=int(os.environ.get("LINKEDIN_MIN_GAP_DAYS", "").strip() or ll.DEFAULT_MIN_GAP_DAYS))
     p.set_defaults(func=cmd_plan)
 
+    p = sub.add_parser("image")
+    p.add_argument("--key", required=True)
+    p.add_argument("--dir", required=True, help="previews folder to write into")
+    p.add_argument("--renderer", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "linkedin-figure.mjs"))
+    p.set_defaults(func=cmd_image)
+
     p = sub.add_parser("post")
     p.add_argument("--state", required=True)
     p.add_argument("--key", required=True)
     p.add_argument("--again", action="store_true")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--images", default="", help="previews folder; a page's image there makes it an image post")
     p.add_argument("--no-live-check", action="store_true")
     p.set_defaults(func=cmd_post)
 

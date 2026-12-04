@@ -316,3 +316,109 @@ def test_paced_plan_holds_on_a_friday_but_manual_run_does_not(site, announce, mo
     assert outputs(capsys)["key"] == "guides/today"
     run(announce, monkeypatch, ["plan", "--state", "state.json", "--today", "2026-12-08", "--rounds", "1", "--pace"])
     assert outputs(capsys)["key"] == "guides/today"
+
+
+# ---------- post image ----------
+
+def preview_file(folder, page, alt="What the figure shows."):
+    path = os.path.join(folder, ll.preview_stem(page) + ".png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "wb").write(b"\x89PNG")
+    json.dump({"alt": alt}, open(path + ".json", "w"))
+    return path
+
+
+def test_frontmatter_image_knobs(site):
+    write_md("content/guides/a.md", page_fm(extra="linkedin_figure: 2"))
+    write_md("content/guides/b.md", page_fm(extra="linkedin_image: card"))
+    write_md("content/guides/c.md", page_fm())
+    a, b, c = ll.load_pages()
+    assert (a.figure_nth, a.image) == (2, "") and b.image == "card" and (c.figure_nth, c.image) == (1, "")
+
+
+def test_image_post_payload_carries_media_and_alt(site):
+    write_md("content/guides/a.md", page_fm())
+    page = ll.load_pages()[0]
+    path = preview_file("previews", page)
+    assert ll.find_preview("previews", page) == (path, "What the figure shows.")
+    body = ll.post_payload(page, "urn:li:person:x", "urn:li:image:9", as_image=True, alt="Alt.")
+    assert body["content"] == {"media": {"id": "urn:li:image:9", "altText": "Alt."}}
+    assert "scryops.dev/guides/a/" in body["commentary"]        # the link stays in the text
+    assert ll.find_preview("", page) == (None, "") and ll.find_preview("elsewhere", page) == (None, "")
+
+
+def post_env(monkeypatch):
+    monkeypatch.setenv("LINKEDIN_ACCESS_TOKEN", "t")
+    monkeypatch.setenv("LINKEDIN_AUTHOR_URN", "urn:li:person:me")
+    monkeypatch.delenv("LINKEDIN_TOKEN_EXPIRES_AT", raising=False)
+
+
+def test_post_with_a_preview_is_an_image_post_and_uses_it_up(site, announce, monkeypatch):
+    write_md("content/guides/a.md", page_fm())
+    card("guides", "a")
+    path = preview_file("previews", ll.load_pages()[0])
+    announce.save_state("state.json", ll.new_state())
+    bodies = []
+
+    def fake_req(self, method, url, body=None, headers=None, raw=None):
+        if "initializeUpload" in url:
+            return 200, {}, {"value": {"uploadUrl": "https://upload.example/x", "image": "urn:li:image:42"}}
+        if "/rest/images/" in url:
+            return 200, {}, {"status": "AVAILABLE"}
+        if url.endswith("/rest/posts"):
+            bodies.append(body)
+            return 201, {"x-restli-id": "urn:li:share:1"}, None
+        return 201, {}, None
+
+    monkeypatch.setattr(announce.LinkedIn, "_req", fake_req)
+    post_env(monkeypatch)
+    run(announce, monkeypatch, ["post", "--state", "state.json", "--key", "guides/a", "--images", "previews"])
+    assert len(bodies) == 1 and bodies[0]["content"]["media"] == {"id": "urn:li:image:42", "altText": "What the figure shows."}
+    assert not os.path.exists(path) and not os.path.exists(path + ".json")
+
+
+def test_failed_image_post_falls_back_to_the_link_preview(site, announce, monkeypatch):
+    write_md("content/guides/a.md", page_fm())
+    card("guides", "a")
+    preview_file("previews", ll.load_pages()[0])
+    announce.save_state("state.json", ll.new_state())
+    bodies = []
+
+    def fake_req(self, method, url, body=None, headers=None, raw=None):
+        if "initializeUpload" in url:
+            return 200, {}, {"value": {"uploadUrl": "https://upload.example/x", "image": "urn:li:image:42"}}
+        if url.endswith("/rest/posts"):
+            bodies.append(body)
+            if "media" in body["content"]:
+                raise SystemExit("LinkedIn POST failed: HTTP 422")
+            return 201, {"x-restli-id": "urn:li:share:2"}, None
+        return 200, {}, None
+
+    monkeypatch.setattr(announce.LinkedIn, "_req", fake_req)
+    post_env(monkeypatch)
+    run(announce, monkeypatch, ["post", "--state", "state.json", "--key", "guides/a", "--images", "previews"])
+    assert [list(b["content"]) for b in bodies] == [["media"], ["article"]]
+    assert json.load(open("state.json"))["posts"]["guides/a"]["urn"] == "urn:li:share:2"
+
+
+def test_image_step_card_opt_out_and_static_file(site, announce, monkeypatch, capsys):
+    write_md("content/guides/a.md", page_fm(extra="linkedin_image: card"))
+    write_md("content/guides/b.md", page_fm(extra="linkedin_image: /images/pic.png"))
+    write_md("content/guides/c.md", page_fm(extra="linkedin_image: /images/missing.png"))
+    os.makedirs("static/images")
+    open("static/images/pic.png", "wb").write(b"\x89PNG")
+    stale = preview_file("previews", ll.find(ll.load_pages(), "guides/a"))
+
+    def image_rel(key):
+        run(announce, monkeypatch, ["image", "--key", key, "--dir", "previews"])
+        return [l for l in capsys.readouterr().out.splitlines() if l.startswith("image_rel=")][0]
+
+    assert image_rel("guides/a") == "image_rel=" and not os.path.exists(stale)
+    assert image_rel("guides/b") == "image_rel=previews/guides/b.png" and os.path.exists("previews/guides/b.png")
+    assert image_rel("guides/c") == "image_rel="
+
+
+def test_image_step_survives_a_missing_renderer(site, announce, monkeypatch, capsys):
+    write_md("content/guides/a.md", page_fm())
+    run(announce, monkeypatch, ["image", "--key", "guides/a", "--dir", "previews", "--renderer", "/nonexistent/render.mjs"])
+    assert "image_rel=\n" in capsys.readouterr().out + "\n"
