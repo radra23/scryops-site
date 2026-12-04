@@ -1,6 +1,7 @@
 ---
 title: "SLOs for Your Telemetry Pipeline: Treating Observability as a Service"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: true
 excerpt: "Your observability stack is itself a distributed system. Applying SLOs to your telemetry pipeline—data freshness, ingestion latency, query performance, and durability—gives you the same reliability guarantees for your monitoring infrastructure that you give to production services."
 readtime: 8

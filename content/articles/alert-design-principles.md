@@ -1,6 +1,7 @@
 ---
 title: "An Alert Without a Next Step Is Just Noise"
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 aliases: ["/guides/alert-design-principles/"]
 excerpt: "The alert fires. The on-call is up. Now what? If the answer is 'check the dashboard', the alert isn't finished. The alert body is where the fix starts, or where you lose an hour chasing context."

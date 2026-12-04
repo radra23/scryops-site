@@ -1,6 +1,7 @@
 ---
 title: "Real User Monitoring: From Core Web Vitals to Full Session Visibility"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "A comprehensive guide to RUM implementation — instrumentation, Core Web Vitals interpretation, mobile monitoring, privacy compliance, and integration with your backend observability stack."
 readtime: 10

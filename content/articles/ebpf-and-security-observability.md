@@ -1,6 +1,7 @@
 ---
 title: "eBPF Sees Everything. That's the Point."
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "The same kernel hooks that make eBPF powerful for performance profiling make it transformative for security observability. You can't hide from the kernel."
 readtime: 6

@@ -1,6 +1,7 @@
 ---
 title: "On-Call Procedures: From Page to Postmortem"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "A page is just the starting gun. What happens between the alert firing and the postmortem closing determines whether your team gets better or just gets tired."
 readtime: 6

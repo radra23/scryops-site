@@ -1,6 +1,7 @@
 ---
 title: "Logs, Metrics, Traces — and the Signal Nobody Added to That List"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "Logs tell you that something broke. Metrics tell you how often. Traces tell you which path the request took. None of them tell you which line of code did it. That's the gap continuous profiling fills — and it's been quietly filling it in production at companies you've heard of for years."
 readtime: 6

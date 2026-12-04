@@ -1,6 +1,7 @@
 ---
 title: "OTel Error Handling: What to Record, What to Set, and Why It Matters for Alerting"
 date: 2026-12-02
+lastmod: 2026-12-02
 draft: false
 excerpt: "A thrown exception isn't always a failed span, and a caught one almost never is. Span status, exception recording, and error.type are separate decisions. Get them wrong and your error rate can quietly miss real failures."
 readtime: 8

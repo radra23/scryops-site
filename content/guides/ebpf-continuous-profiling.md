@@ -1,6 +1,7 @@
 ---
 title: "eBPF Continuous Profiling: A Practical Guide"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Profile every process on a node with one DaemonSet and no code changes. How eBPF profilers work, which tool to pick, a tested Parca deployment, and the privileges, storage and trace-linking limits you need to plan around."
 readtime: 8

@@ -1,6 +1,7 @@
 ---
 title: "How do you measure observability maturity?"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 answer: "Observability maturity is best measured by what you can answer without an incident: Can you explain why latency increased last Tuesday? Can you predict if your current error rate will exhaust the error budget? Can you attribute performance differences to a specific deployment? The tools are secondary to the questions you can answer."
 excerpt: "Measure observability maturity by what you can answer without an incident — not by what tools you have. Can you explain last Tuesday's latency spike? Predict error budget exhaustion? The tools are secondary."

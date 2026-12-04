@@ -1,6 +1,7 @@
 ---
 title: "Implementing Audit Trails with OpenTelemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: false
 excerpt: "An audit trail is not a log. It's a tamper-evident, time-ordered record of who did what, when, and why. Most teams build this wrong. Here is how to do it correctly using OpenTelemetry and append-only storage."
 readtime: 8

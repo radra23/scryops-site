@@ -1,6 +1,7 @@
 ---
 title: "Alert Severity Levels, Rebuilt for Burn Rate"
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 excerpt: "The P0-P4 framework was built for a world of static thresholds. Here's how to reconnect it to SLO burn rates — so severity reflects actual user impact, not arbitrary lines."
 readtime: 6

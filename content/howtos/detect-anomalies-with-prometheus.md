@@ -1,6 +1,7 @@
 ---
 title: "How to Detect Metric Anomalies with Prometheus and Grafana"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Move beyond static thresholds by using Prometheus's predict_linear() function and alerting rules to catch metrics trending toward failure — without deploying a separate ML platform."
 readtime: 7

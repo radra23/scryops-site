@@ -64,6 +64,11 @@ capitalizeListTitles = false
     url = "/about/"
     weight = 6
 
+# Dates: `date` is published, `lastmod` is updated. Both come from front matter only
+# (no :git, no :fileModTime), so a typo-fix commit never changes what readers see.
+[frontmatter]
+  lastmod = ['lastmod', 'date']
+
 [outputs]
   # RSS: one site feed at /index.xml (themes/scryops/layouts/home.rss.xml).
   home = ["HTML", "RSS"]

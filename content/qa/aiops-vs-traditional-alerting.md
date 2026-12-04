@@ -1,6 +1,7 @@
 ---
 title: "What's the difference between AIOps and traditional threshold-based alerting?"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 answer: "Traditional alerting fires when a metric crosses a fixed line. AIOps uses statistical models or ML to detect anomalies relative to learned baselines — catching gradual degradation that never breaks a threshold, while reducing false positives from expected traffic patterns."
 excerpt: "Traditional alerting fires when a metric crosses a fixed line. AIOps detects anomalies relative to learned baselines — catching gradual degradation that never breaks a threshold."

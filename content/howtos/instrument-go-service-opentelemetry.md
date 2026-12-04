@@ -1,6 +1,7 @@
 ---
 title: "How to Instrument a Go Service with OpenTelemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "From zero to traces, metrics, and structured logs in a Go service — using the stable OTel Go SDK, auto-instrumentation for HTTP and gRPC, and a local Collector."
 readtime: 7

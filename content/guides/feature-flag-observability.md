@@ -1,6 +1,7 @@
 ---
 title: "Feature Flags and Observability: Closing the Loop Between Rollout and Impact"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "A feature flag without observability is a light switch in a dark room. You know you flipped it — you don't know what changed. This guide shows how to instrument rollouts so you know immediately what a flag deployment did to your system."
 readtime: 8

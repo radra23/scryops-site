@@ -1,6 +1,7 @@
 ---
 title: "How to Instrument a .NET Service with OpenTelemetry"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Add OpenTelemetry to an ASP.NET Core service: traces, metrics and logs in one setup block, manual spans and metrics for business logic, Serilog, and the zero-code agent for services you can't change. All verified against a local Collector."
 readtime: 8

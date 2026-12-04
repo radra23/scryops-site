@@ -1,6 +1,7 @@
 ---
 title: "Does Progress OpenEdge support OpenTelemetry?"
 date: 2026-06-15
+lastmod: 2026-06-15
 draft: true
 excerpt: "Yes — since OpenEdge 12.6 for metrics and 12.8 for traces, via the OpenEdge Command Center agent and an OTel Collector. There is no native APM agent for OpenEdge; the Collector is the correct integration path to any modern observability backend."
 readtime: 3

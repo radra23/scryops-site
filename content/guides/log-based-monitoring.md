@@ -1,6 +1,7 @@
 ---
 title: "Log-Based Monitoring: Alerting on the Evidence"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: false
 excerpt: "Logs carry operational state at a resolution metrics can't match. Most teams only open them after something breaks. This guide covers how to query them continuously, turn them into metrics, and alert on what they surface without blowing up cardinality or cost."
 readtime: 11

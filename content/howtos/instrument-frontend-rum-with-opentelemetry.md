@@ -1,6 +1,7 @@
 ---
 title: "How to Instrument a Web Frontend with OpenTelemetry RUM"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Add OpenTelemetry instrumentation to a React application to capture page load traces, user interaction spans, API request durations, and JavaScript errors — and connect them to your backend traces."
 readtime: 7

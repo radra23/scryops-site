@@ -1,6 +1,7 @@
 ---
 title: "Alert Fatigue Is an Observability Problem"
 date: 2026-05-26
+lastmod: 2026-05-26
 draft: false
 excerpt: "Every alert that fires is doing its job. That is the problem. The model is wrong, not the thresholds."
 readtime: 5

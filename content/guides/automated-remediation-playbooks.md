@@ -1,6 +1,7 @@
 ---
 title: "Automated Remediation: When to Let the System Fix Itself"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Automation that fixes problems is appealing. Automation that makes them worse at 3am is a nightmare. This guide covers safe patterns for automated remediation — what to automate, what to gate on human approval, and how to build in circuit breakers."
 readtime: 9

@@ -1,6 +1,7 @@
 ---
 title: "Your CI/CD Pipeline Is a Distributed System. Start Treating It Like One."
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Build times creep up, flaky tests accumulate, and deployment failures compound — all without anyone noticing until the release schedule slips. Instrumenting your CI/CD pipeline with the same rigour as your production services changes that."
 readtime: 9

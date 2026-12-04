@@ -1,6 +1,7 @@
 ---
 title: "How to Wire Trace IDs Into Your Logs"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Logs and traces live in separate worlds until you connect them. Put the trace ID on every log line in .NET, Java, Go or Python, check where each runtime actually writes it, and make the field name a contract your backend can use."
 readtime: 8

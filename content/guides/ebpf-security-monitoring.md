@@ -1,6 +1,7 @@
 ---
 title: "eBPF Security Monitoring: Runtime Threat Detection at the Kernel Level"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "eBPF-based security tools see what traditional agents cannot: process executions, syscall patterns, network connections, and file access — before they reach the application layer. A guide to runtime security observability with Falco, Tetragon, and Cilium."
 readtime: 10

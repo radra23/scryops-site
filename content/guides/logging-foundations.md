@@ -1,6 +1,7 @@
 ---
 title: "Logging Foundations"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "What logging is for, how it fits next to metrics and traces, and what to log, where and how. The mental model to have before touching a logging framework, and the starting point for the rest of the logging guides."
 readtime: 9

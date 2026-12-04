@@ -1,6 +1,7 @@
 ---
 title: "Service Mesh Observability: What Istio and Linkerd Give You for Free"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "A service mesh instruments every call between services at the infrastructure layer — without touching application code. A guide to what you get from the mesh, what you still need to add yourself, and how to integrate mesh telemetry with your existing observability stack."
 readtime: 10

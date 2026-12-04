@@ -1,6 +1,7 @@
 ---
 title: "Observability as Code: Managing Telemetry Artifacts Like Production Software"
 date: 2026-06-12
+lastmod: 2026-06-12
 draft: true
 excerpt: "Dashboards hand-clicked into existence at 2am have no reviewers, no tests, and no rollback path. Observability as Code applies the same Git-PR-CI discipline to alerts, dashboards, SLOs, collector pipelines, and synthetic checks that application code has had for years."
 readtime: 9

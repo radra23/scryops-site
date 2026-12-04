@@ -1,6 +1,7 @@
 ---
 title: "The Observability Maturity Model"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Not every team needs the same observability stack. A maturity model that maps your current state — from reactive log grepping to proactive reliability engineering — and gives you a concrete next step, not a shopping list."
 readtime: 9

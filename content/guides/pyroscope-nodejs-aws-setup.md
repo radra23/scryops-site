@@ -1,6 +1,7 @@
 ---
 title: "Grafana Pyroscope on AWS with Node.js: A Setup Reference"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "A complete reference for deploying Grafana Pyroscope on AWS and wiring a Node.js service to ship profiles to it. Covers two deployment shapes — single EC2 and ECS Fargate — with S3 storage, TLS termination, and the tagging patterns that make profiles actually useful."
 readtime: 12

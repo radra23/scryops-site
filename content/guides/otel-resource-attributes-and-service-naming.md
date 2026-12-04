@@ -1,6 +1,7 @@
 ---
 title: "OTel Resource Attributes: The Identity Layer of Your Telemetry"
 date: 2026-12-02
+lastmod: 2026-12-02
 draft: false
 excerpt: "Every span, metric, and log needs to say what produced it. Resource attributes carry that identity: service name, version, environment, cluster. Here's the baseline to set, what the Collector can fill in for you, and how to enforce it."
 readtime: 8

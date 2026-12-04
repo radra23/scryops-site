@@ -1,6 +1,7 @@
 ---
 title: "How to Set Up an OTel Collector Pipeline for Multi-Cloud Telemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Configure OpenTelemetry Collectors to gather telemetry from AWS, Azure, and GCP workloads and route it through a central aggregation layer — with cluster identity, cost tagging, and unified output to a single backend."
 readtime: 7

@@ -1,6 +1,7 @@
 ---
 title: "LLM Observability: Monitoring What You Cannot Threshold"
 date: 2026-11-15
+lastmod: 2026-11-15
 draft: false
 excerpt: "An LLM can return a confident, well-formatted, wrong answer with a 200 OK. What to measure, how OpenTelemetry's GenAI conventions name it, and how to trace, budget and evaluate LLM calls."
 readtime: 12

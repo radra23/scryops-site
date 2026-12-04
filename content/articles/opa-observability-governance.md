@@ -1,6 +1,7 @@
 ---
 title: "Your Tagging Standard Is a Wiki Page. That's Why It Doesn't Work."
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 excerpt: "Every team has a tagging standard. Most of them live in a wiki, enforced by nobody, remembered by almost nobody, and invisible to the CI pipeline. Open Policy Agent fixes the root cause."
 readtime: 7

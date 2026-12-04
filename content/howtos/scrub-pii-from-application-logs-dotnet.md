@@ -1,6 +1,7 @@
 ---
 title: "Scrub PII from Application Logs in .NET"
 date: 2026-09-26
+lastmod: 2026-09-26
 draft: false
 excerpt: "Keep personal data out of your .NET logs before they leave the process: classify fields so the logger erases or pseudonymises them, scrub free text and exception messages in an OpenTelemetry processor, and prove nothing leaks."
 readtime: 10

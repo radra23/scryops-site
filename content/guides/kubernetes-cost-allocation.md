@@ -1,6 +1,7 @@
 ---
 title: "Kubernetes Cost Allocation with Observability Data"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Your Kubernetes bill is one line item. Your engineering teams are twelve. Observability data — resource metrics, namespace boundaries, labels — is the source of truth for attributing cloud spend back to teams, services, and features."
 readtime: 8

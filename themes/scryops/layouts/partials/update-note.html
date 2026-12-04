@@ -1,0 +1,14 @@
+{{- /* partials/update-note.html
+     Optional `update_note` front matter, rendered as an info callout near the
+     top of the article: "Updated 4 Dec 2026: <note>". The note is inline
+     Markdown (code, links, emphasis). An empty or missing field renders nothing.
+     The date is `lastmod`, so bump both together when marking an update. */ -}}
+{{- $dated := and .IsPage (in (slice "articles" "guides" "howtos" "qa") .Section) (not .Date.IsZero) -}}
+{{- with .Params.update_note -}}
+{{- if $dated -}}
+<div class="scry-callout info update-note" role="note">
+  <span class="scry-callout__label">{{ partial "obs-glyph.html" (dict "rank" 0 "fill" "var(--info-lb)") }}Updated <time datetime="{{ $.Lastmod.Format "2006-01-02" }}">{{ $.Lastmod.Format "2 Jan 2006" }}</time>:</span>
+  {{ $.RenderString (dict "display" "inline") . }}
+</div>
+{{- end -}}
+{{- end -}}

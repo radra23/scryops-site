@@ -1,6 +1,7 @@
 ---
 title: "You Don't Have an Observability Problem. You Have a Culture Problem."
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "The Grafana dashboard exists. The traces are flowing. And yet nobody looks at them until something breaks. Tooling was never the bottleneck. Culture was."
 readtime: 6

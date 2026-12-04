@@ -1,0 +1,22 @@
+{{- /* partials/post-dates.html
+     Byline for dated content: "Published 18 Nov 2026 · Updated 4 Dec 2026".
+
+     Both dates come from front matter: `date` (published) and `lastmod`
+     (updated). hugo.toml pins [frontmatter] lastmod to those keys, so a git
+     commit or a file touch never moves it. "Updated" shows only when lastmod
+     is more than 24h after date, so a same-day fix does not announce itself.
+
+     Renders nothing outside articles, guides, how-tos and Q&A: the home page,
+     section lists, About and the colophon stay undated. */ -}}
+{{- $dated := and .IsPage (in (slice "articles" "guides" "howtos" "qa") .Section) (not .Date.IsZero) -}}
+{{- if $dated -}}
+{{- $fmt := "2 Jan 2006" -}}
+{{- $updated := gt (.Lastmod.Sub .Date).Hours 24.0 -}}
+<p class="post-dates">
+  <span>Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $fmt }}</time></span>
+  {{- if $updated }}
+  <span class="post-dates__sep" aria-hidden="true">&middot;</span>
+  <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format $fmt }}</time></span>
+  {{- end }}
+</p>
+{{- end -}}

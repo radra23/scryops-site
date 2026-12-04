@@ -1,6 +1,7 @@
 ---
 title: "Designing Logs for AI Analysis: Structure, Cardinality, and Feature Richness"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: true
 excerpt: "Logs that humans can read are not automatically logs that ML models can learn from. Designing for AI analysis means choosing the right field types, avoiding high-cardinality traps, and emitting context that enables feature extraction without post-hoc enrichment."
 readtime: 8

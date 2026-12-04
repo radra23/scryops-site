@@ -1,6 +1,7 @@
 ---
 title: "AIOps Is Real. Just Not the Way Vendors Describe It."
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Every observability vendor has an AI story now. Most of them are threshold anomaly detection with a marketing budget. Here is what AIOps can actually do in 2026 — and what still requires a human."
 readtime: 7

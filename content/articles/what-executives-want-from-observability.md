@@ -1,6 +1,7 @@
 ---
 title: "Your CTO Does Not Care About P99 Latency"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "The metrics that matter to your engineering team are not the metrics that matter to the board. Translating observability into business language is not spin — it's the only way to fund the work."
 readtime: 5

@@ -1,6 +1,7 @@
 ---
 title: "Choosing SLIs for Your Service: A Practitioner's Matrix"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Availability and latency are the obvious SLIs. But they don't fit every service type. This guide provides SLI selection frameworks for APIs, data pipelines, batch jobs, storage systems, event-driven services, and more."
 readtime: 9

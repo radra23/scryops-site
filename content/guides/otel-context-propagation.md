@@ -1,6 +1,7 @@
 ---
 title: "Context Propagation: How Distributed Traces Stay Connected Across Services"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "A distributed trace is only as complete as its weakest propagation link. One hop that drops the context and the trace splits in two. W3C Trace Context and Baggage, the propagator settings that matter, and the places context gets lost — between services and inside them — in .NET, Java, Go, Python and Node."
 readtime: 11

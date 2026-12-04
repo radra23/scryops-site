@@ -1,6 +1,7 @@
 ---
 title: "The Evolution of System Understanding"
 date: 2026-06-07
+lastmod: 2026-06-07
 draft: false
 excerpt: "From grepping one log file to querying wide, trace-linked events: how the questions we can ask a running system changed when monoliths split apart, and why OpenTelemetry had to exist."
 readtime: 5

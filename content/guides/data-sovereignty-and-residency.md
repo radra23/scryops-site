@@ -1,6 +1,7 @@
 ---
 title: "Telemetry Data Sovereignty: Where Your Data Lives Matters"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "A system that spans continents produces telemetry that spans legal jurisdictions. Here's how to keep traces and logs where the law wants them, and still see your whole system."
 readtime: 11
