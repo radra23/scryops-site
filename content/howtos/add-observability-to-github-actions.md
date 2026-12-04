@@ -1,6 +1,7 @@
 ---
 title: "How to Add OpenTelemetry Tracing to GitHub Actions"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Instrument your GitHub Actions workflows so build steps appear as spans, test failures are captured as span events, and you can trace a deployment from code commit to production release."
 readtime: 6

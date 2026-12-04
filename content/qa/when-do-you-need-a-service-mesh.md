@@ -1,6 +1,7 @@
 ---
 title: "Do I need a service mesh for observability?"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 answer: "No. A service mesh gives you automatic network-layer telemetry without touching application code — useful, but not required. You can get equivalent observability with OTel SDK instrumentation in each service. The mesh becomes valuable when you have many services and cannot instrument them all, or when you need mTLS and traffic policy alongside observability."
 excerpt: "No. A service mesh gives you automatic network-layer telemetry without touching application code, but OTel SDK instrumentation achieves equivalent coverage. The mesh earns its complexity at scale or when you need mTLS alongside observability."

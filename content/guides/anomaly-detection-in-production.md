@@ -1,6 +1,7 @@
 ---
 title: "Anomaly Detection in Production: Patterns That Actually Work"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Static thresholds miss gradual degradation. Anomaly detection catches it — but naive implementations generate more noise than signal. This guide covers the statistical and ML approaches that work in production observability."
 readtime: 10

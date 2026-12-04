@@ -1,6 +1,7 @@
 ---
 title: "Why are my structured logs still unstructured strings?"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Three patterns that look like structured logging but aren't, in C#, Java, Go and Python, and what to write instead."
 readtime: 4

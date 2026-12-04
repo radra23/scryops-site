@@ -1,6 +1,7 @@
 ---
 title: "OpenTelemetry Semantic Conventions as a Dashboard Interface"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "A reference mapping from OpenTelemetry semantic convention attributes to the dashboard panels they imply. Use this as the lookup table behind tag-driven dashboard generation — or as a checklist for what your instrumentation should emit before you build dashboards by hand."
 readtime: 10

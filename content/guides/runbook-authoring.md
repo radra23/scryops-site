@@ -1,6 +1,7 @@
 ---
 title: "Writing Runbooks That Work at 3am"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "A runbook that's hard to follow under pressure isn't a runbook. It's a liability. Here's the anatomy of one that actually shortens incident response, and how to keep it true."
 readtime: 11

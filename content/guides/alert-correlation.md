@@ -1,6 +1,7 @@
 ---
 title: "Alert Correlation: Finding the Signal in the Flood"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "A single failure in a distributed system can trigger dozens of alerts across every layer it touches. Correlation groups the symptoms back into one cause — so the on-call engineer sees a problem, not a storm."
 readtime: 6

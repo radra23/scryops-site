@@ -1,6 +1,7 @@
 ---
 title: "OTel Semantic Conventions: The Standard Dictionary for Telemetry Attributes"
 date: 2026-12-02
+lastmod: 2026-12-02
 draft: false
 excerpt: "When every team invents its own attribute names, nobody can query across services. OpenTelemetry semantic conventions are the shared vocabulary that fixes it. Here's what they cover as of v1.45.0, which names changed, and how to name your own attributes."
 readtime: 8

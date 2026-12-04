@@ -1,6 +1,7 @@
 ---
 title: "Your Traces Are Leaking User Data"
 date: 2026-05-26
+lastmod: 2026-05-26
 draft: false
 excerpt: "Every OTel span that includes a customer email, shipping address, or payment token is a GDPR audit waiting to happen. The fix isn't application code; it's a Collector pipeline."
 readtime: 8

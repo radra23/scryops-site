@@ -1,6 +1,7 @@
 ---
 title: "SLOs and Error Budgets"
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 excerpt: "Service Level Objectives and error budgets give reliability a quantitative shape — a target, a budget for deviation, and burn rate signals that tell you when to stop shipping and start fixing."
 readtime: 8

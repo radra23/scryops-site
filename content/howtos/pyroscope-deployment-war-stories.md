@@ -1,6 +1,7 @@
 ---
 title: "Five Things That Will Break Your Pyroscope Deployment"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "A troubleshooting guide built from real production failures: the security group that locked us out of our own server, the Elastic IP that didn't make the instance reachable, the S3 token that expired quietly, the data directory the container couldn't write to, and the certificate the Node SDK refused to trust."
 readtime: 7

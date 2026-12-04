@@ -1,6 +1,7 @@
 ---
 title: "Your Sampling Strategy Is Lying to You"
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 aliases: ["/guides/sampling-strategy/"]
 excerpt: "A flat 5% sampling rate sounds like a sensible trade between cost and coverage. It isn't. A random slice of your traffic is mostly the requests you'll never look at, and it throws away the rare ones you need at the same rate."

@@ -1,6 +1,7 @@
 ---
 title: "Your Dashboard Was Correct the Day You Wrote It"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "A hand-built dashboard is a snapshot of what your system looked like when you built it. The moment services change, tags shift, or a new team deploys something new, it starts lying. OpenTelemetry semantic conventions are the right interface for generating dashboards that stay true."
 readtime: 6

@@ -1,6 +1,7 @@
 ---
 title: "Measuring the ROI of Observability"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Observability is infrastructure spend. Every CFO will eventually ask what they're getting for it. A practical framework for connecting reliability metrics to business outcomes — MTTR reduction, incident cost, developer productivity, and customer retention."
 readtime: 8

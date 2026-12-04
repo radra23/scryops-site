@@ -1,6 +1,7 @@
 ---
 title: "Observability Under Compliance: GDPR, HIPAA, SOC 2, and PCI DSS"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: false
 excerpt: "Regulated industries need observability too. A guide to building telemetry pipelines that satisfy GDPR, HIPAA, SOC 2, and PCI DSS requirements — covering data minimisation, retention mandates, audit trails, and what each framework actually requires."
 readtime: 10

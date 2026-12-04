@@ -1,6 +1,7 @@
 ---
 title: "Implement Structured Logging in .NET"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: true
 excerpt: "Concrete patterns for structured logging in ASP.NET Core — ILogger<T> with named templates, BeginScope context strategy, performance middleware, and wiring logs into the OTel pipeline."
 readtime: 6

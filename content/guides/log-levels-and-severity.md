@@ -1,6 +1,7 @@
 ---
 title: "Log Levels: When to Whisper, Speak, or Shout"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Log levels are the emotional register of your system's voice. How to use ERROR, WARN, INFO, DEBUG and TRACE consistently, how they map onto OpenTelemetry's severity numbers, and what each one costs you."
 readtime: 12

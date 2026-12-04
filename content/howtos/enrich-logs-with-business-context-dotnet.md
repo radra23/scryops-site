@@ -1,6 +1,7 @@
 ---
 title: "Enrich Logs with Business Context in .NET"
 date: 2026-09-29
+lastmod: 2026-09-29
 draft: false
 excerpt: "A log line that says 'payment failed' tells you something broke. One that says 'payment failed, enterprise customer, checkout-v2 experiment' tells you what to do about it. Here's how to add that context to every log event in a .NET service, safely, with Serilog."
 readtime: 9

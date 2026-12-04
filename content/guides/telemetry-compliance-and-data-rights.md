@@ -1,6 +1,7 @@
 ---
 title: "Telemetry Compliance: Data Rights, Retention, and Access Controls"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: true
 excerpt: "GDPR compliance in telemetry goes beyond stripping PII from spans. It requires managing data subject rights, enforcing retention schedules, and controlling who can query what. This guide covers the operational obligations."
 readtime: 8

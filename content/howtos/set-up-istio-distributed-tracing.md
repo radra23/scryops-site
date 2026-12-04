@@ -1,6 +1,7 @@
 ---
 title: "How to Enable Distributed Tracing with Istio and OpenTelemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Configure Istio to emit distributed traces via OpenTelemetry, connect mesh-level spans to application-level spans, and visualise end-to-end service-to-service traces in Grafana Tempo."
 readtime: 7

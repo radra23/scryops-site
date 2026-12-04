@@ -1,6 +1,7 @@
 ---
 title: "Observability at the Edge: Constraints, Patterns, and Tradeoffs"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Edge nodes are small, slow-connected, and often offline. The observability patterns that work in a cloud datacenter fail here. A guide to instrumentation strategies, data reduction techniques, and collection architectures for edge deployments."
 readtime: 9

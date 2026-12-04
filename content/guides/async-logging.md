@@ -1,6 +1,7 @@
 ---
 title: "Async Logging: Keeping Your Application Threads Free"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: false
 excerpt: "A synchronous log write makes the request thread wait on disk or network I/O. Async logging hands that work to a background thread, and quietly adds a queue that can fill up, drop records and lose them at shutdown. How to size it, watch it and flush it, with Serilog, the OpenTelemetry SDK and Python."
 readtime: 11

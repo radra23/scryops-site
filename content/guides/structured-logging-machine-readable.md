@@ -1,6 +1,7 @@
 ---
 title: "Structured Logging: Teaching Machines to Read"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 excerpt: "Logs were designed for humans grepping text files at 2am. Now they also have to feed query engines, correlation and anomaly detection. Here's what that changes about what you write, and which field names to use."
 readtime: 8

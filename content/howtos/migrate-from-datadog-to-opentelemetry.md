@@ -1,6 +1,7 @@
 ---
 title: "How to Migrate from the Datadog Agent to OpenTelemetry Collector"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "A step-by-step migration walkthrough: inventory your existing Datadog instrumentation, run OTel alongside the Datadog agent, validate signal equivalence, then cut over — without losing coverage or triggering incidents."
 readtime: 8

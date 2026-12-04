@@ -1,6 +1,7 @@
 ---
 title: "How to Configure the OTel Collector for Edge Deployments"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Configure a minimal-footprint OTel Collector that buffers telemetry during network outages, aggressively samples at source, and forwards compressed batches to a regional aggregator — suitable for edge nodes with limited resources."
 readtime: 6

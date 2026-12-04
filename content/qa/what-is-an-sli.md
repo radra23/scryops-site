@@ -1,6 +1,7 @@
 ---
 title: "What is an SLI and how do you choose one?"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 answer: "An SLI (Service Level Indicator) is a quantitative measure of some aspect of your service's behaviour from the user's perspective. The best SLIs measure what users actually care about — not server-side proxies. Choose the metric that, when it degrades, users notice."
 excerpt: "An SLI is a quantitative measure of service behaviour from the user's perspective. Choose the metric that, when it degrades, users notice — not server-side proxies that feel measurable but don't map to user experience."

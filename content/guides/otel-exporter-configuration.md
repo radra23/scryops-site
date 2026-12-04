@@ -1,6 +1,7 @@
 ---
 title: "Configuring OTel Exporters: Getting Telemetry from Your Code to Your Backend"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "The exporter is the last step in the OTel pipeline — the piece that sends your spans, metrics, and logs to a backend. A guide to configuring OTLP, Prometheus, and Jaeger exporters correctly, with production-ready settings for batching, retry, and authentication."
 readtime: 8

@@ -1,6 +1,7 @@
 ---
 title: "How to Instrument a Node.js Service with OpenTelemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Add OpenTelemetry to a Node.js service — auto-instrumentation for Express, Fastify, and HTTP clients, plus manual spans for business logic, all routed through a local Collector."
 readtime: 7

@@ -1,6 +1,7 @@
 ---
 title: "The Hidden Cost of Vendor Lock-in Is Not the Bill"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "You don't notice vendor lock-in when you sign the contract. You notice it when you want to leave, when the price doubles, or when the vendor's roadmap stops matching yours. OpenTelemetry exists precisely for this moment."
 readtime: 7

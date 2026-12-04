@@ -1,6 +1,7 @@
 ---
 title: "How to Correlate Traces Across Multiple Kubernetes Clusters"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "When a request crosses a cluster boundary, your traces break. Fix this with proper W3C Trace Context propagation, cluster-aware Collector configuration, and a multi-tenant Tempo backend."
 readtime: 7

@@ -1,6 +1,7 @@
 ---
 title: "Observability Belongs in the Design Doc, Not the Postmortem"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Most teams add observability after the incident. The teams that don't get paged at 2am baked it in before the first commit. Here's what observability-driven development actually looks like."
 readtime: 6

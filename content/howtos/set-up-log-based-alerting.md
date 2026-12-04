@@ -1,6 +1,7 @@
 ---
 title: "Set Up Log-Based Alerting with Loki and Grafana"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: false
 excerpt: "Turn a LogQL query into a Grafana-managed alert rule that fires on error volume, a specific error type or a failing dependency. Covers the query, the rule settings that trip people up, routing to PagerDuty and Slack, and an end-to-end test."
 readtime: 8

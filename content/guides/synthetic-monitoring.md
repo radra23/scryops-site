@@ -1,6 +1,7 @@
 ---
 title: "Synthetic Monitoring: Proactive Testing for User Experience"
 date: 2026-06-15
+lastmod: 2026-06-15
 draft: true
 excerpt: "Synthetic monitoring runs scripted checks on a schedule so failures surface before real users hit them. This guide covers the three check types, when to use each, how to scope monitoring frequency, and what synthetic monitoring is routinely misapplied to."
 readtime: 7

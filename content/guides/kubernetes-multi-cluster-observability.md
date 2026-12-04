@@ -1,6 +1,7 @@
 ---
 title: "Multi-Cluster Kubernetes Observability: Correlation Without Chaos"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "A request that crosses cluster boundaries breaks your traces and your dashboards. How to design observability architectures that give you end-to-end visibility across multiple Kubernetes clusters without centralising everything into a single point of failure."
 readtime: 10

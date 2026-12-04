@@ -1,6 +1,7 @@
 ---
 title: "Is eBPF production-ready for observability use cases?"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 answer: "For profiling and network observability on a modern Linux kernel, yes. Cilium, Parca, Pixie and Tetragon all run in production. The caveats are kernel version and BTF support, the privileges the agent needs, and application-level tracing, which still trails what an SDK gives you."
 excerpt: "For profiling and network observability on a modern Linux kernel, yes. Cilium, Parca, Pixie and Tetragon all run in production. The caveats are kernel version and BTF support, the privileges the agent needs, and application-level tracing, which still trails what an SDK gives you."

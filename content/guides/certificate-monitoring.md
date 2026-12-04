@@ -1,6 +1,7 @@
 ---
 title: "Certificate Monitoring Solutions"
 date: 2026-06-07
+lastmod: 2026-06-07
 draft: true
 excerpt: "TLS certificate expiry is one of the most preventable causes of outages. A guide to purpose-built tools — from open-source cert-manager to enterprise platforms — and how to wire certificate health into your observability stack."
 readtime: 8

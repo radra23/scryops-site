@@ -1,6 +1,7 @@
 ---
 title: "Generate a Grafana Dashboard from OpenTelemetry Attributes"
 date: 2026-06-16
+lastmod: 2026-06-16
 draft: true
 excerpt: "A step-by-step walkthrough for building a tag-driven dashboard generator: read OTel resource attributes from your Collector, match them against a convention map, and provision a Grafana dashboard automatically. No ML required."
 readtime: 8

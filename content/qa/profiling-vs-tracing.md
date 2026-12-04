@@ -1,6 +1,7 @@
 ---
 title: "What's the real difference between profiling and tracing?"
 date: 2026-10-01
+lastmod: 2026-10-01
 draft: false
 answer: "Tracing tells you which path a request took and how long each hop took. Profiling tells you what your CPU was actually doing during those hops. They're complementary — use both."
 excerpt: "Tracing tells you which path a request took and how long each hop took. Profiling tells you what your CPU was actually doing during those hops. They're complementary — use both."

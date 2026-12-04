@@ -1,6 +1,7 @@
 ---
 title: "Infrastructure Tagging for Observability: Policy-Driven Context at Scale"
 date: 2026-06-12
+lastmod: 2026-06-12
 draft: true
 excerpt: "Consistent infrastructure tags are what make your observability stack's filter dropdowns useful. This guide covers the universal tagging schema, OPA policy enforcement, and wiring tags into OTel resource attributes across .NET services and IaC toolchains."
 readtime: 9

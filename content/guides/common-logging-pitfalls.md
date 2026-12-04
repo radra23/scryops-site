@@ -1,6 +1,7 @@
 ---
 title: "Common Logging Pitfalls and How to Avoid Them"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: false
 excerpt: "The same logging mistakes turn up in every team and every stack: inconsistent field names, values buried in message strings, missing trace context, personal data and secrets in error logs, and loops that log the same thing ten thousand times. Here is where to look and what to fix."
 readtime: 9

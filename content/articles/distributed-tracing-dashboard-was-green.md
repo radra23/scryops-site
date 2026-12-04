@@ -1,6 +1,7 @@
 ---
 title: "The dashboard was green, but the request was broken."
 date: 2026-09-27
+lastmod: 2026-09-27
 draft: false
 excerpt: "Metrics tell you how the crowd is doing. Logs tell you what one service saw. A trace tells you what one request went through, and at 2 a.m. that is usually the question you are asking."
 readtime: 6

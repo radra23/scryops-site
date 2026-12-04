@@ -1,6 +1,7 @@
 ---
 title: "Distributed Logging: Ten Services, One Story"
 date: 2026-06-07
+lastmod: 2026-06-07
 draft: false
 excerpt: "When a request crosses ten services, you get ten log streams that share nothing but a timestamp you can't trust. How to collect them on every node, carry the trace ID through, ship them through the OpenTelemetry Collector, and notice when lines go missing."
 readtime: 10

@@ -17,11 +17,13 @@
         {{ end }}
       </div>
       <h1>{{ .Title }}</h1>
+      {{ partial "post-dates.html" . }}
       {{ with .Params.excerpt }}<div class="scry-artcard__excerpt">{{ . }}</div>{{ end }}
       {{ partial "series-strip.html" . }}
     </div>
 
     <div class="prose">
+      {{ partial "update-note.html" . }}
       {{ .Content }}
     </div>
 

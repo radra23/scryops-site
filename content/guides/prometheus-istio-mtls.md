@@ -1,6 +1,7 @@
 ---
 title: "Scraping Prometheus Metrics Through Istio mTLS"
 date: 2026-06-15
+lastmod: 2026-06-15
 draft: true
 excerpt: "Enabling mTLS in Istio secures every service call in your cluster — and also breaks Prometheus's plain HTTP scraper. Three patterns for bridging the gap: in-mesh Prometheus with certificate sharing, metrics merging at port 15020, and per-port mTLS exemption."
 readtime: 10

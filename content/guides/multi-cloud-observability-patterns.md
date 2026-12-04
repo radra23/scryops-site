@@ -1,6 +1,7 @@
 ---
 title: "Multi-Cloud Observability: One View Across AWS, Azure, and GCP"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Running workloads across multiple cloud providers creates fragmented observability by default. This guide covers the architectural patterns, OTel Collector configurations, and data management strategies for unified multi-cloud visibility."
 readtime: 10

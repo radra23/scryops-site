@@ -590,6 +590,9 @@ pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
 .scry-callout.warn  .scry-callout__label{color:var(--warn-lb)}
 .scry-callout.danger{background:var(--dgr-bg);border-left:3px solid var(--dgr-bd)}
 .scry-callout.danger .scry-callout__label{color:var(--dgr-lb)}
+/* update_note callout: label and note read as one line, "Updated 4 Dec 2026: note" */
+.scry-callout.update-note{margin-block:0 1.6rem}
+.scry-callout.update-note .scry-callout__label{display:inline-flex;margin:0 .6ch 0 0}
 
 /* ============================================================
    figures — obs-* shortcodes + mermaid
@@ -948,6 +951,9 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 .scry-tag.howto{color:var(--violet);border-color:var(--violet);background:color-mix(in srgb,var(--violet) 8%,transparent)}
 .scry-tag.qa{color:var(--muted);border-color:var(--border);background:var(--surface)}
 .read-time{font-family:var(--font-code);font-size:.75rem;color:var(--muted)}
+/* byline under the title: Published / Updated (partials/post-dates.html) */
+.post-dates{font-family:var(--font-code);font-size:.75rem;color:var(--muted);margin:0 0 .8rem}
+.post-dates__sep{margin-inline:.6ch}
 
 /* Q&A list */
 .qa-section{margin-bottom:4rem;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--cyan);padding:1.6rem 2rem 1.8rem}

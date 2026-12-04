@@ -1,6 +1,7 @@
 ---
 title: "Log Context Enrichment: Adding Meaning to Your Events"
 date: 2026-06-11
+lastmod: 2026-06-11
 draft: false
 excerpt: "Enrichment turns isolated log records into connected business events. Here is the architecture that makes it work — static resource attributes, background-refreshed caches, and per-request scopes — without taxing the request path."
 readtime: 8

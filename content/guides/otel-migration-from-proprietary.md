@@ -1,6 +1,7 @@
 ---
 title: "Migrating from Proprietary Agents to OpenTelemetry"
 date: 2026-06-10
+lastmod: 2026-06-10
 draft: true
 excerpt: "Ripping out the Datadog agent and replacing it with OTel is not a weekend project. A systematic guide to planning, executing, and validating a migration from proprietary observability agents to OpenTelemetry — without losing coverage."
 readtime: 10

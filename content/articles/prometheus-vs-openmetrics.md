@@ -1,6 +1,7 @@
 ---
 title: "Prometheus vs OpenMetrics: What the Format Shift Means for Your Stack"
 date: 2026-03-15
+lastmod: 2026-03-15
 draft: true
 excerpt: "The metrics exposition format wars are quietly reshaping how tooling is built. We trace the divergence and what it means for teams running large scrape fleets."
 readtime: 2
