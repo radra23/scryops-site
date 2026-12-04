@@ -30,9 +30,13 @@
       <rect x="24" y="{{ sub $y 9 }}" width="8" height="8" fill="var(--mc-ramp-1)"/>
       <text x="42" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $a }}</text>
       {{- end }}
-      <text x="24" y="214" fill="var(--mc-ink-secondary)" font-size="13.5">set in code, or with:</text>
-      <text x="24" y="236" fill="var(--heading)" font-size="13.5">OTEL_SERVICE_NAME</text>
-      <text x="24" y="256" fill="var(--heading)" font-size="13.5">OTEL_RESOURCE_ATTRIBUTES</text>
+      {{- /* The rule and the 40-unit gaps either side of this block spread the
+           shorter list over the panel, so there is no hole above the closing
+           line when the panels stack. */}}
+      <line x1="24" y1="214" x2="306" y2="214" stroke="var(--fig-bd)" stroke-width="1"/>
+      <text x="24" y="236" fill="var(--mc-ink-secondary)" font-size="13.5">set in code, or with:</text>
+      <text x="24" y="258" fill="var(--heading)" font-size="13.5">OTEL_SERVICE_NAME</text>
+      <text x="24" y="280" fill="var(--heading)" font-size="13.5">OTEL_RESOURCE_ATTRIBUTES</text>
       <text x="24" y="320" fill="var(--mc-ink-secondary)" font-size="13.5">→ who am I?</text>
     </svg>
     <svg viewBox="0 0 330 340" xmlns="http://www.w3.org/2000/svg" role="img"
