@@ -6,7 +6,8 @@ name: Announce on LinkedIn
 #                       whose URL answers 200, and previews the post in the
 #                       run summary.
 #   post  (environment  waits for approval in the `linkedin` environment,
-#          `linkedin`)  uploads the page's share card, posts, records it.
+#          `linkedin`)  posts the page's key figure as an image post (or a
+#                       link preview with the share card), records it.
 #
 # One page per run. A daily run drains any queue and catches pages that went
 # live late. The ledger lives on the `linkedin-state` branch; the first run
@@ -80,17 +81,46 @@ jobs:
           [ "$AGAIN" = "true" ] && args+=(--again)
           python3 scripts/linkedin-announce.py plan "${args[@]}"
 
-      - name: Save baseline
-        if: steps.plan.outputs.state_changed == 'true'
+      # The post image is the page's key figure, screenshotted from the live
+      # site. It is stored on the state branch so the approver sees exactly
+      # the image the post job will upload.
+      - name: Render the post image
+        id: image
+        if: steps.plan.outputs.key != ''
+        env:
+          KEY: ${{ steps.plan.outputs.key }}
         run: |
-          bash scripts/linkedin-state.sh save "$RUNNER_TEMP/announced.json" "chore(linkedin): record baseline of live pages"
+          mkdir -p "$RUNNER_TEMP/figure"
+          cp scripts/linkedin-figure.mjs "$RUNNER_TEMP/figure/"
+          (cd "$RUNNER_TEMP/figure" && npm install --silent --no-save --no-package-lock puppeteer-core@24.43.1) \
+            || echo "::warning::Could not install puppeteer-core; the post will use the share card."
+          python3 scripts/linkedin-announce.py image --key "$KEY" \
+            --dir "$RUNNER_TEMP/linkedin-previews" --renderer "$RUNNER_TEMP/figure/linkedin-figure.mjs"
+
+      - name: Save state
+        id: state
+        if: steps.plan.outputs.state_changed == 'true' || steps.plan.outputs.key != ''
+        env:
+          KEY: ${{ steps.plan.outputs.key }}
+        run: |
+          bash scripts/linkedin-state.sh save "$RUNNER_TEMP/announced.json" "chore(linkedin): plan ${KEY:-baseline}"
+
+      - name: Show the post image
+        if: steps.image.outputs.image_rel != ''
+        env:
+          IMAGE_REL: ${{ steps.image.outputs.image_rel }}
+          STATE_SHA: ${{ steps.state.outputs.state_sha }}
+        run: |
+          echo "![Post image](https://raw.githubusercontent.com/$GITHUB_REPOSITORY/${STATE_SHA:-linkedin-state}/$IMAGE_REL)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dry run
         if: inputs.dry_run && steps.plan.outputs.key != ''
         env:
           KEY: ${{ steps.plan.outputs.key }}
           LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
-        run: python3 scripts/linkedin-announce.py post --state "$RUNNER_TEMP/announced.json" --key "$KEY" --dry-run --again
+        run: |
+          python3 scripts/linkedin-announce.py post --state "$RUNNER_TEMP/announced.json" --key "$KEY" \
+            --images "$RUNNER_TEMP/linkedin-previews" --dry-run --again
 
   post:
     needs: plan
@@ -118,7 +148,7 @@ jobs:
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
           LINKEDIN_TOKEN_EXPIRES_AT: ${{ vars.LINKEDIN_TOKEN_EXPIRES_AT }}
         run: |
-          args=(--state "$RUNNER_TEMP/announced.json" --key "$KEY")
+          args=(--state "$RUNNER_TEMP/announced.json" --key "$KEY" --images "$RUNNER_TEMP/linkedin-previews")
           [ "$AGAIN" = "true" ] && args+=(--again)
           python3 scripts/linkedin-announce.py post "${args[@]}"
 

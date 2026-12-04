@@ -14,8 +14,12 @@ Per-page frontmatter knobs (both optional):
     linkedin: false             # never announce this page
     linkedin_text: |            # replace the generated post text
       Your own words. #Hashtags become real LinkedIn hashtags.
+    linkedin_figure: 2          # use the page's 2nd figure as the post image (default 1)
+    linkedin_image: /images/x.png   # a file under static/ as the post image,
+                                    # or `card` for a link preview with the share card
 """
 import datetime as dt
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -110,6 +114,8 @@ class Page:
     enabled: bool = True
     custom_text: str = None
     card_title: str = ""        # the shorter title drawn on the share card, when set
+    image: str = ""             # "" = the page's figure, "card" = link preview, or a path under static/
+    figure_nth: int = 1         # which figure on the page, 1-based
 
 
 def card_title(fm):
@@ -149,6 +155,8 @@ def load_pages(site=SITE):
             enabled=(scalar(fm, "linkedin") or "").lower() != "false",
             custom_text=scalar(fm, "linkedin_text"),
             card_title=card_title(fm),
+            image=(scalar(fm, "linkedin_image") or "").strip(),
+            figure_nth=max(1, int(n)) if (n := scalar(fm, "linkedin_figure") or "").isdigit() else 1,
         ))
     pages.sort(key=lambda p: (p.date, p.key))
     return pages
@@ -209,7 +217,33 @@ def commentary(page):
     return text
 
 
-def post_payload(page, author, image_urn=None):
+IMAGE_EXTS = (".png", ".jpg", ".jpeg")
+
+
+def preview_stem(page):
+    """Where a page's rendered post image lives, relative to the previews folder, without extension."""
+    return f"{page.section}/{page.stem}"
+
+
+def find_preview(folder, page):
+    """(image path, alt text) for a page's post image, or (None, "") when there is none."""
+    for ext in IMAGE_EXTS:
+        path = os.path.join(folder or "", preview_stem(page) + ext)
+        if folder and os.path.exists(path):
+            alt = ""
+            try:
+                with open(path + ".json", encoding="utf-8") as f:
+                    alt = json.load(f).get("alt", "")
+            except (OSError, ValueError):
+                pass
+            return path, alt or page.title
+    return None, ""
+
+
+def post_payload(page, author, image_urn=None, as_image=False, alt=""):
+    """An image post (large image, link in the text) or a link post (preview card with thumbnail)."""
+    if as_image:
+        return _envelope(page, author, {"media": {"id": image_urn, "altText": (alt or page.title)[:4000]}})
     # Prefer the card's title: it is the one drawn on the thumbnail, so the
     # preview shows a single title instead of two different ones.
     article = {"source": page.url, "title": page.card_title or page.title}
@@ -217,6 +251,10 @@ def post_payload(page, author, image_urn=None):
         article["description"] = page.excerpt
     if image_urn:
         article["thumbnail"] = image_urn
+    return _envelope(page, author, {"article": article})
+
+
+def _envelope(page, author, content):
     return {
         "author": author,
         "commentary": commentary(page),
@@ -226,7 +264,7 @@ def post_payload(page, author, image_urn=None):
             "targetEntities": [],
             "thirdPartyDistributionChannels": [],
         },
-        "content": {"article": article},
+        "content": content,
         "lifecycleState": "PUBLISHED",
         "isReshareDisabledByAuthor": False,
     }

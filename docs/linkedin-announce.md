@@ -1,8 +1,8 @@
 # Announcing new pages on LinkedIn
 
 When a page goes live on scryops.dev, a workflow drafts a LinkedIn post for it,
-waits for your approval, then posts it to your profile with the page's share
-card as the preview image.
+waits for your approval, then posts it to your profile with the page's key
+figure as a large image.
 
 ```
 push to main ─► Deploy Hugo site ─► Announce on LinkedIn
@@ -82,6 +82,28 @@ linkedin_text: |           # your own post text instead of the generated one
 ```
 
 `#Words` become real LinkedIn hashtags; everything else is escaped for you.
+### The image
+
+A LinkedIn post carries either a link preview or a large image, not both. Posts
+go out as **image posts**: the page's first figure, screenshotted from the live
+site in the dark theme, with the link in the text. The figure's caption is left
+out and a small `scryops.dev/...` source line is added. The run summary shows
+the exact image before you approve, with its alt text (taken from the figure's
+own description).
+
+Per page, in frontmatter:
+
+```yaml
+linkedin_figure: 2                 # use the 2nd figure on the page
+linkedin_image: /images/photo.png  # use this file under static/ instead
+linkedin_image: card               # no image: a link preview with the share card
+```
+
+A page with no figure falls back to the link preview with the share card, and
+so does any post whose image fails to render or upload.
+
+### The text
+
 The generated text opens on the excerpt's first sentence, then the rest of the
 excerpt, the link, and up to three hashtags from `tags`. The title is left to
 the link preview, which uses `card.title` when the page has one, so it matches
@@ -106,6 +128,7 @@ the page stays queued, so nothing is lost.
 | API version (`YYYYMM`, default `202608`) | repo variable `LINKEDIN_API_VERSION`; bump it when LinkedIn retires a version |
 | Posting days (default `tue,wed,thu`) | repo variable `LINKEDIN_POST_DAYS` |
 | Days between posts (default `2`) | repo variable `LINKEDIN_MIN_GAP_DAYS` |
+| Figure rendering (size, framing, source line) | `scripts/linkedin-figure.mjs` |
 | Post text template | `plain_text()` in `scripts/linkedin_lib.py` |
 | Ledger | `announced.json` on branch `linkedin-state` (edit by hand to skip or reset) |
 | Workflows | `.github/workflows/linkedin.yml`, `.github/workflows/linkedin-token-check.yml` |
