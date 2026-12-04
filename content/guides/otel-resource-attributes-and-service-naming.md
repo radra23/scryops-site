@@ -194,6 +194,8 @@ Before you ship a service, check:
 
 Identity is one half of the vocabulary. The other half is what you call everything inside a span: [OTel Semantic Conventions](/guides/otel-semantic-conventions/) covers the standard names for HTTP, database, messaging, and RPC attributes.
 
+{{< obs-mascot class="paladin" quip="I asked the span whom it served. It answered: unknown_service:java. I have ridden under lesser banners, but never under none. Name thyself before thou ridest out, and name thy environment too." caption="Sir Galahen will not accept telemetry from a service that cannot say who sent it." >}}
+
 <!-- TODO: Add section on custom resource attributes for business context (team, cost-centre, product) -->
 <!-- TODO: Add section on resource attribute cardinality (service.instance.id is high cardinality as a metric label) -->
 <!-- TODO: Add worked examples for Python, Go, Java SDK initialisation with resource attributes -->
