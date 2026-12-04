@@ -1,5 +1,6 @@
 ---
 title: "Why are my structured logs still unstructured strings?"
+seo_title: "Why Are My Structured Logs Still Strings?"
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

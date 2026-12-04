@@ -1,5 +1,7 @@
 ---
 title: "Observability vs. Monitoring: Why the Distinction Matters"
+seo_title: "Observability vs. Monitoring: Why It Matters"
+description: "Monitoring tells you when something you predicted breaks. Observability helps you work out what you didn't predict. Why you need both, and where incidents drag."
 date: 2026-06-07
 lastmod: 2026-06-07
 draft: false

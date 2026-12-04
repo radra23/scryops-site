@@ -1,5 +1,6 @@
 ---
 title: "Alert Correlation: Finding the Signal in the Flood"
+description: "One failure can trigger dozens of alerts across a distributed system. How correlation groups symptoms into one cause, so on-call sees a problem, not a storm."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

@@ -3,7 +3,12 @@
 {{- /* A trailing full stop is a stylistic choice in an H1, but in a tab, a search
        result or a share preview it reads as a typo: drop it from every title tag. */ -}}
 {{- $pageTitle := strings.TrimSuffix "." .Title -}}
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }} — scryops{{ end }}</title>
+{{- /* Search-result title: optional `seo_title` (keep it ≤50 chars so the
+       " — scryops" suffix stays under ~60) replaces the page title in <title>
+       only. og:title, the H1 and the share card keep the real title. */ -}}
+{{- $tabTitle := $pageTitle -}}
+{{- with .Params.seo_title }}{{ $tabTitle = strings.TrimSuffix "." . }}{{ end -}}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $tabTitle }} — scryops{{ end }}</title>
 <link rel="canonical" href="{{ .Permalink }}" />
 {{- /* Share cards: 1200x630 PNGs pre-rendered by scripts/render-cards.py into
        static/cards/<section>/<file-stem>.png; every other page (home, lists,

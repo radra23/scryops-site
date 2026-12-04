@@ -1,5 +1,6 @@
 ---
 title: "Implementing Audit Trails with OpenTelemetry"
+description: "An audit trail is a tamper-evident record of who did what and when, not a log. How to build one with OpenTelemetry and append-only storage."
 date: 2026-06-10
 lastmod: 2026-06-10
 draft: false

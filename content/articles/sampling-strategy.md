@@ -1,5 +1,6 @@
 ---
 title: "Your Sampling Strategy Is Lying to You"
+description: "A flat 5% sampling rate keeps mostly requests you'll never read and drops the rare ones you need. Why flat sampling misleads, and what to do instead."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

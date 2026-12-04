@@ -1,5 +1,6 @@
 ---
 title: "Log-Based Monitoring: Alerting on the Evidence"
+description: "Logs hold operational state at a resolution metrics can't match. How to query them continuously, turn them into metrics and alert without cardinality blowups."
 date: 2026-06-10
 lastmod: 2026-06-10
 draft: false

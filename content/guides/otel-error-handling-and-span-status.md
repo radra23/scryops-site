@@ -1,5 +1,7 @@
 ---
 title: "OTel Error Handling: What to Record, What to Set, and Why It Matters for Alerting"
+seo_title: "OTel Error Handling: Span Status and error.type"
+description: "A thrown exception isn't always a failed span. Span status, exception recording and error.type are separate decisions; get them wrong and errors go missing."
 date: 2026-12-02
 lastmod: 2026-12-02
 draft: false

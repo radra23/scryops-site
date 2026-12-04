@@ -1,5 +1,6 @@
 ---
 title: "How to Set Up Your First SLO and Burn Rate Alerts"
+description: "Define an SLI, calculate your error budget, write Prometheus recording rules and wire multi-window burn rate alerts that page you before users notice."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

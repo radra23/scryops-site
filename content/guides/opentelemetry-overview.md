@@ -1,5 +1,6 @@
 ---
 title: "OpenTelemetry: What It Is and How It Fits Together"
+description: "OpenTelemetry is one vendor-neutral instrumentation layer for traces, metrics and logs. What each signal is for, how the SDK and Collector relate, where next."
 date: 2026-10-03
 lastmod: 2026-10-03
 draft: false

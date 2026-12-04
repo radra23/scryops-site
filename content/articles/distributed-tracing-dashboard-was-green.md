@@ -1,5 +1,6 @@
 ---
 title: "The dashboard was green, but the request was broken."
+seo_title: "The dashboard was green, the request was broken"
 date: 2026-09-27
 lastmod: 2026-09-27
 draft: false

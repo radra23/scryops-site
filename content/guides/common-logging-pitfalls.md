@@ -1,5 +1,6 @@
 ---
 title: "Common Logging Pitfalls and How to Avoid Them"
+description: "The same logging mistakes hit every stack: inconsistent fields, buried values, missing trace context, leaked secrets, runaway loops. How to spot and fix them."
 date: 2026-06-11
 lastmod: 2026-06-11
 draft: false

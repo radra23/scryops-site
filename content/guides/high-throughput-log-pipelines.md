@@ -1,5 +1,7 @@
 ---
 title: "High-Throughput Logging: Sampling, Collectors, and the Wire"
+seo_title: "High-Throughput Logging: Sampling and Collectors"
+description: "At 1.5 million log events per second you can't ship everything. Content-aware sampling, OTel exporter tuning, Collector batching and cheaper bytes on the wire."
 date: 2026-06-07
 lastmod: 2026-09-23
 draft: false

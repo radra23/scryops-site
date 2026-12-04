@@ -1,5 +1,6 @@
 ---
 title: "Alert Severity Levels, Rebuilt for Burn Rate"
+description: "The P0-P4 framework assumed static thresholds. How to reconnect severity levels to SLO burn rates so severity reflects real user impact, not arbitrary lines."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

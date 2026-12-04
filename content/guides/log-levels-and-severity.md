@@ -1,5 +1,6 @@
 ---
 title: "Log Levels: When to Whisper, Speak, or Shout"
+description: "How to use ERROR, WARN, INFO, DEBUG and TRACE consistently, how they map to OpenTelemetry severity numbers, and what each level costs you."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

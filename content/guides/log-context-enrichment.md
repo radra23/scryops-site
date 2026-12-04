@@ -1,5 +1,7 @@
 ---
 title: "Log Context Enrichment: Adding Meaning to Your Events"
+seo_title: "Log Context Enrichment for Business Events"
+description: "Enrichment turns isolated log records into connected business events: static resource attributes, background-refreshed caches and per-request scopes."
 date: 2026-06-11
 lastmod: 2026-06-11
 draft: false

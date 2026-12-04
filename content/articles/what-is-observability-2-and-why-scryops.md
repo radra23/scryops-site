@@ -1,5 +1,7 @@
 ---
 title: "Observability 1.0 meant forensics. Observability 2.0 means prevention."
+seo_title: "Observability 2.0 Means Prevention, Not Forensics"
+description: "Observability 1.0 taught us to look backward; 2.0 asks us to look forward and prevent. Why this site is named after a medieval divination practice."
 date: 2026-03-15
 lastmod: 2026-03-15
 draft: false

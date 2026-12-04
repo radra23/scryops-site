@@ -1,5 +1,7 @@
 ---
 title: "What's the real difference between profiling and tracing?"
+seo_title: "Profiling vs Tracing: What's the Difference?"
+description: "Tracing shows which path a request took and how long each hop took; profiling shows what the CPU was doing during those hops. Complementary, so use both."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

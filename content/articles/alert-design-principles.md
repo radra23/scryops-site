@@ -1,5 +1,6 @@
 ---
 title: "An Alert Without a Next Step Is Just Noise"
+description: "An alert that says 'check the dashboard' isn't finished. How to write alert bodies that start the fix: what broke, how fast, what's checked, what next."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

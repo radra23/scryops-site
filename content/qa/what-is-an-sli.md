@@ -1,5 +1,6 @@
 ---
 title: "What is an SLI and how do you choose one?"
+description: "An SLI measures service behaviour from the user's perspective. Pick the metric users notice when it degrades, not server-side proxies that feel measurable."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

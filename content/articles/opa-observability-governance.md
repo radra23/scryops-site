@@ -1,5 +1,7 @@
 ---
 title: "Your Tagging Standard Is a Wiki Page. That's Why It Doesn't Work."
+seo_title: "Tagging Standards Fail on Wikis. Enforce Them"
+description: "Tagging standards live in wikis, enforced by nobody and invisible to CI. How Open Policy Agent turns telemetry naming rules into checks that actually run."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

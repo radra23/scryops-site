@@ -1,5 +1,6 @@
 ---
 title: "The Alert Body Template"
+description: "A copy-paste alert body that answers four questions before on-call has to ask: what's broken, how fast it's worsening, what's been checked, and the first steps."
 date: 2026-10-03
 lastmod: 2026-10-03
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "Distributed Logging: Ten Services, One Story"
+description: "Ten services mean ten log streams that share nothing but an untrusted timestamp. Collect per node, carry the trace ID, ship via the Collector, spot gaps."
 date: 2026-06-07
 lastmod: 2026-06-07
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "Scrub PII from Application Logs in .NET"
+description: "Keep personal data out of .NET logs before they leave the process: classify fields, scrub free text in an OTel processor, and prove nothing leaks."
 date: 2026-09-26
 lastmod: 2026-09-26
 draft: false

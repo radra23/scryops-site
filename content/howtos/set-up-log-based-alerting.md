@@ -1,5 +1,6 @@
 ---
 title: "Set Up Log-Based Alerting with Loki and Grafana"
+description: "Turn a LogQL query into a Grafana-managed alert on error volume, a specific error type or a failing dependency, with routing to PagerDuty and Slack."
 date: 2026-06-10
 lastmod: 2026-06-10
 draft: false

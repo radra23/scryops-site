@@ -1,5 +1,7 @@
 ---
 title: "Telemetry Data Sovereignty: Where Your Data Lives Matters"
+seo_title: "Telemetry Data Sovereignty and Residency"
+description: "Systems that span continents emit telemetry that spans jurisdictions. How to keep traces and logs where the law wants them and still see the whole system."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

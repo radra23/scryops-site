@@ -1,5 +1,6 @@
 ---
 title: "Enrich Logs with Business Context in .NET"
+description: "Add business context such as customer tier and experiment to every log event in a .NET service, safely, with Serilog, so a log line says what to do."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

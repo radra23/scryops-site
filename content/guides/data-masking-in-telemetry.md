@@ -1,5 +1,7 @@
 ---
 title: "Data Masking in Telemetry: The Art of Safe Transformation"
+seo_title: "Data Masking in Telemetry: Hash, Tokenise, Coarsen"
+description: "Telemetry carries PII like any database. How to hash, tokenise and coarsen sensitive fields so signals stay useful, and how to pick the right tool for each."
 date: 2026-06-07
 lastmod: 2026-06-07
 draft: false

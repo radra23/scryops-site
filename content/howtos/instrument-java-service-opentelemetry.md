@@ -1,5 +1,7 @@
 ---
 title: "How to Instrument a Java Spring Boot Service with OpenTelemetry"
+seo_title: "Instrument Spring Boot with OpenTelemetry"
+description: "Instrument a Spring Boot service with the OpenTelemetry Java agent or starter: traces, metrics, logs, custom spans, the Micrometer bridge and log correlation."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

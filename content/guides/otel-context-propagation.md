@@ -1,5 +1,7 @@
 ---
 title: "Context Propagation: How Distributed Traces Stay Connected Across Services"
+seo_title: "OTel Context Propagation: Keep Traces Connected"
+description: "One hop that drops context splits a trace in two. W3C Trace Context, Baggage, propagator settings and where context gets lost, in .NET, Java, Go, Python, Node."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

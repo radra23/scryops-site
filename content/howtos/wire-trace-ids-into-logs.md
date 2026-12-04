@@ -1,5 +1,6 @@
 ---
 title: "How to Wire Trace IDs Into Your Logs"
+description: "Put the trace ID on every log line in .NET, Java, Go or Python, check where each runtime writes it, and make the field name a contract your backend can use."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

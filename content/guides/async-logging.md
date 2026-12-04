@@ -1,5 +1,7 @@
 ---
 title: "Async Logging: Keeping Your Application Threads Free"
+seo_title: "Async Logging: Keep Request Threads Free"
+description: "A synchronous log write blocks the request thread; async logging adds a queue that can fill and drop records. How to size, watch and flush it safely."
 date: 2026-06-11
 lastmod: 2026-06-11
 draft: false

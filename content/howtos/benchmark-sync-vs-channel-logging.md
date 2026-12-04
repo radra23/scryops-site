@@ -1,5 +1,6 @@
 ---
 title: "How to Benchmark Synchronous vs Channel Logging"
+description: "Measure whether async logging really takes I/O off the request thread: a sync-vs-channel benchmark under concurrent producers in .NET, Go or Python."
 date: 2026-06-07
 lastmod: 2026-09-23
 draft: false

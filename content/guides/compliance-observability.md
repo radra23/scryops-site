@@ -1,5 +1,7 @@
 ---
 title: "Observability Under Compliance: GDPR, HIPAA, SOC 2, and PCI DSS"
+seo_title: "Observability Under GDPR, HIPAA, SOC 2, PCI DSS"
+description: "Build telemetry pipelines that satisfy GDPR, HIPAA, SOC 2 and PCI DSS: data minimisation, retention, audit trails, and what each framework actually requires."
 date: 2026-06-10
 lastmod: 2026-06-10
 draft: false

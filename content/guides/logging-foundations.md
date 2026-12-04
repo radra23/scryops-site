@@ -1,5 +1,6 @@
 ---
 title: "Logging Foundations"
+description: "What logging is for, how it fits beside metrics and traces, and what to log, where and how. The mental model to have before touching a logging framework."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

@@ -1,5 +1,7 @@
 ---
 title: "OTel Resource Attributes: The Identity Layer of Your Telemetry"
+seo_title: "OTel Resource Attributes and Service Naming"
+description: "Resource attributes say what produced each span, metric and log: service name, version, environment, cluster. The baseline to set and how to enforce it."
 date: 2026-12-02
 lastmod: 2026-12-02
 draft: false

@@ -1,5 +1,7 @@
 ---
 title: "Is eBPF production-ready for observability use cases?"
+seo_title: "Is eBPF Production-Ready for Observability?"
+description: "For profiling and network observability on a modern Linux kernel, yes. Cilium, Parca, Pixie and Tetragon run in production; mind kernel, privileges and tracing."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

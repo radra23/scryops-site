@@ -1,5 +1,6 @@
 ---
 title: "How to Configure OTel Collector Tail Sampling"
+description: "Move from flat probabilistic sampling to tail-based sampling in the OTel Collector: keep every error and slow trace, cut health-check noise, verify it works."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

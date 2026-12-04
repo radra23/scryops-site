@@ -1,5 +1,7 @@
 ---
 title: "OTel Semantic Conventions: The Standard Dictionary for Telemetry Attributes"
+seo_title: "OTel Semantic Conventions: Attribute Naming"
+description: "Semantic conventions are the shared vocabulary that makes telemetry queryable across services. What v1.45.0 covers, renamed attributes, and naming your own."
 date: 2026-12-02
 lastmod: 2026-12-02
 draft: false

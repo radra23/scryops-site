@@ -1,5 +1,6 @@
 ---
 title: "SLOs and Error Budgets"
+description: "SLOs and error budgets give reliability a quantitative shape: a target, a budget for deviation, and burn-rate signals that say when to stop shipping and fix."
 date: 2026-09-29
 lastmod: 2026-09-29
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "Structured Logging: Teaching Machines to Read"
+description: "Logs now feed query engines, correlation and anomaly detection, not just humans grepping. What that changes about what you write and which field names to use."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

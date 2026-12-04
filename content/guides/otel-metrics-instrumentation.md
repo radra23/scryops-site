@@ -1,5 +1,7 @@
 ---
 title: "OTel Metrics Instrumentation: Choosing the Right Instrument for the Job"
+seo_title: "OTel Metrics: Choosing the Right Instrument"
+description: "OpenTelemetry has seven metric instruments. What Counter, Histogram, Gauge, UpDownCounter and the observable variants measure, and what each costs you."
 date: 2026-12-02
 lastmod: 2026-12-02
 draft: false

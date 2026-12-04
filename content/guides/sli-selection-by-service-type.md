@@ -1,5 +1,7 @@
 ---
 title: "Choosing SLIs for Your Service: A Practitioner's Matrix"
+seo_title: "Choosing SLIs by Service Type: A Matrix"
+description: "Availability and latency don't fit every service. SLI selection for APIs, data pipelines, batch jobs, storage and event-driven services, as a practical matrix."
 date: 2026-10-01
 lastmod: 2026-10-01
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "High-Throughput Logging: Keeping the Hot Path Fast"
+description: "At hundreds of thousands of requests a second the log call is the bottleneck. Async channels, pooling, batching and circuit breakers keep I/O off the hot path."
 date: 2026-06-07
 lastmod: 2026-06-07
 draft: false

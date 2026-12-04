@@ -1,5 +1,6 @@
 ---
 title: "What is synthetic monitoring, and how does it differ from RUM?"
+seo_title: "Synthetic Monitoring vs RUM: The Difference"
 date: 2026-09-27
 lastmod: 2026-09-27
 draft: false
