@@ -2,8 +2,12 @@
        assets/js/vendor/umami.js and served from this site, so the only
        off-site request left is the page-view event itself, which the script
        posts to https://gateway.umami.is/api/send (its built-in default; set
-       data-host-url to change it). Cookieless, no personal data. */ -}}
+       data-host-url to change it). Cookieless, no personal data.
+       data-domains makes the tracker a no-op on any other hostname, so
+       localhost previews and dev servers don't write into production
+       analytics. It is hard-coded on purpose: `hugo server` rewrites
+       site.BaseURL to localhost, which would defeat a derived value. */ -}}
 {{ with site.Params.analytics.umami_website_id }}
   {{ $umami := resources.Get "js/vendor/umami.js" | fingerprint }}
-  <script defer src="{{ $umami.RelPermalink }}" integrity="{{ $umami.Data.Integrity }}" crossorigin="anonymous" data-website-id="{{ . }}"></script>
+  <script defer src="{{ $umami.RelPermalink }}" integrity="{{ $umami.Data.Integrity }}" crossorigin="anonymous" data-website-id="{{ . }}" data-domains="scryops.dev"></script>
 {{ end }}
