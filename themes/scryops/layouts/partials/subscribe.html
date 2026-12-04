@@ -13,6 +13,6 @@
 <section class="scry-sub" id="subscribe" aria-labelledby="subscribe-label">
   <h2 class="scry-sub__label" id="subscribe-label">One observability idea, every Tuesday</h2>
   <p class="scry-sub__desc">A short take, one thing to try that week, and a link to the full article. No vendor pitches.</p>
-  <a class="scry-sub__btn" href="{{ strings.TrimSuffix "/" . }}/subscribe" data-umami-event="subscribe" data-umami-event-section="{{ $section }}">Subscribe on Substack</a>
+  <a class="scry-sub__btn" href="{{ strings.TrimSuffix "/" . }}/subscribe?simple=true" data-umami-event="subscribe" data-umami-event-section="{{ $section }}">Subscribe on Substack</a>
 </section>
 {{ end }}
