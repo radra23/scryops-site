@@ -66,6 +66,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="description" content="{{ $metaDesc }}" />
+{{- with site.Params.google_site_verification }}{{ if $.IsHome }}
+<meta name="google-site-verification" content="{{ . }}" />
+{{- end }}{{ end }}
 {{- /* FOUC guard: apply stored prefs (theme + reading flags) as <html> classes
        before CSS so the right theme paints on frame 1. Migrates the legacy
        scryops-mode key. Dark is the default. */ -}}
