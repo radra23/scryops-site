@@ -49,7 +49,10 @@ fast the main content appeared (LCP), how quickly the page answered your first
 click or key (INP), and whether the layout jumped (CLS), each graded `good`,
 `ni` (needs improvement), `poor`, or `n/a` when your browser doesn't measure it.
 No timings, no element names, no scroll or click positions: grades are enough
-to tell which pages read slowly, so that's all that leaves your browser.
+to tell which pages read slowly, so that's all that leaves your browser. One
+exception: if you switch tabs before touching the page, then come back and use
+it, a single follow-up carries the same three grades plus a `late` flag, so a
+quick tab switch doesn't leave the click-speed grade blank.
 Pressing the newsletter's Subscribe button sends one more small event the same
 way, so we can see which pages lead to sign-ups. Everything else (HTML, CSS,
 JS, fonts, diagrams and the analytics script itself) comes from this site. Every page sits well within its per-template budget

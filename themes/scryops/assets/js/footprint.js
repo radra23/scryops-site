@@ -92,9 +92,9 @@
   }
 
   // --- field vitals (RUM-lite) ---------------------------------------------
-  // LCP, CLS and INP from the same Performance API the badge reads, sent as ONE
+  // LCP, CLS and INP from the same Performance API the badge reads, sent as one
   // Umami custom event when the page is hidden (the only point all three are
-  // final). No library, no new endpoint: if Umami isn't loaded, this is a no-op.
+  // final; see sendVitals for the single late-INP follow-up). No library, no new endpoint: if Umami isn't loaded, this is a no-op.
   // Umami can't do percentiles, so values go out pre-bucketed (see summarize).
   var vitals = {};
   function observe(type, cb, opts) {
@@ -156,12 +156,24 @@
     };
   }
 
-  var sent = false;
+  // One event per page view, with one exception. The first hide (often a tab
+  // switch) can land before the reader has touched anything, which would pin
+  // inp to 'n/a' for a reader who comes back and interacts. So a second event
+  // is allowed, but only when it adds the one thing the first lacked: a
+  // measured INP. It carries late:'yes' so the extra row can be filtered out
+  // of page-view counts. Never more than two, and never a repeat of a send
+  // that already had an INP (pagehide after hide is therefore a no-op).
+  var sends = 0, sentHadInp = false;
   function sendVitals() {
-    if (sent || !window.umami || typeof window.umami.track !== 'function') return;
+    if (sends >= 2 || !window.umami || typeof window.umami.track !== 'function') return;
     var payload = summarize(vitals);
     if (!payload) return;
-    sent = true;
+    if (sends === 1) {
+      if (sentHadInp || payload.inp === 'n/a') return;
+      payload.late = 'yes';
+    }
+    sends++;
+    sentHadInp = payload.inp !== 'n/a';
     try { window.umami.track('vitals', payload); } catch (e) {}
   }
   document.addEventListener('visibilitychange', function () {
