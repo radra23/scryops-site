@@ -32,7 +32,7 @@ A good alert answers four questions before the on-call even asks them.
 
 Same alert, two designs: the lane that ships a next step, and the bare notification most teams send today.
 
-Copy-paste version: [the alert body template](/alert-body-template/).
+Copy-paste version: [the alert body template](/howtos/alert-body-template/).
 
 ## Before and After: Same Incident, Different Alert Bodies
 
