@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "scryops is an independent observability engineering publication: one engineer, no vendor ties, writing about seeing problems before users do."
 type: "page"
 layout: "single"
 ---
