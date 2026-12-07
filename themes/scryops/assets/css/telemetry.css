@@ -909,7 +909,7 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 .section-head{display:flex;align-items:center;gap:1rem;margin-bottom:.5rem}
 /* muted like the eyebrow: section labels are structure, not a CTA, so they
    stay off the green budget */
-.section-label{font-family:var(--font-code);font-size:.6875rem;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;white-space:nowrap}
+.section-label{margin:0;font-weight:400;line-height:inherit;font-family:var(--font-code);font-size:.6875rem;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;white-space:nowrap}
 .section-rule{flex:1;height:1px;background:var(--border)}
 
 /* article feed (list/term) + cards (was .article — renamed .art-card to avoid

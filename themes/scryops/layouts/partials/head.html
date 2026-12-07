@@ -22,10 +22,17 @@
 {{- /* The card may draw a shorter card.title; alt text should match the image. */ -}}
 {{- $shareAlt := $shareTitle -}}
 {{- with .Params.card }}{{ with .title }}{{ $shareAlt = . }}{{ end }}{{ end -}}
-{{- $shareDesc := .Params.excerpt | default .Description | default site.Params.description -}}
+{{- /* Tag pages have no content file, so they get a generated description;
+       otherwise every one of them repeats the site-wide one. */ -}}
+{{- $desc := .Description -}}
+{{- if and (eq .Kind "term") (not $desc) -}}
+  {{- $n := len .Pages -}}
+  {{- $desc = printf "%d %s tagged %s on scryops, an independent publication on observability engineering." $n (cond (eq $n 1) "piece" "pieces") .Title -}}
+{{- end -}}
+{{- $shareDesc := .Params.excerpt | default $desc | default site.Params.description -}}
 {{- /* Search snippet: an explicit `description` wins, then the excerpt, so no
        content page falls back to the site-wide boilerplate. */ -}}
-{{- $metaDesc := .Description | default .Params.excerpt | default site.Params.description | plainify -}}
+{{- $metaDesc := $desc | default .Params.excerpt | default site.Params.description | plainify -}}
 {{- $isContent := and .IsPage (in (slice "articles" "guides" "howtos" "qa") .Section) -}}
 <meta property="og:site_name" content="scryops" />
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}" />
