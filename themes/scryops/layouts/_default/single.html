@@ -12,8 +12,8 @@
         {{ else if eq $type "qa" }}<span class="scry-tag qa">Q&amp;A</span>
         {{ end }}
         {{ with .Params.readtime }}<span class="read-time">{{ . }} min read</span>{{ end }}
-        {{ range .Params.tags }}
-        <a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="scry-tagpill">{{ . }}</a>
+        {{ range .GetTerms "tags" }}
+        <a href="{{ .RelPermalink }}" class="scry-tagpill">{{ .LinkTitle }}</a>
         {{ end }}
       </div>
       <h1>{{ .Title }}</h1>

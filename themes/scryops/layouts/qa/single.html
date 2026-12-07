@@ -6,8 +6,8 @@
     <div class="single-header">
       <div class="scry-artcard__meta">
         <span class="scry-tag qa">Q&amp;A</span>
-        {{ range .Params.tags }}
-        <a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="scry-tagpill">{{ . }}</a>
+        {{ range .GetTerms "tags" }}
+        <a href="{{ .RelPermalink }}" class="scry-tagpill">{{ .LinkTitle }}</a>
         {{ end }}
       </div>
       <h1>{{ .Title }}</h1>
