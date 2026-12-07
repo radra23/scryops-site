@@ -181,6 +181,8 @@ Three notes on that config:
 
 Dropping telemetry is a blunt tool. Roll it out in staging first, and consider tagging offenders for a week before you start dropping them. A team that loses its traces without warning learns the wrong lesson.
 
+For the tags on your cloud resources, you can gate earlier still, before anything deploys. [Your Tagging Standard Is a Wiki Page](/articles/opa-observability-governance/) shows how to block an untagged Terraform plan with Open Policy Agent.
+
 The `filter` processor is the right tool for rejection. Don't reach for `transform`'s `limit()` function here. It caps the *number* of attributes on a record, and it never drops the record itself.
 
 ## The checklist

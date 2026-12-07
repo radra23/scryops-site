@@ -62,6 +62,6 @@ flowchart TD
 - **Datadog** links them through [Code Hotspots](https://docs.datadoghq.com/profiler/connect_traces_and_profiles/), a Profiles tab on each span, when both its tracer and profiler are running.
 - **OpenTelemetry** is standardising it: the [Profiles signal](https://opentelemetry.io/blog/2026/profiles-alpha/) reached public Alpha in March 2026 and carries trace and span IDs on samples, so the link can stop being vendor-specific as backends adopt it.
 
-Profilers that attach from outside the process, such as eBPF agents, mostly can't see which span is active, so check for span-level linking before you pick one for this job.
+Profilers that attach from outside the process, such as eBPF agents, mostly can't see which span is active, so check for span-level linking before you pick one for this job. What they do well is profile every process on a node with no code changes, which [eBPF Continuous Profiling](/guides/ebpf-continuous-profiling/) walks through.
 
 Linked trace-profile views are the fastest path from "this request was slow" to "this function is the reason."

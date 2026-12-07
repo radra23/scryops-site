@@ -215,7 +215,7 @@ request_duration.record(elapsed, {
 })
 ```
 
-Older examples use `http.method` and `http.status_code`. Both are deprecated. The current names are `http.request.method` and `http.response.status_code`.
+Older examples use `http.method` and `http.status_code`. Both are deprecated. The current names are `http.request.method` and `http.response.status_code`. [OTel Semantic Conventions](/guides/otel-semantic-conventions/) lists the other renames you'll hit.
 
 ## Be selective
 
@@ -227,6 +227,8 @@ Instrument every function and you get a firehose, not observability. Put instrum
 - Signs of exhaustion: queue depth, pool usage, memory pressure.
 
 Internal helpers and pure computation rarely need a metric. If your framework's instrumentation already emits `http.server.request.duration`, don't build your own copy next to it. Fewer, sharper metrics beat more of them.
+
+Which of them should become an SLI depends on what your service does. [Choosing SLIs for Your Service](/guides/sli-selection-by-service-type/) breaks it down by service type.
 
 {{< obs-mascot class="queen" quip="I asked for the p99. You brought me a counter. It goes up. How lovely. Bring me a histogram, with its boundaries in seconds, or bring me nothing at all." caption="Queen Henrietta has never once been satisfied by an average." >}}
 

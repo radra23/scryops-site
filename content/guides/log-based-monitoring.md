@@ -181,6 +181,8 @@ Four details in that file are easy to get wrong:
 
 Two engines can evaluate a LogQL alert. **Grafana-managed rules** run in Grafana and query Loki as a data source. **Data-source-managed rules** live in and run on the Loki ruler. Grafana's docs recommend Grafana-managed rules as the default. They support multiple queries per rule, expressions, no-data and error states, and alert state history. Pick the Loki ruler when you want rules versioned and evaluated alongside Loki itself, independent of Grafana, and accept the extra moving part.
 
+Want the steps rather than the theory? [Set Up Log-Based Alerting with Loki and Grafana](/howtos/set-up-log-based-alerting/) builds a Grafana-managed rule and routes it.
+
 ### Multi-Condition Alerts
 
 Single-signal alerts produce false positives. An error from the payment service warrants a look. An error from the payment service, plus 503s from inventory, starting within five minutes of a deploy, is an incident with a probable cause.
