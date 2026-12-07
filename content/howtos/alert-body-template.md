@@ -4,7 +4,7 @@ description: "A copy-paste alert body that answers four questions before on-call
 date: 2026-10-03
 lastmod: 2026-10-03
 draft: false
-url: "/alert-body-template/"
+aliases: ["/alert-body-template/"]
 excerpt: "A copy-paste alert body that answers four questions before the on-call has to ask: what's broken, how fast it's getting worse, what's already been checked, and the first three steps."
 readtime: 5
 tags: ["Alerting", "On-Call", "SLOs", "Prometheus", "How-to"]
