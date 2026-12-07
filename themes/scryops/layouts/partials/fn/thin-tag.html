@@ -1,0 +1,4 @@
+{{- /* True for a tag page with too few pages to be worth indexing. head.html
+     (noindex) and sitemap.xml both call this, so the two can't disagree.
+     Threshold: params.thin_tag_max in hugo.toml. */ -}}
+{{- return and (eq .Kind "term") (le (len .Pages) (site.Params.thin_tag_max | default 0)) -}}

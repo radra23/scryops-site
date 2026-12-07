@@ -11,6 +11,9 @@ capitalizeListTitles = false
   topics = ["logs", "metrics", "traces", "opentelemetry", "distributed-systems"]
   tagline = "observability decoded"
   mission = "The stack is always changing. We help you see through it."
+  # Tag pages listing this many pages or fewer are noindexed and left out of
+  # the sitemap. They stay reachable on the site.
+  thin_tag_max = 2
   # Newsletter (Substack). Plain links only: no embed, no script, nothing
   # loads from Substack until the reader clicks. The subscribe block links to
   # "<newsletter_url>/subscribe"; leave empty to hide the block and footer link.
@@ -26,7 +29,6 @@ capitalizeListTitles = false
 
 [taxonomies]
   tag = "tags"
-  category = "categories"
 
 [markup]
   [markup.goldmark]
