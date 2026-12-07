@@ -68,6 +68,17 @@
   "author" (dict "@type" "Organization" "name" "scryops" "url" site.BaseURL)
   "publisher" (dict "@type" "Organization" "name" "scryops" "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("apple-touch-icon.png" | absURL)))
   | jsonify | safeJS }}</script>
+{{- /* Breadcrumb trail for search results: home › section › this page. */ -}}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "scryops" "item" site.Home.Permalink) -}}
+{{- with .CurrentSection -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" $pageTitle "item" .Permalink) }}
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "BreadcrumbList"
+  "itemListElement" $crumbs
+  | jsonify | safeJS }}</script>
 {{- end }}
 {{- with site.Home.OutputFormats.Get "rss" }}
 <link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .Permalink }}" />
