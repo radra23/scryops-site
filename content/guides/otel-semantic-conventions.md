@@ -134,6 +134,8 @@ export OTEL_SEMCONV_EXCEPTION_SIGNAL_OPT_IN=logs/dup
 
 Support for that variable depends on your SDK and instrumentation versions, so check their release notes before you rely on it.
 
+Recording the exception is only one of the decisions. [OTel Error Handling](/guides/otel-error-handling-and-span-status/) covers the other two: what to set as the span's status, and what counts against your SLO.
+
 ## RPC spans
 
 The RPC conventions are stable now, and almost every name in older gRPC examples has changed:

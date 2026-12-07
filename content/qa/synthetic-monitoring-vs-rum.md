@@ -33,3 +33,5 @@ The practical upshot: an outage that synthetic catches and RUM doesn't means you
 {{< obs-synthetic-vs-rum >}}
 
 Without synthetic, you learn about outages from user complaints. Without RUM, you can prove the service responds, but not whether the experience your users actually get is any good.
+
+To turn either signal into a target, start with [what an SLI is and how to choose one](/qa/what-is-an-sli/).

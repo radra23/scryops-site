@@ -86,6 +86,7 @@ Resource attributes are defined by OTel [semantic conventions](/guides/otel-sema
 - [Context Propagation](/guides/otel-context-propagation/) — how trace context crosses service boundaries
 - [Resource Attributes and Service Naming](/guides/otel-resource-attributes-and-service-naming/) — the identity layer for all three signals
 - [Semantic Conventions](/guides/otel-semantic-conventions/) — the standard attribute vocabulary
+- [LLM Observability](/guides/llm-observability/) — tracing and evaluating model calls with the GenAI conventions
 
 **By language (how-tos):**
 - [Instrument a .NET Service](/howtos/instrument-dotnet-service-opentelemetry/)
