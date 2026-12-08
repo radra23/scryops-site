@@ -77,6 +77,50 @@ def check_wellformed(path):
     return True, "well-formed"
 
 
+# A lone straight double quote in SVG text content (an odd count per <svg>,
+# outside tags) leaves Hugo's minifier (tdewolff, --minify) in XML mode from
+# that SVG to the end of the page: it strips the space after inline tags and
+# emits empty elements as <i/>, which HTML never closes, so every later
+# paragraph inherits their styles. The dev server doesn't minify, so this only
+# shows on the deployed site (#192). Paired quotes, apostrophes, &quot; and
+# curly quotes are all fine; quotes produced by a template action are escaped
+# by Hugo, so actions are stripped before counting.
+_SVG = re.compile(r"<svg\b.*?</svg>", re.S)
+_ACTION = re.compile(r"\{\{.*?\}\}", re.S)
+_TAG = re.compile(r"<[^<>]*>")
+
+
+def lone_quote_svgs(txt):
+    """Return (line, snippet) for each <svg> whose text holds an odd number of
+    straight double quotes."""
+    hits = []
+    for m in _SVG.finditer(txt):
+        text = _TAG.sub("\x00", _ACTION.sub("", m.group(0)))
+        if text.count('"') % 2:
+            line = txt.count("\n", 0, m.start()) + 1
+            run = next(r for r in text.split("\x00") if r.count('"') % 2)
+            hits.append((line, " ".join(run.split())[:60]))
+    return hits
+
+
+def check_lone_quotes():
+    """Every template and content file, not only referenced shortcodes: a
+    partial or a raw <svg> in Markdown breaks the page the same way."""
+    print(f"\n{DIM}— lone straight quotes in SVG text (minifier) —{OFF}")
+    files = (glob.glob("themes/scryops/layouts/**/*.html", recursive=True)
+             + glob.glob("layouts/**/*.html", recursive=True)
+             + glob.glob("content/**/*.md", recursive=True))
+    bad = False
+    for f in sorted(files):
+        for line, snippet in lone_quote_svgs(open(f, encoding="utf-8").read()):
+            fail(f"{f}:{line}: SVG text has an unpaired straight \" near '{snippet}' — "
+                 "use a curly quote or &quot; (it breaks --minify for the rest of the page)")
+            bad = True
+    if not bad:
+        ok(f"no unpaired straight quotes in SVG text ({len(files)} files)")
+    return bad
+
+
 OTEL_PATTERNS = [
     (re.compile(r"jaeger\s+exporter|exporter\s*[:=]\s*jaeger\b", re.I),
      "labels a 'jaeger exporter' — removed in v0.85; use otlp/jaeger -> jaeger:4317"),
@@ -194,6 +238,9 @@ def main():
         warn(f"{tagscript} not found — skipping")
 
     if check_diagram_svgs(articles):
+        hard_fail = True
+
+    if len(sys.argv) <= 1 and check_lone_quotes():
         hard_fail = True
 
     if len(sys.argv) <= 1 and check_share_cards():
