@@ -159,8 +159,15 @@ def check_diagram_svgs(articles):
         path = os.path.join(out_dir, f"{h}.svg")
         if os.path.exists(path):
             esc = mermaid_lib.double_escaped(open(path, encoding="utf-8").read())
+            over = mermaid_lib.sequence_overflows(open(path, encoding="utf-8").read())
             if esc:
                 fail(f"{md} [{h}]: double-escaped label text {sorted(set(esc))} — re-run scripts/render-diagrams.py")
+                hard = True
+            elif over:
+                label, needed, width = over[0]
+                fail(f"{md} [{h}]: {len(over)} sequence label(s) wider than their box, e.g. '{label}' "
+                     f"needs {needed:.0f} of {width:.0f} — top-level fontFamily/fontSize in "
+                     "scripts/mermaid-config.json must match the drawn face; re-run scripts/render-diagrams.py")
                 hard = True
             else:
                 ok(f"{md} [{h}]: SVG present")

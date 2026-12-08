@@ -114,3 +114,23 @@ def test_unescape_leaves_single_escapes_and_attributes_alone():
 def test_double_escaped_flags_leftovers():
     assert m.double_escaped('<tspan>a &amp;gt; b</tspan>') == ["&amp;gt;"]
     assert m.double_escaped('<tspan>a &gt; b &amp; c</tspan>') == []
+
+
+_SEQ = ('<svg viewBox="0 0 400 200" aria-roledescription="sequence">'
+        '<rect x="0" y="75" width="150" height="57" class="note"/>'
+        '<text x="75" y="80" class="noteText" style="font-size: 14px;">'
+        '<tspan x="75">{label}</tspan></text></svg>')
+
+def test_sequence_overflow_flags_text_wider_than_its_note():
+    # 19 chars of 14px IBM Plex Mono = 19 * 8.4 = 159.6 > 150
+    hits = m.sequence_overflows(_SEQ.format(label="with no traceparent"))
+    assert [(t, w) for t, _, w in hits] == [("with no traceparent", 150.0)]
+
+def test_sequence_overflow_passes_text_that_fits_and_ignores_flowcharts():
+    assert m.sequence_overflows(_SEQ.format(label="same trace-id")) == []
+    flow = _SEQ.format(label="with no traceparent").replace("sequence", "flowchart-v2")
+    assert m.sequence_overflows(flow) == []
+
+def test_sequence_overflow_counts_entities_as_one_character():
+    # "a &amp; b" is 5 glyphs, not 9
+    assert m.sequence_overflows(_SEQ.format(label="aaaaaaa &amp; bbbbbbb")) == []
