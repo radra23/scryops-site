@@ -13,12 +13,28 @@
 {{- $vb := index (findRESubmatch `viewBox="[-\d.]+ [-\d.]+ ([\d.]+)` $svg.Content 1) 0 -}}
 {{- $vbw := float (index $vb 1) -}}
 {{- $floor := math.Ceil (mul $vbw (div 12.0 14.0)) -}}
+{{- /* Pre-rendered diagrams all carry the same ids: mermaid-cli's default
+     "my-svg" on the <svg>, its arrowhead markers and the scope of its <style>
+     rules, plus per-node ids (flowchart-A-0, L-A-B-0) and, in sequence
+     diagrams, bare marker ids (arrowhead, crosshead). Two diagrams on one page
+     then share ids, and each one's scoped rules (including classDef colours)
+     apply to the others. Prefix every id, and every reference to one, with a
+     per-instance id: source hash + .Ordinal, so the same diagram used twice on
+     a page still differs. Order matters: ids and url() refs first, then the
+     few bare ids the stylesheet selects, then collapse the "my-svg" root. */ -}}
+{{- $sid := printf "mmd-%s-%d" $hash .Ordinal -}}
+{{- $content := $svg.Content -}}
+{{- $content = replaceRE ` id="([^"]+)"` (printf ` id="%s-${1}"` $sid) $content -}}
+{{- $content = replace $content "url(#" (printf "url(#%s-" $sid) -}}
+{{- $content = replaceRE `#(arrowhead|crosshead|filled-head|sequencenumber)([^\w-])` (printf "#%s-${1}${2}" $sid) $content -}}
+{{- $content = replace $content (printf "%s-my-svg" $sid) $sid -}}
+{{- $content = replace $content "my-svg" $sid -}}
 <figure class="diagram">
   {{- /* tabindex=0: the card scrolls when the diagram passes the legibility
        floor, and Safari never makes overflow scrollers keyboard-focusable on
        its own. Same pattern as render-table.html; the global :focus-visible
        ring covers it, and focus announces the aria-label. */}}
-  <div class="diag-card" role="img" aria-label="{{ $alt }}" tabindex="0" style="--diag-min:{{ $floor }}px">{{ $svg.Content | safeHTML }}</div>
+  <div class="diag-card" role="img" aria-label="{{ $alt }}" tabindex="0" style="--diag-min:{{ $floor }}px">{{ $content | safeHTML }}</div>
   <div class="mermaid">{{ .Inner }}</div>
   {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>
