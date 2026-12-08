@@ -1,5 +1,7 @@
 {
   "theme": "base",
+  "fontFamily": "'IBM Plex Mono', monospace",
+  "fontSize": 14,
   "htmlLabels": false,
   "flowchart": { "htmlLabels": false, "useMaxWidth": true, "curve": "step" },
   "themeCSS": ".edgeLabel rect{opacity:1;stroke:#f05a05;stroke-width:6px;stroke-linejoin:round;}",

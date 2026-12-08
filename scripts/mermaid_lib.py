@@ -5,6 +5,7 @@ render script (render-diagrams.py) and the CI guard (verify_visuals.py) can
 never drift on the Python side. Standard library only.
 """
 import hashlib
+import html
 import re
 
 # sentinel hex (as fed to mmdc) -> CSS variable (resolved from the cascade)
@@ -229,3 +230,46 @@ def double_escaped(svg):
     # double-escaped entities left in text nodes (guard for render + CI)
     return [e.group(0) for t in _TEXT_NODE.finditer(svg)
             for e in _DOUBLE_ESC.finditer(t.group(1))]
+
+
+# IBM Plex Mono advances 600/1000 em per glyph, so a label's drawn width is
+# exact arithmetic -- no font file or browser needed to check it.
+_MONO_ADVANCE = 0.6
+_SEQ_BOX = re.compile(r'<rect\b[^>]*\bclass="(?:note|actor[^"]*)"[^>]*>')
+_SEQ_TEXT = re.compile(r'<text\b([^>]*\bclass="(?:noteText|actor)"[^>]*)>(.*?)</text>', re.S)
+_TSPAN_TEXT = re.compile(r'<[^>]+>')
+
+
+def _num(tag, name):
+    hit = re.search(rf'\b{name}="(-?[\d.]+)"', tag)
+    return float(hit.group(1)) if hit else None
+
+
+def sequence_overflows(svg):
+    """(label, needed, box_width) for every sequence-diagram note or
+    participant label drawn wider than the box around it.
+
+    Mermaid sizes those boxes by measuring the label in the top-level
+    `fontFamily` / `fontSize` of mermaid-config.json, NOT themeVariables. If
+    that drifts from the face the page draws (IBM Plex Mono), the boxes come
+    out too narrow and the text runs past the edge."""
+    if 'aria-roledescription="sequence"' not in svg:
+        return []
+    boxes = []
+    for b in _SEQ_BOX.finditer(svg):
+        dims = [_num(b.group(0), k) for k in ("x", "y", "width", "height")]
+        if None not in dims:
+            boxes.append(dims)
+    out = []
+    for t in _SEQ_TEXT.finditer(svg):
+        attrs, inner = t.group(1), t.group(2)
+        tx, ty = _num(attrs, "x"), _num(attrs, "y")
+        size = re.search(r'font-size:\s*([\d.]+)px', attrs)
+        if tx is None or ty is None or not size:
+            continue
+        label = html.unescape(_TSPAN_TEXT.sub("", inner)).strip()
+        needed = len(label) * _MONO_ADVANCE * float(size.group(1))
+        inside = [w for x, y, w, h in boxes if x <= tx <= x + w and y <= ty <= y + h]
+        if inside and needed > min(inside):
+            out.append((label, needed, min(inside)))
+    return out

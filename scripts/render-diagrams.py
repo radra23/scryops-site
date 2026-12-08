@@ -44,6 +44,11 @@ def render_one(source):
         raise RuntimeError(
             "baked colors survived tokenizing: " + ", ".join(sorted(set(leftover)))
             + "\n  -> add each to PALETTE (mermaid_lib.py) + mermaid-config.json themeVariables")
+    over = m.sequence_overflows(svg)
+    if over:
+        raise RuntimeError(
+            "sequence labels wider than their box: " + ", ".join(repr(l) for l, _, _ in over)
+            + "\n  -> top-level fontFamily/fontSize in mermaid-config.json must match the drawn face")
     return svg
 
 
