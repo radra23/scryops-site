@@ -11,4 +11,4 @@ The blocky chickens scattered through the guides are the *field sprites* — the
 
 {{< party-gallery >}}
 
-Every class maps to a real discipline. The Monk watches uptime; the Paladin guards the error budget; the Sorcerer *is* the unknown-unknown; the Warlock answers the pager; the Artificer builds the pipeline that carries it all. New recruits arrive as the quest demands them.
+Every class maps to a real discipline. The Monk watches uptime; the Paladin guards the error budget; the Queen rules the service level; the Sorcerer *is* the unknown-unknown; the Warlock answers the pager; the Artificer builds the pipeline that carries it all. New recruits arrive as the quest demands them.
