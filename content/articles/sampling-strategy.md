@@ -152,4 +152,4 @@ You won't get perfect coverage. Spans that arrive after `decision_wait` miss the
 
 That's a trade worth making.
 
-{{< obs-mascot class="rogue" quip="I dropped 99% of the traces in the night. Kept the errors and the slow ones. ...probably fine. I did not write down what I dropped, which is, ironically, the whole problem." >}}
+{{< obs-mascot class="rogue" quip="I dropped 99% of the traces in the night. Kept the errors and the slow ones. ...probably fine. I did not write down what I dropped, which is, ironically, the whole problem." caption="Featherfingers keeps meticulous records of everything except what was thrown away." >}}
