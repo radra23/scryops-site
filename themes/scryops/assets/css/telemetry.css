@@ -340,6 +340,11 @@ html.pref-mono, .pref-mono {
   --warn-bd:var(--mc-ramp-2); --warn-lb:var(--mc-ramp-2);
   --dgr-bg:color-mix(in srgb,var(--mc-ramp-1) 10%,transparent);
   --dgr-bd:var(--mc-ramp-1); --dgr-lb:var(--mc-ramp-1);
+  /* Same rail-vs-label split for the topic accent: --violet stays on ramp-3
+     for borders and rails, but small TEXT in it (the how-to tag, the Q&A
+     card tag) was 3.6-4.3:1 in light, so labels take the INFO nudge. Only
+     declared here; consumers fall back to --violet outside monochrome. */
+  --violet-lb:color-mix(in srgb,var(--mc-ramp-3) 72%,var(--mc-ink));
   --node-stroke:var(--mc-ramp-2); --edge:var(--mc-ramp-1);
 }
 
@@ -872,6 +877,11 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 /* base lists inside reading/content flow (telemetry base omitted these) */
 .article ul,.article ol,.prose ul,.prose ol{margin:14px 0 14px 1.4rem}
 .article li,.prose li{margin:4px 0}
+/* Last-resort wrap for an unbreakable run in body copy ("Terraform/
+   CloudFormation/Pulumi" pushed the page 13px sideways at 320px with larger
+   text on). break-word, not anywhere: it leaves min-content alone, so table
+   cells and flex children keep their widths. */
+.prose p,.prose li{overflow-wrap:break-word}
 
 /* top-bar main menu (added to site-top.html) */
 .top-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
@@ -951,7 +961,7 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
    green is the brand accent, not a content type) */
 .scry-tag{font-family:var(--font-code);font-size:.6875rem;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan);border:1px solid var(--cyan);padding:.08rem .4rem;background:color-mix(in srgb,var(--cyan) 8%,transparent);border-radius:3px;display:inline-block;line-height:1.5;white-space:nowrap}
 .scry-tag.guide,.scry-tag.trends,.scry-tag.article{color:var(--cyan);border-color:var(--cyan)}
-.scry-tag.howto{color:var(--violet);border-color:var(--violet);background:color-mix(in srgb,var(--violet) 8%,transparent)}
+.scry-tag.howto{color:var(--violet-lb,var(--violet));border-color:var(--violet);background:color-mix(in srgb,var(--violet) 8%,transparent)}
 .scry-tag.qa{color:var(--muted);border-color:var(--border);background:var(--surface)}
 .read-time{font-family:var(--font-code);font-size:.75rem;color:var(--muted)}
 /* byline under the title: Published / Updated (partials/post-dates.html) */
@@ -1121,7 +1131,7 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 .scry-feed__row .scry-feed__title{font-family:var(--font-code);font-size:13px;color:var(--code-text)}
 .scry-feed__row:hover .scry-feed__title{color:var(--code-cyan)}
 .scry-feed__row .scry-feed__meta{font-family:var(--font-code);font-size:10.5px;color:var(--code-muted);white-space:nowrap}
-.scry-tp-trace{color:var(--cyan)}.scry-tp-metric{color:var(--green)}.scry-tp-prof{color:var(--warn)}.scry-tp-log{color:var(--muted)}.scry-tp-otel{color:var(--violet)}
+.scry-tp-trace{color:var(--cyan)}.scry-tp-metric{color:var(--green)}.scry-tp-prof{color:var(--warn)}.scry-tp-log{color:var(--muted)}.scry-tp-otel{color:var(--violet-lb,var(--violet))}
 /* The feed sits on the always-dark code well, so its glyphs take the fixed
    --code-* readouts; the theme accents above flip with light/calm and
    vanished on the well (light: guide glyph 1.19:1). */
@@ -1704,7 +1714,7 @@ html.calm {
 .about-sec-article .about-sec-tag { color: var(--cyan); }
 .about-sec-guide   .about-sec-tag { color: var(--cyan); }
 .about-sec-howto   .about-sec-tag { color: var(--warn); }
-.about-sec-qa      .about-sec-tag { color: var(--violet); }
+.about-sec-qa      .about-sec-tag { color: var(--violet-lb, var(--violet)); }
 .about-sec-title {
   font-family: var(--font-code);
   font-size: 0.88rem;
