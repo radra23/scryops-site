@@ -3,7 +3,7 @@ title: "OTel Metrics Instrumentation: Choosing the Right Instrument for the Job"
 seo_title: "OTel Metrics: Choosing the Right Instrument"
 description: "OpenTelemetry has seven metric instruments. What Counter, Histogram, Gauge, UpDownCounter and the observable variants measure, and what each costs you."
 date: 2026-12-02
-lastmod: 2026-12-02
+lastmod: 2026-12-08
 draft: false
 excerpt: "OpenTelemetry has seven metric instruments. Pick the wrong one and you get data that looks fine and answers the wrong question. Here's what Counter, Histogram, Gauge, UpDownCounter, and the observable variants each measure, and what they cost you in time series."
 readtime: 8
@@ -20,7 +20,7 @@ The Python samples below were run against `opentelemetry-sdk` **1.45.2**. Metric
 
 ## The seven instruments
 
-There are four synchronous instruments, which you call from your code as things happen. Three of them have an asynchronous twin, which the SDK calls on a timer.
+There are four synchronous instruments, which you call from your code as things happen. Three of them have an asynchronous twin, which the SDK calls each time it collects.
 
 | Synchronous | Asynchronous |
 |---|---|
@@ -31,7 +31,7 @@ There are four synchronous instruments, which you call from your code as things 
 
 ### Counter
 
-It only goes up. It starts again from zero when the process restarts.
+It only goes up. Exported as a cumulative total, which is the default, it starts again from zero when the process restarts.
 
 **Use it for:** counting things that happen. Requests, errors, bytes sent, orders placed.
 
@@ -96,6 +96,8 @@ provider = MeterProvider(metric_readers=[reader], views=[latency_view])
 ```
 
 A View wins over the advisory boundaries when both are set.
+
+If you'd rather not pick boundaries at all, there's the exponential histogram. Swap the aggregation in the View for `ExponentialBucketHistogramAggregation()` and the SDK sizes the buckets to the data as it arrives. The catch is the backend. It has to accept them, which in Prometheus means native histograms.
 
 ### Gauge
 
@@ -192,7 +194,7 @@ The callback runs on the collection interval, off the request path. Keep it fast
 
 Every unique combination of attribute values is a new time series. A histogram multiplies that, because each combination doesn't make one series. In Prometheus it makes one series per bucket boundary, one more for the `+Inf` bucket, plus `_sum` and `_count`.
 
-So the cost is `(boundaries + 3) × combinations`. Ten boundaries and one attribute with 100 values: 13 × 100 = 1,300 series. Add a second attribute with 50 values and you have 5,000 combinations, so 13 × 5,000 = 65,000 series. From one instrument.
+So the cost is `(boundaries + 3) × combinations`. Ten boundaries and one attribute with 100 values: 13 × 100 = 1,300 series. Add a second attribute with 50 values and you have 5,000 combinations, so 13 × 5,000 = 65,000 series. From one instrument. The HTTP histogram earlier has 14 boundaries, so there the multiplier is 17, not 13.
 
 Rules for metric attributes:
 

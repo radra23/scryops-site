@@ -46,22 +46,22 @@
       <title id="{{ $panel.id }}-title">{{ $panel.title }}</title>
       <desc id="{{ $panel.id }}-desc">{{ $panel.desc }}</desc>
       <rect x="0" y="0" width="330" height="290" fill="var(--fig-bg)"/>
-      <text x="24" y="30" fill="var(--heading)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">{{ $panel.eyebrow }}</text>
+      <text x="24" y="30" fill="var(--mc-ink)" font-family="var(--font-pixel)" font-size="11.5" letter-spacing="0.04em">{{ $panel.eyebrow }}</text>
       <text x="24" y="48" fill="var(--mc-ink-secondary)" font-size="13.5">{{ $panel.sub }}</text>
       <text x="24" y="76" fill="var(--mc-ink-secondary)" font-size="13.5">bucket (s)</text>
       <text x="306" y="76" fill="var(--mc-ink-secondary)" font-size="13.5" text-anchor="end">requests</text>
       <line x1="24" y1="84" x2="306" y2="84" stroke="var(--fig-bd)" stroke-width="1"/>
       {{- range $i, $r := $panel.rows }}
       {{- $y := add 106 (mul $i 26) }}
-      <text x="24" y="{{ $y }}" fill="var(--heading)" font-size="13.5">{{ $r.b }}</text>
+      <text x="24" y="{{ $y }}" fill="var(--mc-ink)" font-size="13.5">{{ $r.b }}</text>
       {{- if gt $r.n 0 }}
       <rect x="{{ $barX }}" y="{{ sub $y 11 }}" width="{{ div (mul $barMax $r.n) $total }}" height="13" fill="var(--mc-ramp-1)"/>
       {{- else }}
       <line x1="{{ $barX }}" y1="{{ sub $y 11 }}" x2="{{ $barX }}" y2="{{ add $y 2 }}" stroke="var(--mc-ramp-3)" stroke-width="1.5"/>
       {{- end }}
-      <text x="306" y="{{ $y }}" fill="var(--heading)" font-size="13.5" text-anchor="end">{{ $r.n }}</text>
+      <text x="306" y="{{ $y }}" fill="var(--mc-ink)" font-size="13.5" text-anchor="end">{{ $r.n }}</text>
       {{- end }}
-      <text x="24" y="270" fill="var(--heading)" font-size="13.5">{{ $panel.foot }}</text>
+      <text x="24" y="270" fill="var(--mc-ink)" font-size="13.5">{{ $panel.foot }}</text>
     </svg>
     {{- end }}
     </div>
