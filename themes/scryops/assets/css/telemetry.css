@@ -313,7 +313,10 @@ html.pref-mono, .pref-mono {
   --code-danger:#E4DED0;
   --code-violet:#9C9587;
   --code-eco:#B9B2A4;
-  --ic-text:#D8D2C4;
+  /* No --ic-text here: the inline-code chip is NOT on the well. Its ground
+     (--ic-bg) follows the theme, and each theme's --ic-text is already a
+     neutral ink, so a fixed light value turned chips light-on-light (1.2:1)
+     under light + monochrome. */
 
   /* Derived tokens compute in the scope that DECLARES them, so they don't
      re-derive from the overrides above in a subtree. Restate them here — this
