@@ -112,12 +112,10 @@ You need three things in place before any of this works.
 
 Start with what you already investigate by hand. If there's a dashboard you open after every deployment, the conditions you check on it are the right place for your first log-based alert. Which log fields would tell you straight away what you currently find by clicking around? Alert on those. Automate the manual check.
 
-{{< obs-scene name="log-forensics" head="12" alt="A chicken detective in a deerstalker hat sits at a desk reading a long paper scroll through a magnifying glass, beside a pile of rolled scrolls. Behind it, through a stone archway, a server rack is on fire under a cloud of black smoke, and two small chickens run past with water buckets." caption="Exhibit A: a very thorough investigation, begun slightly too late." >}}
-{{< obs-say who="Detective" x="3" y="3" w="36" tail="28" >}}Fascinating. The logs say exactly what went wrong.{{< /obs-say >}}
-{{< obs-say who="Hen with bucket" x="45" y="31" w="31" tail="52" >}}They've been saying it for five minutes!{{< /obs-say >}}
+{{< obs-scene name="log-forensics" head="10" alt="A chicken detective reads a long scroll through a magnifying glass. Behind it, a server rack burns and two chickens run past with buckets." caption="Exhibit A: a very thorough investigation, begun slightly too late." >}}
+{{< obs-say who="Detective" x="3" y="2" w="45" tail="24" >}}Fascinating. The logs say exactly what went wrong.{{< /obs-say >}}
+{{< obs-say who="Hen with bucket" x="50" y="20" w="37" tail="38" >}}They've been saying it for five minutes!{{< /obs-say >}}
 {{< /obs-scene >}}
 
-- [Log-Based Monitoring: Alerting on the Evidence](/guides/log-based-monitoring/): the query patterns, log-to-metric derivation and cost controls behind this argument
-- [Set Up Log-Based Alerting with Loki and Grafana](/howtos/set-up-log-based-alerting/): the walkthrough for wiring up the alerts this piece argues for
 - [Structured Logging: Teaching Machines to Read](/guides/structured-logging-machine-readable/): the structured-vs-free-text distinction, in depth
 - [Log Context Enrichment: Adding Meaning to Your Events](/guides/log-context-enrichment/): where the canonical fields this piece assumes actually come from

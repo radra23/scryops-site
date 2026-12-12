@@ -1258,6 +1258,9 @@ html.light .scry-cucco__wrap,html.light .scry-cucco__badge,html.light .scry-cucc
    text on that same paper, so it takes --mascot-ink, never a theme colour. */
 .scry-scene{margin:2.5rem 0 2rem}
 .scry-scene__art{position:relative;background:var(--mascot-paper);color:var(--mascot-ink);border:1px solid var(--frame);border-radius:var(--radius-retro);padding:var(--sp-3);padding-top:calc(var(--sp-3) + var(--scene-head,0%));box-sizing:border-box}
+/* Capped below the measure: a closing joke should not outweigh the 720px
+   evidence figures above it. */
+.scry-scene--wide .scry-scene__art{max-width:560px}
 .scry-scene--tile .scry-scene__art{max-width:340px}
 .scry-scene__art img{display:block;width:100%;height:auto}
 .scry-scene__cap{font-family:var(--font-code);font-size:12px;line-height:1.45;color:var(--muted);font-style:italic;margin-top:10px}

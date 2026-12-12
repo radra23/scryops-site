@@ -17,7 +17,8 @@
      head    -> optional headroom above the art for bubbles, as a percentage
                of the tile width. Ignored at phone width, where the dialogue
                stacks under the art.
-     size    -> "wide" (default, the full measure) or "tile" (340px). */ -}}
+     size    -> "wide" (default, up to 560px) or "tile" (340px). Both stay
+               narrower than the 720px measure on purpose. */ -}}
 {{- $name := .Get "name" -}}
 {{- $alt := .Get "alt" -}}
 {{- $size := .Get "size" | default "wide" -}}
