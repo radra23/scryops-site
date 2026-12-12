@@ -1,79 +1,120 @@
 ---
 title: "Logs Are a Monitoring Layer. Most Teams Use Them as a Forensics Archive."
-date: 2026-06-10
-lastmod: 2026-06-10
-draft: true
-excerpt: "Your logs are already capturing what metrics miss. The error rate says something is wrong. The logs say exactly which user, which operation, and which line of code. That difference is the whole gap between knowing and understanding."
-readtime: 6
+description: "Metrics tell you something broke. Structured logs tell you what, for whom and where. Why logs belong in monitoring, not only in the search after an incident."
+date: 2026-12-12
+lastmod: 2026-12-12
+draft: false
+excerpt: "The error rate says something is wrong. Your logs say which tenant, which operation and which dependency. That's the gap between knowing and understanding."
+readtime: 7
 tags: ["Logs", "Observability", "Alerting"]
+card:
+  panel:
+    - {key: error_rate, value: "4.2%", state: error, label: "the metric"}
+    - {key: tenant, value: "acme-eu", state: warn, label: "one tenant"}
+    - {key: dep.status, value: "503", state: warn, label: "one dependency"}
+    - {key: region, value: "eu-west-1", state: warn, label: "97% of errors"}
 ---
 
-Most teams treat logs as the thing you look at after the alert fires. The metrics page, the dashboard, the burn rate — those are monitoring. Logs are for the investigation. That split is costing you incidents you could have caught earlier, and resolutions that take twice as long as they should.
+Most teams treat logs as the thing you open after the alert fires. The metrics page, the dashboard, the burn rate: that's monitoring. Logs are for the investigation afterwards. That split costs you incidents you could've caught earlier, and fixes that take twice as long as they should.
 
-Logs are not a forensics archive. They are a real-time signal stream. The distinction changes what you instrument, how you structure your events, and what you wire up for alerting.
+Your logs aren't a forensics archive. They're a live signal stream. Once you see them that way, it changes what you instrument, how you shape your events, and what you wire up for alerting.
 
 ## What Metrics Can't Tell You
 
-Metrics aggregate. That is their strength — a single number summarises thousands of requests per second. It is also the ceiling. When your error rate climbs to 4%, the metric tells you that 4% of requests are failing. It doesn't tell you which endpoint, which customer, which order ID, or which dependency is returning the error.
+Metrics aggregate. That's their strength: one number sums up thousands of requests per second. It's also their ceiling. When your error rate climbs to 4%, the metric tells you 4% of requests are failing. It doesn't tell you which customer or which order ID. It only tells you which endpoint or which dependency if someone added that label in advance.
 
-Logs tell you all of those things. The individual event is the unit. Every field is queryable. The information is already there — most teams just aren't monitoring with it.
+Logs tell you all of that. The single event is the unit, and every field on it is queryable. The information is already there. You're probably just not monitoring with it.
 
-Picture the same incident from two vantage points. The metrics dashboard shows an error rate climbing from 0.8% to 4.2% between 14:20 and 14:35 UTC. The on-call engineer sees the spike, opens a runbook, and starts checking services. Five minutes in, they still don't know where to look. The metric is an alarm, not a diagnosis.
+Picture one incident from two seats. On the metrics dashboard, the error rate jumps from 0.2% to 4.2% inside a minute. You're on call. You see the spike, open a runbook and start checking services. Five minutes in, you still don't know where to look. The metric is an alarm, not a diagnosis.
 
-The log stream at 14:22 UTC shows something different: `payment-api` returning HTTP 402 on `/checkout/confirm`, exclusively for requests where `gateway="stripe"` and `card_status="expired"`. The error is not spreading. It is not a cascade. It is one specific condition on one specific endpoint, affecting a specific customer segment. The log stream had that answer at 14:22. The metrics page never will.
+The log stream for that same minute reads differently. `op=checkout.submit` is failing for `tenant=acme-eu`. The calls to `dep=payments-api` come back with `status=503` and `pool=exhausted`, and nearly all of it sits in `region=eu-west-1`. It isn't spreading. It isn't a cascade. It's one tenant, one dependency and one region, and the logs had that answer the moment the spike began. The metrics page only shows you that if someone built that exact breakdown before the incident.
 
 The metric told you something was wrong. The log told you what.
 
 {{< obs-same-incident-two-views >}}
 
-The chart is a real encoding of a real signal. The log lines are the same incident, read a different way — and only one of them tells you where to look next.
+The numbers in that figure are invented. The gap between its two halves isn't. And this is the easy case: the metric fired, and the logs only had to explain it. The harder case is the failure that never crosses the threshold. That's where logs stop being triage and start being monitoring.
 
 ## The Signal Hidden in Structured Logs
 
-Free-text logs are searchable. Structured logs are queryable. That gap determines what your monitoring layer can actually do.
+You can search free-text logs. You can query structured ones. That gap decides what your monitoring layer can actually do.
 
-When a log line reads `"error processing payment for user 4821"`, you can grep for it. You can count occurrences. That's the extent of it. The string is the data, and the data is opaque. Every analysis requires pattern matching against uncontrolled human-written text.
+Take a payment that doesn't go through. When the log line reads `"error processing payment for user 4821"`, you can grep for it and count how often it shows up. That's about it. The string is the data, and the data is opaque. Every analysis means pattern matching against text a human typed however they felt that day.
 
-When a log line is structured JSON — `{"event": "payment.failed", "error_type": "card_expired", "gateway": "stripe", "user_id": "4821", "endpoint": "/checkout/confirm"}` — every field is an independent dimension. You can filter on `gateway`, group by `error_type`, count distinct `user_id` values, and set an alert on any combination. The same event that was a string becomes a data point in a queryable dataset.
+When the same event is structured JSON, every field is its own dimension:
 
-This is not a tooling difference. It is an instrumentation decision, made the moment you write the log call. A team that writes `logger.error("payment failed")` has committed to string matching for that event, forever. A team that writes `logger.error("payment.failed", extra={"gateway": gateway, "error_type": err.code, "user_id": user.id})` has committed to a monitoring capability. The log store you query it with — whether that's Loki, OpenSearch, Datadog, or anything else — is secondary. The field structure is what matters, and that lives in your application code.
+```json
+{
+  "event": "payment.failed",
+  "error_type": "card_expired",
+  "gateway": "stripe",
+  "user_id": "4821",
+  "op": "checkout.confirm"
+}
+```
 
-Field consistency matters as much as field presence. A `level` field that alternates between `error`, `ERROR`, `err`, and `Error` across services forces every query to account for the variation. Canonical field names — agreed once, enforced via shared logging libraries — mean queries work across service boundaries without per-service normalization.
+You can filter on `gateway`, group by `error_type`, count distinct `user_id` values, and alert on any combination. What used to be a string is now a row in a dataset you can query.
+
+This isn't a tooling difference. It's an instrumentation decision, and you make it the moment you write the log call:
+
+```python
+# String matching on this event, forever
+logger.error("payment failed")
+
+# A row you can query
+logger.error(
+    "payment.failed",
+    extra={
+        "gateway": gateway,
+        "error_type": err.code,
+        "user_id": user.id,
+    },
+)
+```
+
+The second call buys you a monitoring capability, on one condition: your logging setup has to write those fields out. Python's standard formatter drops `extra` fields unless you configure a JSON or structured formatter. The log store you query it with, whether that's Loki, OpenSearch, Datadog or anything else, comes second. The field structure is what counts, and it lives in your application code.
+
+Consistent fields matter as much as having fields at all. A `level` field that flips between `error`, `ERROR`, `err` and `Error` across services forces every query to allow for all four. Agree on canonical field names once and enforce them through a shared logging library. Then your queries work across service boundaries with no per-service cleanup. OpenTelemetry goes one step further on levels and gives each record a numeric `SeverityNumber`, so you alert on the number and not the text. The field names in this piece are short for readability. The guides linked at the end use OpenTelemetry's own, like `error.type`.
 
 ## Log-Based Alerting: What It Catches That Thresholds Miss
 
-Metric thresholds are calibrated to aggregate behavior. They're tuned to ignore noise — a 0.5% error rate fluctuation, a 10-second p99 spike. That tuning is correct for catching broad degradations. It is systematically wrong for catching narrow failures.
+Metric thresholds are tuned to aggregate behavior. You set them to ignore noise: a 0.5% wobble in error rate, a p99 spike that lasts ten seconds. That tuning is right for broad degradations. It's reliably wrong for narrow failures.
 
-Three failure patterns that are invisible to rate metrics but obvious in log fields:
+Here are three failure patterns that an aggregate rate hides and log fields make obvious. A metric can catch each one too, but only if you labelled for it before it happened.
 
-A specific payment gateway returns 402s on a subset of transactions. The volume is not enough to move the aggregate error rate above any alert threshold. But `gateway="stripe" AND http_status=402` is a clean log filter with zero false positives. An alert on that field combination fires immediately. The affected customers see failures. The metric sees rounding error.
+**The narrow gateway failure.** A specific payment gateway returns 402s on a subset of transactions. The volume isn't enough to push the aggregate error rate over any alert threshold. But `gateway="stripe" AND status=402` is a clean, narrow log filter, and an alert on how often that pair shows up fires within one evaluation interval. Set it against the normal baseline, because a few declined cards an hour is business as usual and a sudden run of them isn't. Your affected customers see failures. The metric sees a rounding error.
 
-A high-traffic customer segment hits an undocumented rate limit on a third-party dependency. The overall error rate is normal — the segment is a small fraction of total traffic. But `customer_tier="enterprise" AND error_type="rate_limit"` is spiking in the log stream. The customers affected are the ones most likely to call your account team at 9am. The metric never sees it coming.
+**The small, expensive segment.** A high-value customer segment hits an undocumented rate limit on a third-party dependency. The overall error rate looks normal, because the segment is a small share of total traffic. But `customer_tier="enterprise" AND error_type="rate_limit"` is spiking in the log stream. These are the customers most likely to call your account team at 9am. The aggregate never shows it.
 
-A retry storm is underway. Individual request error rates look normal because the retries eventually succeed. But the same `request_id` or `user_id` appears fifteen times in sixty seconds. Nobody instrumented a metric for client-side retry frequency. It's not a counter anyone thought to expose. The log stream captures it as a natural consequence of logging each attempt — the pattern is there if you look for it.
+**The retry storm.** A retry storm is under way. From the client's side the success rate looks fine, because the retries get through in the end. Nobody built a metric for retry frequency. It's not a counter anyone thought to expose. But if you log each retry as its own event, the stream shows it plainly: `event="request.retry"` for `dep="inventory"` jumps from a handful a minute to hundreds. You count the retry events. You don't hunt for one request ID that keeps coming back. The signal was there the whole time, as long as each attempt left a record.
 
-In all three cases, the log alert is not a fallback for absent metrics. It is a fundamentally different kind of check. Metrics summarize populations. Log-based alerts target specific conditions within those populations. The monitoring capability is not redundant — it's orthogonal.
+In all three cases, the log alert isn't a fallback for a missing metric. It's a different kind of check. Metrics summarize populations. Log-based alerts target specific conditions inside those populations. They cover different ground.
 
 ## The Right Mental Model
 
-Metrics, traces, and logs are not three ways of capturing the same thing. They answer different questions at different resolutions and at different query costs.
+Metrics, traces and logs aren't three ways of capturing the same thing. They answer different questions, at different resolutions, at different query costs.
 
-Metrics answer "what changed?" — aggregate behavior over time. They're cheap to store, fast to query, and appropriate for dashboards and burn rate calculations. Traces answer "where in the request path?" — the sequence of spans across services that a single request traversed. Logs answer "what specifically happened?" — the full event record at the moment something occurred, with every field your instrumentation captured.
+Metrics answer "what changed?" That's aggregate behavior over time. They're cheap to store and fast to query, which makes them the right fit for dashboards and burn rate calculations. Traces answer "where in the request path?" That's the sequence of spans a single request crossed on its way through your services. Logs answer "what exactly happened?" That's the full event record at the moment something occurred, with every field your instrumentation captured.
 
-Resolution is the defining difference. A metric is a summary. A log is an individual event. That makes logs expensive to query at scale and precise for specific conditions. Querying a week of logs across all services for a field combination you didn't index is slow and costly. Querying a fifteen-minute window with a specific filter is fast and cheap. The query pattern matters.
+Resolution is the real difference. A metric is a summary. A log is a single event. That makes logs precise for specific conditions and expensive to query at scale. Query a week of logs across every service for a field combination you didn't index, and it's slow and costly. Query a fifteen-minute window with a specific filter, and it's fast and cheap.
 
-The common mistake is treating logs as a fallback — the thing you reach for when metrics aren't sufficient. That framing keeps logs in the forensics role. The correct model is that logs are the layer you use when metrics are not specific enough for the question you're asking. Metrics and logs coexist. They don't substitute for each other.
+The common mistake is treating logs as a fallback, the thing you reach for when metrics run out. That framing keeps logs stuck in the forensics role. Here's a better model: logs are the layer you use when metrics aren't specific enough for the question you're asking. Metrics and logs work side by side. Neither replaces the other.
 
 ## Three Prerequisites
 
-Structured log output with consistent field names across services. Not structured in one service and free-text in another. Not `error_type` here and `err_code` there. Canonical field names, enforced by a shared logging configuration or wrapper library. Without consistency, log-based alerts written against one service's schema break silently when events come from another service.
+You need three things in place before any of this works.
 
-A query-ready log store. Real-time alerting requires low-latency queries against recent data. Cold storage — S3 Glacier, cheap archival tiers — cannot be the primary monitoring layer. The store needs to support field-level filtering on recent ingestion windows at alerting latency. Most purpose-built log platforms do. Object storage alone does not.
+**The same fields everywhere.** You need structured log output with the same field names in every service. Not structured in one service and free text in another. Not `error_type` here and `err_code` there. Canonical names, enforced by a shared logging configuration or wrapper library. Without that, an alert written against one service's schema breaks silently when the events come from another.
 
-Volume control for high-frequency services. Log everything in development. In production, high-frequency `INFO` events on hot paths — health check responses, per-request debug traces — can make field-level queries cost-prohibitive before they add monitoring value. A filtering or sampling strategy for high-volume, low-signal events keeps the log store focused on what matters. Errors and warnings at full fidelity; verbose debug events sampled or dropped at the collector.
+**A store you can query live.** You need a log store you can query in near real time. Alerting needs low-latency queries against recent data, so cold storage like S3 Glacier or a cheap archive tier can't be your primary monitoring layer. The store has to filter by field on recently ingested data, fast enough to alert on. Most purpose-built log platforms can. Object storage alone can't.
 
-Start with what you already investigate manually. If there is a dashboard you open after every deployment, the conditions you check on that dashboard are the right place to wire your first log-based alert. The log fields that would tell you immediately what you currently discover by clicking around — those are the fields to alert on. Automate the manual check.
+**Volume control.** Your chattiest services need it. Log everything in development. In production, high-frequency `INFO` events on hot paths, like health check responses and per-request access lines, can make field-level queries too expensive long before they add any monitoring value. Filter or sample the high-volume, low-signal events so the store stays focused on what matters. Keep errors and warnings at full fidelity. Sample or drop verbose debug events at the collector.
 
-- [How to Set Up Log-Based Alerting](/howtos/set-up-log-based-alerting/) — the walkthrough for wiring up the alerts this piece argues for
-- [Structured Logging: Making Your Logs Machine-Readable](/guides/structured-logging-machine-readable/) — the structured-vs-free-text distinction, in depth
-- [Log Context Enrichment](/guides/log-context-enrichment/) — where the canonical fields this piece assumes actually come from
+Start with what you already investigate by hand. If there's a dashboard you open after every deployment, the conditions you check on it are the right place for your first log-based alert. Which log fields would tell you straight away what you currently find by clicking around? Alert on those. Automate the manual check.
+
+{{< obs-scene name="log-forensics" alt="A chicken in a deerstalker hat studies a long paper scroll through a magnifying glass, surrounded by stacks of rolled scrolls. Behind its back, unnoticed, an alarm bell is ringing and smoke is rising." caption="Exhibit A: a very thorough investigation. The bell has been ringing since page one." >}}
+
+- [Log-Based Monitoring: Alerting on the Evidence](/guides/log-based-monitoring/): the query patterns, log-to-metric derivation and cost controls behind this argument
+- [Set Up Log-Based Alerting with Loki and Grafana](/howtos/set-up-log-based-alerting/): the walkthrough for wiring up the alerts this piece argues for
+- [Structured Logging: Teaching Machines to Read](/guides/structured-logging-machine-readable/): the structured-vs-free-text distinction, in depth
+- [Log Context Enrichment: Adding Meaning to Your Events](/guides/log-context-enrichment/): where the canonical fields this piece assumes actually come from
