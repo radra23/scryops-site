@@ -50,6 +50,7 @@
      outlines vanish on a dark ground, so the paper STAYS paper in every
      theme (same reasoning as the always-dark code well). Never override. */
   --mascot-paper:#F6F3EC;
+  --mascot-ink:#1C1915;     /* the prints' outline ink, for live text set on that paper */
 
   /* inline code chip */
   --ic-bg:#1E1A14; --ic-text:#E4DDCE; --ic-bd:var(--frame);
@@ -811,7 +812,8 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
    the `local` covers scroll with the content and mask the `scroll`-attached
    shades once an edge is reached, so a diagram that fits shows nothing.
    --heading ink lightens the edge on dark and darkens it on light. */
-.diag-card{
+.diag-card,
+.obs-siv__chart{
   --diag-shade:color-mix(in srgb,var(--heading) 22%,transparent);
   background:
     linear-gradient(to right,var(--surface) 40%,transparent) left / 48px 100% no-repeat local,
@@ -1259,6 +1261,33 @@ html.light .scry-cucco__wrap,html.light .scry-cucco__badge,html.light .scry-cucc
 .scry-cucco__fgstat b{font-weight:600;color:var(--ac-ink)}
 .scry-cucco__fgsep{opacity:.5;margin:0 7px}
 
+/* Scene illustrations (obs-scene): one-off print-style art. The SVG has no
+   ground and open outlines, so the paper tile is drawn here and stays paper
+   in every theme, like the print portraits below. Dialogue (obs-say) is live
+   text on that same paper, so it takes --mascot-ink, never a theme colour. */
+.scry-scene{margin:2.5rem 0 2rem}
+.scry-scene__art{position:relative;background:var(--mascot-paper);color:var(--mascot-ink);border:1px solid var(--frame);border-radius:var(--radius-retro);padding:var(--sp-3);padding-top:calc(var(--sp-3) + var(--scene-head,0%));box-sizing:border-box}
+/* Capped below the measure: a closing joke should not outweigh the 720px
+   evidence figures above it. */
+.scry-scene--wide .scry-scene__art{max-width:560px}
+.scry-scene--tile .scry-scene__art{max-width:340px}
+.scry-scene__art img{display:block;width:100%;height:auto}
+.scry-scene__cap{font-family:var(--font-code);font-size:12px;line-height:1.45;color:var(--muted);font-style:italic;margin-top:10px}
+html.pref-mono .scry-scene__art img{filter:grayscale(1)}
+.scry-scene__say{position:absolute;left:var(--x);top:var(--y);width:var(--w);box-sizing:border-box;margin:0;padding:var(--sp-2) var(--sp-3);background:var(--mascot-paper);color:var(--mascot-ink);border:2px solid var(--mascot-ink);border-radius:var(--sp-3);font-family:var(--font-code);font-size:13px;line-height:1.35;letter-spacing:0}
+.scry-scene__say::after{content:"";position:absolute;left:var(--tail);bottom:-9px;width:14px;height:14px;background:var(--mascot-paper);border-right:2px solid var(--mascot-ink);border-bottom:2px solid var(--mascot-ink);transform:rotate(45deg)}
+.scry-scene__who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Phone width: bubbles would cover the art at a legible size, so the
+   dialogue becomes a short script under it and the headroom goes. */
+@media(max-width:640px){
+  .scry-scene__art{padding-top:var(--sp-3)}
+  .scry-scene__talk{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--mascot-ink)}
+  .scry-scene__say{position:static;width:auto;padding:0;border:0;border-radius:0}
+  .scry-scene__say + .scry-scene__say{margin-top:var(--sp-2)}
+  .scry-scene__say::after{content:none}
+  .scry-scene__who{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-weight:600;text-transform:uppercase}
+  .scry-scene__who::after{content:":"}
+}
 /* Print portraits (scry-cucco--print): the two-ink screenprint art. It is
    vector line art, so it renders smooth, not pixelated, and it always sits
    on --mascot-paper with one flat disc in the class accent behind it — the
@@ -1529,8 +1558,14 @@ html.calm {
    Same theme-independent code tokens and sizing as the .bg-term / .calc
    wells (obs-pii-bingo.html, obs-hash-danger.html) — always dark, never
    overridden per theme. */
+/* Only the chart pans: at phone width the 636px floor made the whole card
+   scroll, which carried the terminal well off-screen with the title and left
+   the spike and its explanation impossible to see together. */
+.diag-card.obs-siv{overflow-x:visible}
+.obs-siv__chart{overflow-x:auto;border-radius:var(--radius)}
+.obs-siv__chart > svg{min-width:636px}
 .obs-siv__term{margin-top:14px;background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:.85rem 1rem;font-family:var(--font-code);font-size:.78rem;line-height:1.85;color:var(--code-text)}
-.obs-siv__term .p{color:var(--code-text)}
+.obs-siv__term .p{color:var(--code-text);overflow-wrap:anywhere}
 .obs-siv__note{color:var(--code-text)}
 .obs-siv__answer{color:var(--code-hi);font-weight:600;margin-top:.3rem}
 
