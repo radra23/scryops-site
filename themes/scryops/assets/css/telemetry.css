@@ -376,17 +376,9 @@ html.pref-lite{
     --font-pixel:ui-monospace,monospace;
   }
 }
-/* Mermaid fallback — diagrams are static inline SVG (no JS needed), so no-JS
-   visitors get the real diagram. The .mermaid source stays dormant and is
-   shown as a readable text block only in Lite/data-saver mode. */
-.diagram .mermaid{display:none}
-/* Hide the whole card, not just its svg: an empty, still-focusable frame was
-   left above the source. The source block sits on the always-dark well, so
-   it takes --code-text and its label --code-eco (--eco is the page-level
-   token: 3.3:1 on the well in light). */
-html.pref-lite .diagram .diag-card{display:none}
-html.pref-lite .diagram .mermaid{display:block;white-space:pre-wrap;font-family:var(--font-code);font-size:12px;line-height:1.5;color:var(--code-text);background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
-html.pref-lite .diagram .mermaid::before{content:"diagram source";display:block;color:var(--code-eco);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+/* Lite mode keeps the diagrams: they are static inline SVG already in the
+   HTML, so hiding them saved no bytes. (Until 2026-12 Lite swapped each one
+   for its Mermaid source text, a leftover from the client-side runtime.) */
 
 /* No-JS resilience (Permacomputing Phase 4): the footprint badge needs JS to
    fill real numbers — hide its placeholders entirely when JS is off. */
@@ -609,12 +601,6 @@ pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
 .obs-fig .edge{stroke:var(--edge);stroke-width:1.5}
 .obs-fig .arr{fill:var(--edge)}
 figcaption,.obs-cap{font-family:var(--font-code);font-size:12px;line-height:1.45;color:var(--muted);margin:6px 2px 0}
-
-/* mermaid: pre-rendered static SVG, themed via CSS vars; container just frames it */
-.mermaid{
-  background:var(--fig-bg);
-  border:1px solid var(--frame);border-radius:var(--radius);padding:18px;
-}
 
 /* ============================================================
    tables
