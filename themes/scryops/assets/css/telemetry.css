@@ -1521,7 +1521,7 @@ html.calm {
    wells (obs-pii-bingo.html, obs-hash-danger.html) — always dark, never
    overridden per theme. */
 .obs-siv__term{margin-top:14px;background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:.85rem 1rem;font-family:var(--font-code);font-size:.78rem;line-height:1.85;color:var(--code-text)}
-.obs-siv__term .p{color:var(--code-text)}
+.obs-siv__term .p{color:var(--code-text);overflow-wrap:anywhere}
 .obs-siv__note{color:var(--code-text)}
 .obs-siv__answer{color:var(--code-hi);font-weight:600;margin-top:.3rem}
 
