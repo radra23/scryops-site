@@ -64,8 +64,14 @@
 
   /* ---- global state ---- */
   function choose(lang) {
+    // render() rebuilds every tab row, which destroys the focused button and
+    // drops keyboard focus to <body>. Note which switcher had focus and hand
+    // it back to the rebuilt tab (an overflow pick is promoted into the row).
+    var held = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-langswitch]");
     explicit = true; current = lang; save(lang);
     blocks.forEach(render);
+    var again = held && held.querySelector('.ls-tab[data-lang="' + lang + '"]');
+    if (again) again.focus();
     window.dispatchEvent(new CustomEvent("scry:langchange", { detail: { lang: lang } }));
   }
 
@@ -156,9 +162,7 @@
       e.preventDefault();
       var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
       var nextLang = tabs[next].dataset.lang;
-      choose(nextLang); // re-renders the tab row, so re-focus the freshly built tab
-      var moved = b.tabbar.querySelector('.ls-tab[data-lang="' + nextLang + '"]');
-      if (moved) moved.focus();
+      choose(nextLang); // re-renders the tab row and re-focuses the rebuilt tab
     });
     if (b.copyEl) {
       b.copyEl.addEventListener("click", function () {
