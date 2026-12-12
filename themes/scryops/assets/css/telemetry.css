@@ -366,6 +366,12 @@ html.pref-lite{
   --font-code:ui-monospace,'Courier New',monospace;
   --font-body:ui-monospace,'Courier New',monospace;
   --font-pixel:ui-monospace,monospace;
+  /* The wordmark too: its two faces (Doto, Pixelify Sans, 12 KB) were the
+     last web fonts Lite still fetched. One weight, so the fallback reads as
+     one word; the lens mark and the green "ops" still carry the brand. */
+  --font-pixel-scry:ui-monospace,monospace;
+  --font-pixel-ops:ui-monospace,monospace;
+  --fw-pixel-scry:700;
 }
 @media (prefers-reduced-data: reduce){
   :root{
@@ -374,6 +380,9 @@ html.pref-lite{
     --font-code:ui-monospace,'Courier New',monospace;
     --font-body:ui-monospace,'Courier New',monospace;
     --font-pixel:ui-monospace,monospace;
+    --font-pixel-scry:ui-monospace,monospace;
+    --font-pixel-ops:ui-monospace,monospace;
+    --fw-pixel-scry:700;
   }
 }
 /* Lite mode keeps the diagrams: they are static inline SVG already in the
