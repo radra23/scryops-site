@@ -35,7 +35,7 @@ You can search free-text logs. You can query structured ones. That gap decides w
 
 When a log line reads `"error processing payment for user 4821"`, you can grep for it and count how often it shows up. That's about it. The string is the data, and the data is opaque. Every analysis means pattern matching against text a human typed however they felt that day.
 
-When the same event is structured JSON, like `{"event": "payment.failed", "error_type": "card_expired", "gateway": "stripe", "user_id": "4821", "endpoint": "/checkout/confirm"}`, every field is its own dimension. You can filter on `gateway`, group by `error_type`, count distinct `user_id` values, and alert on any combination. What used to be a string is now a row in a dataset you can query.
+When the same event is structured JSON, like `{"event": "payment.failed", "error_type": "card_expired", "gateway": "stripe", "user_id": "4821", "op": "checkout.confirm"}`, every field is its own dimension. You can filter on `gateway`, group by `error_type`, count distinct `user_id` values, and alert on any combination. What used to be a string is now a row in a dataset you can query.
 
 This isn't a tooling difference. It's an instrumentation decision, and you make it the moment you write the log call. Write `logger.error("payment failed")` and you've signed up for string matching on that event, forever. Write `logger.error("payment.failed", extra={"gateway": gateway, "error_type": err.code, "user_id": user.id})` and you've bought yourself a monitoring capability. The log store you query it with, whether that's Loki, OpenSearch, Datadog or anything else, comes second. The field structure is what counts, and it lives in your application code.
 
@@ -47,11 +47,11 @@ Metric thresholds are tuned to aggregate behavior. You set them to ignore noise:
 
 Here are three failure patterns that rate metrics can't see and log fields make obvious.
 
-A specific payment gateway returns 402s on a subset of transactions. The volume isn't enough to push the aggregate error rate over any alert threshold. But `gateway="stripe" AND http_status=402` is a clean, narrow log filter, and an alert on that pair of fields fires right away. Your affected customers see failures. The metric sees a rounding error.
+A specific payment gateway returns 402s on a subset of transactions. The volume isn't enough to push the aggregate error rate over any alert threshold. But `gateway="stripe" AND status=402` is a clean, narrow log filter, and an alert on that pair of fields fires right away. Your affected customers see failures. The metric sees a rounding error.
 
 A high-value customer segment hits an undocumented rate limit on a third-party dependency. The overall error rate looks normal, because the segment is a small share of total traffic. But `customer_tier="enterprise" AND error_type="rate_limit"` is spiking in the log stream. These are the customers most likely to call your account team at 9am. The metric never sees it coming.
 
-A retry storm is under way. Per-request error rates look fine because the retries succeed in the end. But the same `request_id` or `user_id` shows up fifteen times in sixty seconds. Nobody built a metric for client-side retry frequency. It's not a counter anyone thought to expose. The log stream catches it anyway, simply because you log each attempt. The pattern is there if you look for it.
+A retry storm is under way. From the client's side the success rate looks fine, because the retries get through in the end. Nobody built a metric for retry frequency. It's not a counter anyone thought to expose. But if you log each retry as its own event, the stream shows it plainly: `event="request.retry"` for `dep="inventory"` jumps from a handful a minute to hundreds. You count the retry events. You don't hunt for one request ID that keeps coming back. The signal was there the whole time, as long as each attempt left a record.
 
 In all three cases, the log alert isn't a fallback for a missing metric. It's a different kind of check. Metrics summarize populations. Log-based alerts target specific conditions inside those populations. The two don't overlap. They cover different ground.
 
