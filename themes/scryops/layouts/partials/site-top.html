@@ -39,6 +39,12 @@
       d.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && mq.matches && d.open) { d.open = false; d.querySelector('summary').focus(); }
       });
+      /* Tabbing out of the open menu left it covering the page, on top of the
+         element that had just taken focus. Close it once focus lands elsewhere;
+         a click on empty space (no relatedTarget) leaves it alone. */
+      d.addEventListener('focusout', function (e) {
+        if (mq.matches && d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+      });
     })();
   </script>
   <span class="spacer"></span>
