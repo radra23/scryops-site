@@ -112,9 +112,9 @@ You need three things in place before any of this works.
 
 Start with what you already investigate by hand. If there's a dashboard you open after every deployment, the conditions you check on it are the right place for your first log-based alert. Which log fields would tell you straight away what you currently find by clicking around? Alert on those. Automate the manual check.
 
-{{< obs-scene name="log-forensics" head="10" alt="A chicken detective reads a long scroll through a magnifying glass. Behind it, a server rack burns and two chickens run past with buckets." caption="Exhibit A: a very thorough investigation, begun slightly too late." >}}
-{{< obs-say who="Detective" x="3" y="2" w="45" tail="24" >}}Fascinating. The logs say exactly what went wrong.{{< /obs-say >}}
-{{< obs-say who="Hen with bucket" x="50" y="20" w="37" tail="38" >}}They've been saying it for five minutes!{{< /obs-say >}}
+{{< obs-scene name="log-forensics" head="10" alt="A chicken detective reads a long scroll through a magnifying glass. Behind it, a server rack burns and two chickens run past with buckets." caption="Exhibit A: Inspector Grep's very thorough investigation, begun slightly too late. Paige, on call, has the bucket." >}}
+{{< obs-say who="Inspector Grep" x="3" y="2" w="45" tail="24" >}}Fascinating. The logs say exactly what went wrong.{{< /obs-say >}}
+{{< obs-say who="Paige, on call" x="50" y="20" w="37" tail="38" >}}They've been saying it for five minutes!{{< /obs-say >}}
 {{< /obs-scene >}}
 
 - [Structured Logging: Teaching Machines to Read](/guides/structured-logging-machine-readable/): the structured-vs-free-text distinction, in depth
