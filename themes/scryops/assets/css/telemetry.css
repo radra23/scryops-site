@@ -379,6 +379,11 @@ html.pref-lite{
 /* Lite mode keeps the diagrams: they are static inline SVG already in the
    HTML, so hiding them saved no bytes. (Until 2026-12 Lite swapped each one
    for its Mermaid source text, a leftover from the client-side runtime.) */
+/* ...but their labels name 'IBM Plex Mono' in the SVG's own <style> and in
+   inline styles, which made Lite fetch that face (10 KB) on every diagram
+   page. Point them at the Lite stack; !important is what beats an inline
+   style. System monospace has the same 0.6em advance the boxes were sized for. */
+html.pref-lite .diag-card svg[id^="mmd-"],html.pref-lite .diag-card svg[id^="mmd-"] *{font-family:var(--font-code)!important}
 
 /* No-JS resilience (Permacomputing Phase 4): the footprint badge needs JS to
    fill real numbers — hide its placeholders entirely when JS is off. */
