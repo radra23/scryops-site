@@ -112,6 +112,8 @@ You need three things in place before any of this works.
 
 Start with what you already investigate by hand. If there's a dashboard you open after every deployment, the conditions you check on it are the right place for your first log-based alert. Which log fields would tell you straight away what you currently find by clicking around? Alert on those. Automate the manual check.
 
+{{< obs-scene name="log-forensics" alt="A chicken in a deerstalker hat studies a long paper scroll through a magnifying glass, surrounded by stacks of rolled scrolls. Behind its back, unnoticed, an alarm bell is ringing and smoke is rising." caption="Exhibit A: a very thorough investigation. The bell has been ringing since page one." >}}
+
 - [Log-Based Monitoring: Alerting on the Evidence](/guides/log-based-monitoring/): the query patterns, log-to-metric derivation and cost controls behind this argument
 - [Set Up Log-Based Alerting with Loki and Grafana](/howtos/set-up-log-based-alerting/): the walkthrough for wiring up the alerts this piece argues for
 - [Structured Logging: Teaching Machines to Read](/guides/structured-logging-machine-readable/): the structured-vs-free-text distinction, in depth

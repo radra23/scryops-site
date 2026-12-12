@@ -1,0 +1,23 @@
+{{- /* layouts/shortcodes/obs-scene.html
+     A one-off scene illustration in the mascots' print style: the joke an
+     article ends on when a quote card is not enough. One per article at most.
+     Usage:
+       {{< obs-scene name="log-forensics" alt="What the picture shows." caption="The punchline." >}}
+     name    -> assets/images/scenes/NAME.svg, flat art in the four mascot
+               inks with no ground of its own. Its outlines are open, so it
+               always sits on --mascot-paper (drawn in CSS, as for the print
+               portraits) and is never placed straight on the page.
+     alt     -> required: the scene carries meaning, so it is not decorative.
+     caption -> optional. */ -}}
+{{- $name := .Get "name" -}}
+{{- $alt := .Get "alt" -}}
+{{- $art := resources.Get (printf "images/scenes/%s.svg" $name) -}}
+{{- if not $art -}}{{- errorf "obs-scene: no asset for name %q (in %s), expected assets/images/scenes/%s.svg" $name .Page.File.Path $name -}}{{- end -}}
+{{- if not $alt -}}{{- errorf "obs-scene: alt is required (in %s)" .Page.File.Path -}}{{- end -}}
+{{- $art = $art | fingerprint -}}
+<figure class="scry-scene">
+  <div class="scry-scene__art"><img src="{{ $art.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async"></div>
+  {{- with .Get "caption" }}
+  <figcaption class="scry-scene__cap">{{ . }}</figcaption>
+  {{- end }}
+</figure>
