@@ -41,9 +41,14 @@
 {{- $ticks := 5 -}} {{- /* 0/1/2/3/4/5 — divides evenly into hi=5, unlike 4 (which rounds 2.5 to 3 and silently skips "2") */ -}}
 
 <figure class="diagram">
-  <div class="diag-card" tabindex="0">
+  {{- /* Only the chart pans. The card itself does not scroll, so the title,
+       the subtitle and the terminal well stay in view at phone width while
+       the reader pans to the spike; the tabindex moves to the scroller with
+       it (Safari never focuses scrollers itself). */ -}}
+  <div class="diag-card obs-siv">
     <div class="obs-ser__hd">Error rate around an incident</div>
     <div class="obs-ser__sub">percent of requests failing &middot; illustrative, not measured</div>
+    <div class="obs-siv__chart" tabindex="0">
     <svg class="obs-ser" viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ $aria }}">
 
       {{- range $t := seq 0 $ticks }}
@@ -85,11 +90,25 @@
       <circle cx="{{ $cx }}" cy="{{ $cy }}" r="4" fill="var(--mc-ramp-1)"/>
       {{- end }}
 
+      {{- /* direct label on the peak, so the value does not have to be read
+           off the gridlines. Centred above the point, between the top two
+           gridlines, so it stays in view when the chart is panned to its end. */ -}}
+      {{- $pk := 0 -}}
+      {{- range $i, $v := $values -}}
+        {{- if gt $v (index $values $pk) -}}{{- $pk = $i -}}{{- end -}}
+      {{- end -}}
+      {{- $pkv := index $values $pk -}}
+      {{- $pkx := printf "%.2f" (add $pl (mul (div (float $pk) (sub $n 1)) (sub $pr $pl))) -}}
+      {{- $pky := printf "%.2f" (sub (sub $pb (mul (div $pkv $hi) $ih)) 10) -}}
+      {{- $pkl := printf "%.1f%%" $pkv }}
+      <text x="{{ $pkx }}" y="{{ $pky }}" text-anchor="middle" class="obs-ser__end">{{ $pkl }}</text>
+
       {{- range $i, $l := $labels }}
       {{- $x := add $pl (mul (div (float $i) (sub $n 1)) (sub $pr $pl)) }}
       <text x="{{ $x }}" y="{{ add $pb 24 }}" text-anchor="middle" class="obs-ser__xlab">{{ $l }}</text>
       {{- end }}
     </svg>
+    </div>
 
     <div class="obs-siv__term">
       <div class="p">level=ERROR tenant=acme-eu op=checkout.submit</div>

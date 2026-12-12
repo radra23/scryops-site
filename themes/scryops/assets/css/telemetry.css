@@ -802,7 +802,8 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
    the `local` covers scroll with the content and mask the `scroll`-attached
    shades once an edge is reached, so a diagram that fits shows nothing.
    --heading ink lightens the edge on dark and darkens it on light. */
-.diag-card{
+.diag-card,
+.obs-siv__chart{
   --diag-shade:color-mix(in srgb,var(--heading) 22%,transparent);
   background:
     linear-gradient(to right,var(--surface) 40%,transparent) left / 48px 100% no-repeat local,
@@ -1520,6 +1521,12 @@ html.calm {
    Same theme-independent code tokens and sizing as the .bg-term / .calc
    wells (obs-pii-bingo.html, obs-hash-danger.html) — always dark, never
    overridden per theme. */
+/* Only the chart pans: at phone width the 636px floor made the whole card
+   scroll, which carried the terminal well off-screen with the title and left
+   the spike and its explanation impossible to see together. */
+.diag-card.obs-siv{overflow-x:visible}
+.obs-siv__chart{overflow-x:auto;border-radius:var(--radius)}
+.obs-siv__chart > svg{min-width:636px}
 .obs-siv__term{margin-top:14px;background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:.85rem 1rem;font-family:var(--font-code);font-size:.78rem;line-height:1.85;color:var(--code-text)}
 .obs-siv__term .p{color:var(--code-text);overflow-wrap:anywhere}
 .obs-siv__note{color:var(--code-text)}
