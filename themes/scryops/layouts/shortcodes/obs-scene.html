@@ -1,22 +1,40 @@
 {{- /* layouts/shortcodes/obs-scene.html
      A one-off scene illustration in the mascots' print style: the joke an
      article ends on when a quote card is not enough. One per article at most.
-     Usage:
-       {{< obs-scene name="log-forensics" alt="What the picture shows." caption="The punchline." >}}
+     Usage, art only:
+       {{< obs-scene name="log-forensics" alt="What the picture shows." caption="The punchline." />}}
+     Usage, with dialogue (see obs-say.html):
+       {{< obs-scene name="log-forensics" alt="..." caption="..." head="12" >}}
+         {{< obs-say who="Detective" x="3" y="3" w="34" tail="28" >}}A line.{{< /obs-say >}}
+       {{< /obs-scene >}}
      name    -> assets/images/scenes/NAME.svg, flat art in the four mascot
                inks with no ground of its own. Its outlines are open, so it
                always sits on --mascot-paper (drawn in CSS, as for the print
                portraits) and is never placed straight on the page.
      alt     -> required: the scene carries meaning, so it is not decorative.
-     caption -> optional. */ -}}
+               Describe the picture only; the dialogue is real text beside it.
+     caption -> optional.
+     head    -> optional headroom above the art for bubbles, as a percentage
+               of the tile width. Ignored at phone width, where the dialogue
+               stacks under the art.
+     size    -> "wide" (default, the full measure) or "tile" (340px). */ -}}
 {{- $name := .Get "name" -}}
 {{- $alt := .Get "alt" -}}
+{{- $size := .Get "size" | default "wide" -}}
+{{- $head := .Get "head" | default "0" -}}
 {{- $art := resources.Get (printf "images/scenes/%s.svg" $name) -}}
 {{- if not $art -}}{{- errorf "obs-scene: no asset for name %q (in %s), expected assets/images/scenes/%s.svg" $name .Page.File.Path $name -}}{{- end -}}
 {{- if not $alt -}}{{- errorf "obs-scene: alt is required (in %s)" .Page.File.Path -}}{{- end -}}
 {{- $art = $art | fingerprint -}}
-<figure class="scry-scene">
-  <div class="scry-scene__art"><img src="{{ $art.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async"></div>
+{{- $style := printf "--scene-head:%s%%" $head -}}
+{{- $dialogue := trim .Inner " \n\t" -}}
+<figure class="scry-scene scry-scene--{{ $size }}">
+  <div class="scry-scene__art" style="{{ $style | safeCSS }}">
+    <img src="{{ $art.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    {{- with $dialogue }}
+    <div class="scry-scene__talk">{{ . | safeHTML }}</div>
+    {{- end }}
+  </div>
   {{- with .Get "caption" }}
   <figcaption class="scry-scene__cap">{{ . }}</figcaption>
   {{- end }}

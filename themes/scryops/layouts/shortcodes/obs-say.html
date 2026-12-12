@@ -1,0 +1,19 @@
+{{- /* layouts/shortcodes/obs-say.html
+     One line of dialogue inside obs-scene. Live text, not drawn into the art:
+     it stays selectable, readable by screen readers and a few bytes.
+     who  -> required: the speaker. Hidden in the bubble (the tail says who is
+             talking) but always read out, and shown as a label at phone width,
+             where the bubbles become a short script under the art.
+     x, y -> the bubble's top-left corner, as percentages of the tile.
+     w    -> bubble width, percentage of the tile.
+     tail -> where the tail leaves the bubble's lower edge, percentage of its
+             width. */ -}}
+{{- if not .Parent -}}{{- errorf "obs-say: must be used inside obs-scene (in %s)" .Page.File.Path -}}{{- end -}}
+{{- $who := .Get "who" -}}
+{{- if not $who -}}{{- errorf "obs-say: who is required (in %s)" .Page.File.Path -}}{{- end -}}
+{{- $x := .Get "x" | default "0" -}}
+{{- $y := .Get "y" | default "0" -}}
+{{- $w := .Get "w" | default "34" -}}
+{{- $tail := .Get "tail" | default "30" -}}
+{{- $style := printf "--x:%s%%;--y:%s%%;--w:%s%%;--tail:%s%%" $x $y $w $tail -}}
+<p class="scry-scene__say" style="{{ $style | safeCSS }}"><span class="scry-scene__who">{{ $who }}</span> {{ trim .Inner " \n\t" }}</p>
