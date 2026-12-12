@@ -380,9 +380,13 @@ html.pref-lite{
    visitors get the real diagram. The .mermaid source stays dormant and is
    shown as a readable text block only in Lite/data-saver mode. */
 .diagram .mermaid{display:none}
-html.pref-lite .diagram .diag-card > svg{display:none}
-html.pref-lite .diagram .mermaid{display:block;white-space:pre-wrap;font-family:var(--font-code);font-size:12px;line-height:1.5;color:var(--code-muted);background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
-html.pref-lite .diagram .mermaid::before{content:"diagram source";display:block;color:var(--eco);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+/* Hide the whole card, not just its svg: an empty, still-focusable frame was
+   left above the source. The source block sits on the always-dark well, so
+   it takes --code-text and its label --code-eco (--eco is the page-level
+   token: 3.3:1 on the well in light). */
+html.pref-lite .diagram .diag-card{display:none}
+html.pref-lite .diagram .mermaid{display:block;white-space:pre-wrap;font-family:var(--font-code);font-size:12px;line-height:1.5;color:var(--code-text);background:var(--code-bg);border:1px solid var(--code-bd);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
+html.pref-lite .diagram .mermaid::before{content:"diagram source";display:block;color:var(--code-eco);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 
 /* No-JS resilience (Permacomputing Phase 4): the footprint badge needs JS to
    fill real numbers — hide its placeholders entirely when JS is off. */
@@ -874,8 +878,10 @@ figure.diagram figcaption,figure.knt-fig figcaption{font-family:var(--font-code)
 /* Last-resort wrap for an unbreakable run in body copy ("Terraform/
    CloudFormation/Pulumi" pushed the page 13px sideways at 320px with larger
    text on). break-word, not anywhere: it leaves min-content alone, so table
-   cells and flex children keep their widths. */
-.prose p,.prose li{overflow-wrap:break-word}
+   cells and flex children keep their widths. Scoped to .article, not .prose,
+   so the References list under the body is covered too: in Lite mode its
+   monospace "http.response.status_code" note overflowed 320px by 23px. */
+.article p,.article li{overflow-wrap:break-word}
 
 /* top-bar main menu (added to site-top.html) */
 .top-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
