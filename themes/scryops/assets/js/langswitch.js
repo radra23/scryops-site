@@ -82,6 +82,11 @@
     btn.className = "ls-tab" + (lang === active ? " is-active" : "");
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", lang === active ? "true" : "false");
+    // Tabs pattern: name the panel this tab shows, and keep one Tab stop per
+    // row (the selected tab); Left/Right/Home/End reach the others.
+    btn.id = b.uid + "-tab-" + lang;
+    btn.setAttribute("aria-controls", b.uid + "-panel-" + lang);
+    btn.tabIndex = lang === active ? 0 : -1;
     btn.dataset.lang = lang;
     if (lang === b.defaultLang) { var dot = document.createElement("i"); dot.className = "ls-tabdot"; dot.setAttribute("aria-hidden", "true"); btn.appendChild(dot); }
     btn.appendChild(document.createTextNode(label(lang)));
@@ -102,6 +107,8 @@
       item.className = "ls-menuitem" + (lang === active ? " is-active" : "");
       item.setAttribute("role", "tab");
       item.setAttribute("aria-selected", lang === active ? "true" : "false");
+      item.id = b.uid + "-tab-" + lang;
+      item.setAttribute("aria-controls", b.uid + "-panel-" + lang);
       item.dataset.lang = lang;
       if (lang === b.defaultLang) { var d = document.createElement("i"); d.className = "ls-tabdot"; d.setAttribute("aria-hidden", "true"); item.appendChild(d); }
       item.appendChild(document.createTextNode(label(lang)));
@@ -153,14 +160,21 @@
       hintEl: root.querySelector("[data-ls-hint]"),
       hintLabelEl: root.querySelector("[data-ls-hint-label]"),
       defaultLang: norm(root.dataset.default || "") || null,
+      uid: "ls" + blocks.length,
     };
+    langs.forEach(function (l) {
+      panels[l].id = b.uid + "-panel-" + l;
+      panels[l].setAttribute("role", "tabpanel");
+      panels[l].setAttribute("aria-labelledby", b.uid + "-tab-" + l);
+    });
     b.tabbar.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(e.key) === -1) return;
       var tabs = [].slice.call(b.tabbar.querySelectorAll(".ls-tab"));
       var i = tabs.indexOf(document.activeElement);
       if (i === -1) return;
-      e.preventDefault();
-      var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+      e.preventDefault(); // also stops Home/End from scrolling the page
+      var next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1
+        : e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
       var nextLang = tabs[next].dataset.lang;
       choose(nextLang); // re-renders the tab row and re-focuses the rebuilt tab
     });
