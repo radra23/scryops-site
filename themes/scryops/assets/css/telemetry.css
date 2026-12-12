@@ -560,7 +560,9 @@ pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
 }
 .code-copy-btn:hover{color:var(--cyan);border-color:var(--cyan)}
 .code-copy-btn:active{transform:translateY(1px)}
-.code-copy-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* Inset and on the fixed well token: the button sits on the always-dark well,
+   where --cyan (dark ink in light) drew a 1.1:1 ring on three sides. */
+.code-copy-btn:focus-visible{outline:2px solid var(--code-cyan);outline-offset:-2px}
 /* Touch: grow the hit area past 44px with an invisible ::after, not the button.
    A 44px button would overlap the first code line (the well's top padding is
    44px and the button sits at top:10px). */
@@ -673,6 +675,17 @@ tbody td{padding:10px 13px;color:var(--text);border-bottom:1px solid var(--tbord
 /* Visible keyboard focus for every interactive element (WCAG 2.4.7). --link is
    high-contrast in all three themes (cyan/teal/amber); offset lifts it off the control. */
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* Focus ON the always-dark well takes the fixed --code-cyan (brief #5): --link
+   flips to dark ink in light, where these rings were 1.1:1. Feed rows are
+   also inset, because .scry-feed clips an outside ring on three sides. */
+.scry-feed :focus-visible,.scry-fp :focus-visible,.scry-colophon :focus-visible{outline-color:var(--code-cyan)}
+.scry-feed .scry-feed__row:focus-visible{outline-offset:-2px}
+/* Keep keyboard focus and anchor jumps clear of the sticky header (WCAG 2.4.11).
+   Header height + 16px: 68px from 659px up, 110px while the Reading button
+   wraps to a second row (600-658px), 57px below that. Larger text adds 3px. */
+html{scroll-padding-top:84px}
+@media (max-width:658px){html{scroll-padding-top:126px}}
+@media (max-width:599px){html{scroll-padding-top:73px}}
 
 /* ============================================================
    buttons

@@ -83,6 +83,15 @@
           panel.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false');
         }
       });
+      // Tabbing past the last control used to leave the panel open on top of
+      // the element that had just taken focus. Close when focus moves to
+      // something outside it (no relatedTarget = the window lost focus: stay).
+      panel.addEventListener('focusout', function (e) {
+        var to = e.relatedTarget;
+        if (to && to !== btn && !panel.contains(to)) {
+          panel.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false');
+        }
+      });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !panel.hasAttribute('hidden')) {
           panel.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); btn.focus();
