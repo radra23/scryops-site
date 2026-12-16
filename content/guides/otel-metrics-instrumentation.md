@@ -3,7 +3,7 @@ title: "OTel Metrics Instrumentation: Choosing the Right Instrument for the Job"
 seo_title: "OTel Metrics: Choosing the Right Instrument"
 description: "OpenTelemetry has seven metric instruments. What Counter, Histogram, Gauge, UpDownCounter and the observable variants measure, and what each costs you."
 date: 2026-12-02
-lastmod: 2026-12-08
+lastmod: 2026-12-16
 draft: false
 excerpt: "OpenTelemetry has seven metric instruments. Pick the wrong one and you get data that looks fine and answers the wrong question. Here's what Counter, Histogram, Gauge, UpDownCounter, and the observable variants each measure, and what they cost you in time series."
 readtime: 8
@@ -103,7 +103,7 @@ If you'd rather not pick boundaries at all, there's the exponential histogram. S
 
 It records the current value of something. It isn't additive: two replicas reporting a gauge don't add up to anything meaningful.
 
-**Use it for:** a current reading you're handed, as opposed to one you go and fetch. Replication lag reported by a heartbeat, a temperature, a configured limit.
+**Use it for:** a current reading you're handed, as opposed to one you go and fetch. Replication lag reported by a heartbeat, a temperature, the age of the oldest message in a queue.
 
 ```python
 replication_lag = meter.create_gauge(
@@ -145,6 +145,12 @@ active_requests.add(-1, {"http.request.method": "GET"})
 The attributes on the `-1` must match the attributes on the `+1`. If they don't, one series climbs forever and another sinks below zero.
 
 **UpDownCounter or Gauge?** Ask whether adding the values from two replicas makes sense. Queue depth across two workers: yes, so UpDownCounter. CPU utilisation across two hosts: no, so Gauge.
+
+{{< obs-scene name="gauge-sum" head="15" alt="Three hens in lab coats in a server room. The two on the outside each hold up a large thermometer. The one in the middle, in round glasses, points a piece of chalk at an easel and looks pleased with herself." caption="Dr. Sum adds two gauges and gets a number. It isn't a temperature. It's barely a number." >}}
+{{< obs-say who="Replica one" x="2" y="2" w="25" tail="45" >}}Replica one reads 21 °C.{{< /obs-say >}}
+{{< obs-say who="Replica two" x="73" y="2" w="25" tail="45" >}}Replica two, 22 °C.{{< /obs-say >}}
+{{< obs-say who="Dr. Sum" x="30" y="2" w="40" tail="42" >}}So the server room is at 43 °C. Page someone.{{< /obs-say >}}
+{{< /obs-scene >}}
 
 ### Observable variants
 
@@ -217,6 +223,11 @@ request_duration.record(elapsed, {
 })
 ```
 
+{{< obs-scene name="cardinality-bill" head="13" alt="A hen in an eyeshade stands in front of a wall of small filing drawers, some open, with stacks of cards piled on the floor. Facing her, a hen in a suit and tie holds up a receipt so long that it trails across the floor." caption="Mabel added one label. Finance has brought the first page of the invoice." >}}
+{{< obs-say who="Mabel" x="27" y="2" w="27" tail="40" >}}I only added one attribute!{{< /obs-say >}}
+{{< obs-say who="Finance" x="57" y="2" w="41" tail="52" >}}It was user.id. One drawer per user, times seventeen.{{< /obs-say >}}
+{{< /obs-scene >}}
+
 Older examples use `http.method` and `http.status_code`. Both are deprecated. The current names are `http.request.method` and `http.response.status_code`. [OTel Semantic Conventions](/guides/otel-semantic-conventions/) lists the other renames you'll hit.
 
 ## Be selective
@@ -238,4 +249,3 @@ Which of them should become an SLI depends on what your service does. [Choosing 
 <!-- TODO: Add section on exemplars: linking metric anomalies back to specific traces -->
 <!-- TODO: Add worked examples for Go, Java, Node.js, .NET metric APIs -->
 <!-- TODO: Add section on OTLP Metrics temporality: Delta vs Cumulative and when each applies -->
-<!-- TODO: Add section on exponential histograms as the alternative to choosing boundaries -->
