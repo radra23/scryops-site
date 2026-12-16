@@ -146,6 +146,12 @@ The attributes on the `-1` must match the attributes on the `+1`. If they don't,
 
 **UpDownCounter or Gauge?** Ask whether adding the values from two replicas makes sense. Queue depth across two workers: yes, so UpDownCounter. CPU utilisation across two hosts: no, so Gauge.
 
+{{< obs-scene name="gauge-sum" head="15" alt="Three hens in lab coats in a server room. The two on the outside each hold up a large thermometer. The one in the middle, in round glasses, points a piece of chalk at an easel and looks pleased with herself." caption="Dr. Sum adds two gauges and gets a number. It isn't a temperature. It's barely a number." >}}
+{{< obs-say who="Replica one" x="2" y="2" w="25" tail="45" >}}Replica one reads 21 °C.{{< /obs-say >}}
+{{< obs-say who="Replica two" x="73" y="2" w="25" tail="45" >}}Replica two, 22 °C.{{< /obs-say >}}
+{{< obs-say who="Dr. Sum" x="30" y="2" w="40" tail="42" >}}So the server room is at 43 °C. Page someone.{{< /obs-say >}}
+{{< /obs-scene >}}
+
 ### Observable variants
 
 Counter, UpDownCounter, and Gauge each have an observable form. You don't call it. You register a callback, and the SDK calls it each time it collects. There's no observable Histogram.
@@ -216,6 +222,11 @@ request_duration.record(elapsed, {
     "user.id": user_id,                  # a new series per user
 })
 ```
+
+{{< obs-scene name="cardinality-bill" head="13" alt="A hen in an eyeshade stands in front of a wall of small filing drawers, some open, with stacks of cards piled on the floor. Facing her, a hen in a suit and tie holds up a receipt so long that it trails across the floor." caption="Mabel added one label. Finance has brought the first page of the invoice." >}}
+{{< obs-say who="Mabel" x="27" y="2" w="27" tail="40" >}}I only added one attribute!{{< /obs-say >}}
+{{< obs-say who="Finance" x="57" y="2" w="41" tail="52" >}}It was user.id. One drawer per user, times seventeen.{{< /obs-say >}}
+{{< /obs-scene >}}
 
 Older examples use `http.method` and `http.status_code`. Both are deprecated. The current names are `http.request.method` and `http.response.status_code`. [OTel Semantic Conventions](/guides/otel-semantic-conventions/) lists the other renames you'll hit.
 
