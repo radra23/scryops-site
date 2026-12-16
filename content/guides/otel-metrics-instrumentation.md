@@ -3,7 +3,7 @@ title: "OTel Metrics Instrumentation: Choosing the Right Instrument for the Job"
 seo_title: "OTel Metrics: Choosing the Right Instrument"
 description: "OpenTelemetry has seven metric instruments. What Counter, Histogram, Gauge, UpDownCounter and the observable variants measure, and what each costs you."
 date: 2026-12-02
-lastmod: 2026-12-08
+lastmod: 2026-12-16
 draft: false
 excerpt: "OpenTelemetry has seven metric instruments. Pick the wrong one and you get data that looks fine and answers the wrong question. Here's what Counter, Histogram, Gauge, UpDownCounter, and the observable variants each measure, and what they cost you in time series."
 readtime: 8
@@ -103,7 +103,7 @@ If you'd rather not pick boundaries at all, there's the exponential histogram. S
 
 It records the current value of something. It isn't additive: two replicas reporting a gauge don't add up to anything meaningful.
 
-**Use it for:** a current reading you're handed, as opposed to one you go and fetch. Replication lag reported by a heartbeat, a temperature, a configured limit.
+**Use it for:** a current reading you're handed, as opposed to one you go and fetch. Replication lag reported by a heartbeat, a temperature, the age of the oldest message in a queue.
 
 ```python
 replication_lag = meter.create_gauge(
@@ -238,4 +238,3 @@ Which of them should become an SLI depends on what your service does. [Choosing 
 <!-- TODO: Add section on exemplars: linking metric anomalies back to specific traces -->
 <!-- TODO: Add worked examples for Go, Java, Node.js, .NET metric APIs -->
 <!-- TODO: Add section on OTLP Metrics temporality: Delta vs Cumulative and when each applies -->
-<!-- TODO: Add section on exponential histograms as the alternative to choosing boundaries -->
